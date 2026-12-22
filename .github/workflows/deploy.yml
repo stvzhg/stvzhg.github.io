@@ -1,0 +1,73 @@
+name: Deploy Memory Palace to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  repository_dispatch:
+    types:
+      - vault-updated
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Quartz site repo
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Checkout private Obsidian vault into content/
+        uses: actions/checkout@v4
+        with:
+          repository: stvzhg/memory-palace
+          path: content
+          token: ${{ secrets.VAULT_READ_TOKEN }}
+          fetch-depth: 0
+
+      - name: Map Home.md to index.md for Quartz landing page
+        run: |
+          if [ -f content/Home.md ] && [ ! -f content/index.md ]; then
+            mv content/Home.md content/index.md
+          fi
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build Quartz site
+        run: node ./quartz/bootstrap-cli.mjs build
+
+      - name: Write custom domain CNAME
+        run: echo "memory.stvzhg.app" > public/CNAME
+
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+  deploy:
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

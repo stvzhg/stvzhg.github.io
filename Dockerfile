@@ -1,16 +1,11 @@
-FROM ruby:3.1.1-alpine3.15
-
-RUN apk add --no-cache build-base nodejs-current
-
-RUN gem install bundler
-
+FROM node:22-slim AS builder
 WORKDIR /usr/src/app
+COPY package.json .
+COPY package-lock.json* .
+RUN npm ci
 
-COPY . /usr/src/app
-
-RUN bundle install
-
-CMD ["bundle", "exec", "jekyll", "serve", "--host", "0.0.0.0"]
-
-EXPOSE 4000
-
+FROM node:22-slim
+WORKDIR /usr/src/app
+COPY --from=builder /usr/src/app/ /usr/src/app/
+COPY . .
+CMD ["npx", "quartz", "build", "--serve"]

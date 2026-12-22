@@ -1,19 +1,28 @@
-# Mind Palace: knowledge vault backed by Obsidan and Jekyll Garden
-A fork of [Jekyll Garden](https://github.com/Jekyll-Garden/jekyll-garden.github.io)
+# Memory Palace (`memory.stvzhg.app`)
 
-Jekyll Garden theme lets you publish your [Obsidian](https://obsidian.md/) vault (or a subset of it) as a Jekyll static website. The theme is markdown and Obsidian setup friendly. You can use your own server or Github page to set up your SSG. Check out the demo.
+Quartz v4 static site for publishing public notes (`publish: true`) from the private Obsidian vault (`stvzhg/memory-palace`) to GitHub Pages.
 
-## From creator
+## Local Preview
 
-### Documents and links
--  [Demo website](https://jekyll-garden.github.io/)
--  [Personal Website](https://hiran.in/)
--  [Feature List](https://jekyll-garden.github.io/post/features)
--  [How to Setup](https://jekyll-garden.github.io/post/how-to)
+```bash
+npm run preview
+```
 
-### Credits & Thanks
--  See [Credits page](https://jekyll-garden.github.io/credits)
+This stages `/Users/stvzhg/Documents/Projects/Personal Knowledge Base` into `/tmp/memory-palace-content` (outside this public repo), maps `Home.md` → `index.md`, and serves the Quartz v4 site locally.
 
-## License
+## Deployment Architecture
 
-The theme is available as open source under the terms of the [MIT License](http://opensource.org/licenses/MIT).
+1. **Private Vault (`stvzhg/memory-palace`)**: Stores all notes. Only notes with `publish: true` in YAML frontmatter are built by Quartz (`Plugin.ExplicitPublish()`).
+2. **Site Repo (`stvzhg/stvzhg.github.io`)**: `.github/workflows/deploy.yml` checks out `stvzhg/memory-palace` into `content/`, runs `npx quartz build`, writes `public/CNAME` (`memory.stvzhg.app`), and deploys to GitHub Pages.
+3. **Auto-trigger**: Pushing to `stvzhg/memory-palace` (`main`) triggers `.github/workflows/trigger-publish.yml`, which dispatches `vault-updated` to rebuild this site.
+
+## Required GitHub Secrets (One-Time Setup)
+
+- In **`stvzhg/stvzhg.github.io`** → Settings → Secrets → Actions:
+  - `VAULT_READ_TOKEN`: Fine-grained PAT with **Contents: Read-only** on `stvzhg/memory-palace`.
+- In **`stvzhg/memory-palace`** → Settings → Secrets → Actions:
+  - `PUBLISH_DISPATCH_TOKEN`: Fine-grained PAT with **Contents: Read and write** on `stvzhg/stvzhg.github.io` (for triggering `repository_dispatch`).
+
+## Cloudflare DNS (`memory.stvzhg.app`)
+
+- Type: `CNAME` | Name: `memory` | Target: `stvzhg.github.io` | Proxy: **DNS only** (grey cloud) while GitHub Provisions HTTPS, then enable **Enforce HTTPS** in GitHub Pages settings and set Cloudflare SSL/TLS to **Full (Strict)**.

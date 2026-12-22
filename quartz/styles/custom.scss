@@ -1,0 +1,7 @@
+@use "./base.scss";
+
+// Ensure clean CJK (Chinese) + Latin rendering across macOS, Windows, and mobile
+:root {
+  --headerFont: "Schibsted Grotesk", -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --bodyFont: "Source Sans Pro", -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+}
