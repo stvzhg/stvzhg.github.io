@@ -8,7 +8,7 @@ Quartz v4 static site for publishing public notes (`publish: true`) from the pri
 npm run preview
 ```
 
-This stages `/Users/stvzhg/Documents/Projects/Personal Knowledge Base` into `/tmp/memory-palace-content` (outside this public repo), maps `Home.md` → `index.md`, and serves the Quartz v4 site locally.
+This stages `/Users/stvzhg/Documents/Projects/Personal Knowledge Base` into `/tmp/memory-palace-content` (outside this public repo) and serves the Quartz v4 site locally using the vault's dedicated public `index.md` landing page.
 
 ## Deployment Architecture
 
