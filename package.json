@@ -13,6 +13,7 @@
   },
   "scripts": {
     "quartz": "./quartz/bootstrap-cli.mjs",
+    "translate": "./.venv-nmt/bin/python ./scripts/translate_vault.py",
     "sync": "./scripts/sync-local-vault.sh",
     "preview": "./scripts/sync-local-vault.sh && node ./quartz/bootstrap-cli.mjs build -d /tmp/memory-palace-content --serve",
     "build:local": "./scripts/sync-local-vault.sh && node ./quartz/bootstrap-cli.mjs build -d /tmp/memory-palace-content",

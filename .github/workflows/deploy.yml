@@ -36,19 +36,21 @@ jobs:
             exit 1
           fi
 
-      - name: Checkout private Obsidian vault into content/
+      - name: Checkout private Obsidian vault into _vault/
         uses: actions/checkout@v7
         with:
           repository: stvzhg/memory-palace
-          path: content
+          path: _vault
           token: ${{ secrets.VAULT_READ_TOKEN }}
           fetch-depth: 0
 
-      - name: Map Home.md to index.md if dedicated index.md is absent
+      - name: Build bilingual content tree (EN root + ZH mirror) from translation cache
         run: |
-          if [ -f content/Home.md ] && [ ! -f content/index.md ]; then
-            mv content/Home.md content/index.md
-          fi
+          python3 scripts/build_bilingual_content.py \
+            --src _vault \
+            --out content \
+            --cache translations/cache.json \
+            --overrides translations/overrides.json
 
       - name: Setup Node.js
         uses: actions/setup-node@v7

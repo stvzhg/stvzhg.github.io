@@ -1,0 +1,28 @@
+{
+  "en->zh": {
+    "Memory Palace": "记忆宫殿",
+    "AI & Tech MOC": "AI 与技术索引 (MOC)",
+    "Life & Living MOC": "生活指南索引 (MOC)",
+    "Self-Hosted AI Media Stack & Workflows": "自托管 AI 媒体生成技术栈与工作流",
+    "AI Image Generation Guide": "AI 图像生成指南",
+    "AI Video Generation Guide": "AI 视频生成指南",
+    "AI Audio, Music & Voice Generation Guide": "AI 音频、音乐与语音生成指南",
+    "Knotcraft Field Guide": "绳结工艺全指南",
+    "Model Family": "模型系列",
+    "Architecture": "架构",
+    "Primary Strength": "核心优势",
+    "Min VRAM (Quantized / FP8)": "最低显存 (量化 / FP8)",
+    "License Notes": "许可证说明",
+    "Qwen-Image": "Qwen-Image",
+    "HiDream-O1 / Image": "HiDream-O1 / Image",
+    "Stable Diffusion": "Stable Diffusion",
+    "Stable Diffusion 3.5": "Stable Diffusion 3.5",
+    "Featured Notes": "精选笔记",
+    "Maps of Content (MOCs)": "内容地图 (MOCs)"
+  },
+  "zh->en": {
+    "番茄炒蛋": "Tomato and Egg Stir-Fry",
+    "买房流程一览表": "Home Buying Process Overview",
+    "买房注意事项之怎么去看 Open House": "Open House Viewing Guide & Buyer Tips"
+  }
+}

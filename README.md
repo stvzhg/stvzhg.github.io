@@ -2,13 +2,25 @@
 
 Quartz v4 static site for publishing public notes (`publish: true`) from the private Obsidian vault (`stvzhg/memory-palace`) to GitHub Pages.
 
+## Bilingual Translation (Local NMT — CTranslate2 + NLLB-200)
+
+The site builds a static bilingual tree with **English at `/`** and **Simplified Chinese at `/zh/`**, connected by a `LanguageSwitcher` (`EN` / `中文`) button.
+
+- **Local translation (runs offline on your Mac, no cloud API, no LLM)**:
+  ```bash
+  npm run translate
+  ```
+  This uses `.venv-nmt` (`ctranslate2` + `winstxnhdw/nllb-200-distilled-1.3B-ct2-int8`) to translate only new or modified Markdown prose segments across `publish: true` notes (preserving YAML frontmatter, `[[Wikilinks]]`, `![[Embeds]]`, code blocks, URLs, and LaTeX) and updates `translations/cache.json`.
+- **Manual polish**: Add any custom phrase overrides to `translations/overrides.json` (`en->zh` or `zh->en`), which always take precedence over NMT cache output.
+- **CI speed**: GitHub Actions runs `scripts/build_bilingual_content.py` (pure Python stdlib, <0.2s) using the committed `translations/cache.json` and `translations/overrides.json`—no ML model download required in CI.
+
 ## Local Preview
 
 ```bash
 npm run preview
 ```
 
-This stages `/Users/stvzhg/Documents/Projects/Personal Knowledge Base` into `/tmp/memory-palace-content` (outside this public repo) and serves the Quartz v4 site locally using the vault's dedicated public `index.md` landing page.
+This builds the bilingual content tree into `/tmp/memory-palace-content` (outside this public repo) and serves Quartz v4 locally.
 
 ## Deployment Architecture
 

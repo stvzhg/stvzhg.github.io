@@ -1,6 +1,14 @@
 import { PageLayout, SharedLayout } from "./quartz/cfg"
 import * as Component from "./quartz/components"
 
+const explorerConfig = Component.Explorer({
+  mapFn: (node) => {
+    if (node.isFolder && node.slugSegment === "zh") {
+      node.displayName = "中文 (Chinese)"
+    }
+  },
+})
+
 // components shared across all pages
 export const sharedPageComponents: SharedLayout = {
   head: Component.Head(),
@@ -19,7 +27,7 @@ export const defaultContentPageLayout: PageLayout = {
   beforeBody: [
     Component.ConditionalRender({
       component: Component.Breadcrumbs(),
-      condition: (page) => page.fileData.slug !== "index",
+      condition: (page) => page.fileData.slug !== "index" && page.fileData.slug !== "zh/index",
     }),
     Component.ArticleTitle(),
     Component.ContentMeta(),
@@ -34,11 +42,12 @@ export const defaultContentPageLayout: PageLayout = {
           Component: Component.Search(),
           grow: true,
         },
+        { Component: Component.LanguageSwitcher() },
         { Component: Component.Darkmode() },
         { Component: Component.ReaderMode() },
       ],
     }),
-    Component.Explorer(),
+    explorerConfig,
   ],
   right: [
     Component.Graph(),
@@ -59,10 +68,11 @@ export const defaultListPageLayout: PageLayout = {
           Component: Component.Search(),
           grow: true,
         },
+        { Component: Component.LanguageSwitcher() },
         { Component: Component.Darkmode() },
       ],
     }),
-    Component.Explorer(),
+    explorerConfig,
   ],
   right: [],
 }

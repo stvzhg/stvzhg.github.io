@@ -5,6 +5,9 @@ prof
 tsconfig.tsbuildinfo
 .obsidian
 .quartz-cache
+.venv-nmt
 private/
 .replit
 replit.nix
+__pycache__/
+*.pyc
