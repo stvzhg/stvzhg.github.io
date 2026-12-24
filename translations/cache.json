@@ -10,7 +10,7 @@
     },
     "008c895d8fc62fdb": {
       "src": "Stop a rope slipping through a hole / pulley",
-      "tgt": "阻止一根绳子滑过一个孔/螺丝机"
+      "tgt": "阻止一根绳子滑过一个洞/轮盘"
     },
     "00a2371a51c2e638": {
       "src": "Part 1  -  Core Concepts: Why Video Is Harder Than Images",
@@ -46,7 +46,11 @@
     },
     "01d9878bc982c8aa": {
       "src": "Left-Over-Right Knot",
-      "tgt": "左上右节结"
+      "tgt": "左至右结"
+    },
+    "020146e72024e866": {
+      "src": "**Pull Loop Under to Hide the End**: Thread the active working end through the open right loop, then pull firmly on the hidden left tail so the locking bight slides **halfway underneath the coils**, burying the join invisibly. Trim flush.",
+      "tgt": "**拉下环以隐藏末端**:通过开放的右环将活跃的工作端拖动,然后紧紧拉住隐藏的左尾,以便锁定口径**在线圈下半处滑动**,隐形地埋葬结合."
     },
     "026aab07385172fc": {
       "src": "Take that same orange end (now on your left), pass it over the navy end (now on your right), and tuck down through the loop.",
@@ -55,6 +59,10 @@
     "027d0e4cfb06ae92": {
       "src": "Dormant",
       "tgt": "在休眠状态"
+    },
+    "028b6068b20bf044": {
+      "src": "**Yes** (3s clip)",
+      "tgt": "答案是肯定的."
     },
     "029a4b0d084e990c": {
       "src": "Coils slide down even when loaded",
@@ -95,6 +103,10 @@
     "04e890354023df76": {
       "src": "4.2 Alpine Butterfly Loop (Lineman's Loop)",
       "tgt": "4.2 阿尔卑斯山蝶圈 (林曼圈)"
+    },
+    "0534c8c417364877": {
+      "src": "Level 1 — Foundations & Core 6",
+      "tgt": "一级 基础和核心 6"
     },
     "054e11354a6e3beb": {
       "src": "Local app launcher",
@@ -152,6 +164,10 @@
       "src": "Double Sheet Bend",
       "tgt": "双板折叠"
     },
+    "08244003927483ab": {
+      "src": "**Interactive painting, masking & layers**",
+      "tgt": "**互动绘画,掩盖和层次**"
+    },
     "08424a9fed3f60ac": {
       "src": "Friction & Grip",
       "tgt": "摩擦和抓住"
@@ -164,9 +180,13 @@
       "src": "Joining equal-diameter climbing/rappel ropes, closing Prusik accessory loops, joining fishing line, and creating sliding adjustable necklaces and bracelets.",
       "tgt": "连接相同直径的爬行/拖绳,关闭Prusik配件环,连接渔线,并创建可滑动的可调节项链和手环."
     },
+    "08f458e5010a46db": {
+      "src": "Part 4 — Global Model & Workflow Hubs",
+      "tgt": "第4部分 全球模型和工作流程中心"
+    },
     "091e92e6d644c1f6": {
       "src": "Figure-Eight Stopper Knot",
-      "tgt": "图8 堵塞节点"
+      "tgt": "图-八 塞节结"
     },
     "094c2570cf77eee4": {
       "src": "When clipping onto a carabiner (rather than threading through a closed harness ring), simply fold the rope into a bight and tie a single Figure-Eight with the doubled cord.",
@@ -196,13 +216,17 @@
       "src": "Resolution: [0] (1:1), [1] (16:9), or [2] (portrait)",
       "tgt": "分辨率: [0] (1:1), [1] (16:9), 或 [2] (肖像)"
     },
+    "09c8b77112935916": {
+      "src": "**Qwen3-TTS**",
+      "tgt": "**Qwen3-TTS**"
+    },
     "09e0d1d6822179e7": {
       "src": "Standard knots can slip or melt under heavy friction; splicing (85-90%+ efficiency) is strongly preferred",
       "tgt": "标准结可以在重摩擦下滑或融化;拼接 (85-90%+效率) 强烈优先"
     },
     "09ee9440acbfafa8": {
       "src": "Abspannknoten",
-      "tgt": "离线节点"
+      "tgt": "绝缘节点"
     },
     "0a08b71c12ff01a7": {
       "src": "Make a handle to lift a bucket, pot, or cylinder",
@@ -219,6 +243,10 @@
     "0a7136263d09556f": {
       "src": "1.2 Rope Materials & Knot Strength Efficiency",
       "tgt": "1.2 绳材和结的强度效率"
+    },
+    "0a79497f22a258e4": {
+      "src": "**Siberian Hitch**",
+      "tgt": "现在我们要做些什么?"
     },
     "0a97ba54cbd15c54": {
       "src": "create a fixed or sliding eye in the end or middle of a line.",
@@ -286,7 +314,7 @@
     },
     "0d6fc8d66439fb62": {
       "src": "A variational autoencoder (VAE) is a neural network that learns to compress high-dimensional media (pixels, video frames, or audio waveforms) into a compact latent space, and decode latents back into sharp, human-viewable output.",
-      "tgt": "变量自动编码器 (VAE) 是一种神经网络,可以将高维度媒体 (像素,视频框或音频波形) 压缩到一个紧密的隐藏空间中,并将隐藏的数据解码为清晰的人类可观看的输出."
+      "tgt": "变量自动编码器 (VAE) 是一种神经网络,可以将高维度媒体 (像素,视频框架或音频波形) 压缩到一个紧密的隐藏空间中,并将隐藏的数据解码为清晰的,人类可以观看的输出."
     },
     "0da4bf9baaf40b37": {
       "src": "3.6 Taut-Line Hitch & Midshipman's Hitch",
@@ -312,9 +340,17 @@
       "src": "本結び / 真結び",
       "tgt": "本結び / 真結び"
     },
+    "0eb10b020e97a2a7": {
+      "src": "**Full control over Image + Video + Audio**",
+      "tgt": "**完全控制图像+视频+音频**"
+    },
     "0ed648cde2af0cc1": {
       "src": "クリート結び",
       "tgt": "克里ート結び"
+    },
+    "0f4ac61fda0093a2": {
+      "src": "Global / China (*m-a-p*)",
+      "tgt": "全球/中国 (*m-a-p*)"
     },
     "0fbb9272df1447d8": {
       "src": "For a unified stack covering Image + Video + Audio, start with ComfyUI (either via the official ComfyUI Desktop app, Pinokio, or a clean Git install):",
@@ -356,9 +392,17 @@
       "src": "Nœud d'écoute",
       "tgt": "听话的关键"
     },
+    "10bf2f294540cf9f": {
+      "src": "ABoK #",
+      "tgt": "没有任何问题."
+    },
     "10ef072377166b18": {
       "src": "Halbmastwurf (HMS)",
       "tgt": "半mastwurf (HMS)"
+    },
+    "11030c6f48a31266": {
+      "src": "**For flagship vocal realism (non-commercial / personal creative work)**: Run **YuE2** on a 24 GB GPU with dual-track English or Mandarin lyric sheets.",
+      "tgt": "**对于旗舰声乐现实主义 (非商业/个人创意作品) **:在24GB的GPU上运行**YuE2**,具有双轨英语或普通话歌词表."
     },
     "111321a91a835a0c": {
       "src": "Water Knot (Tape Bend)",
@@ -404,6 +448,10 @@
       "src": "Documented among Arctic Nenets and Evenki reindeer herders in Siberia - engineered to be tied and untied in seconds wearing thick winter mittens.",
       "tgt": "在西伯利亚的北极Nenets和Evenki鹿牧民中得到记录 - - 它们被设计成可以在几秒钟内绑定和解开,"
     },
+    "137274ef8b6080a4": {
+      "src": "Part 2 — Level 1: Your First 6 Essential Knots",
+      "tgt": "第2部分:第一级:你的第6个关节"
+    },
     "13ca11e8213b56fe": {
       "src": "EDC Kit Add-On (Level 4): 275 tactical cord, #95 micro-cord, a split key ring, a 14 mm steel bearing or marble (for Monkey's Fist), and a lighter.",
       "tgt": "EDC套件附加功能 (4级): 275个战术线,#95微线,一个分钥匙圈,一个14毫米的钢轴承或大理石 (用于猿拳),和一个点火器."
@@ -416,9 +464,13 @@
       "src": "While **Japanese Mizuhiki, Chinese Zhongguo Jie, and Korean *Maedeup*** share Silk Road roots, each evolved a distinct material philosophy:",
       "tgt": "虽然日本的Mizuhiki,中国的Zhongguo Jie和韩国的Maedeup都有丝路的根源,"
     },
+    "14b03f33f8513c47": {
+      "src": "Part 4 — Local VRAM Optimization Toolkit",
+      "tgt": "第4部分 地方VRAM优化工具包"
+    },
     "14dfa84f1aeb6072": {
       "src": "Pulling roof-rack cargo, truck loads, tarps, or bear-hang lines drum-tight with 2:1-3:1 mechanical pulley advantage.",
-      "tgt": "拉起屋顶货架货物,卡车载荷,布料或轴承吊线,用 2:1-3:1的机械滑轮优势."
+      "tgt": "拉起屋顶货架货物,卡车载荷,布料,或轴承吊线,用 2:1-3:1的机械滑轮优势."
     },
     "14e0c4337acd9403": {
       "src": "Speed-distillation LoRAs (e.g., 4-step / 8-step turbo adapters) can be stacked at [0] during rapid brainstorming, then disabled for final hero renders.",
@@ -434,15 +486,23 @@
     },
     "1573fe8a13e4af7c": {
       "src": "A. Palomar Knot  -  Strongest All-Purpose Hook & Braided Line Knot",
-      "tgt": "A. 帕洛马结 - 最强的通用钉和编织线结"
+      "tgt": "A. 帕洛马结 - 最强的通用挂钉和编织线结"
     },
     "1586218dc288daae": {
       "src": "Core 4-Stage Node Graph:",
       "tgt": "核心4阶段节点图:"
     },
+    "15982a17b883d96f": {
+      "src": "Square / Reef Knot *(not for heavy joining)*",
+      "tgt": "方形/珊瑚节结* (不适用于重合) *"
+    },
     "15adbef2dac11b02": {
       "src": "Studio product photography, clean commercial lighting, structured layouts",
       "tgt": "工作室产品摄影,清洁的商业照明,结构化布局"
+    },
+    "15b5ef1742edd489": {
+      "src": "**Hanging hammock on Marlinespike loop**",
+      "tgt": "在马林斯派克圈子上挂着吊床"
     },
     "15f5ee935122b479": {
       "src": "Insert a [0] (or [1]) node between your diffusion model loader and the sampler.",
@@ -470,7 +530,7 @@
     },
     "16eeafef22376852": {
       "src": "Zeppelin Bend",
-      "tgt": "泽普林曲线"
+      "tgt": "塞普林曲线"
     },
     "1709305c9fa966d1": {
       "src": "Level",
@@ -492,9 +552,13 @@
       "src": "A modern quick-release upgrade to the [0] for tarp ridgelines and tent guylines - slides smoothly to adjust, grips slick paracord firmly, and explodes open with one tug on the tail when breaking camp in the rain.",
       "tgt": "一个现代化的快速释放升级到[0] 布料边缘线和帐 ?? 边缘 - 滑动平稳调整,抓住滑滑的抛物线牢固,并在雨中打破营地时用尾部的一个拖拉机打开."
     },
+    "1783508e8d87eaf1": {
+      "src": "**Global Names**: Bowline (*EN*) · もやい結び / *Moyai-musubi* (*JP*, from *moyau* = mooring a boat) · 称人结 (*CN*) · *Palstek* (*DE*) · *Nœud de chaise* (*FR*) · *As de guía* (*ES*) · *Беседочный узел* (*RU*) · **ABoK #1010**",
+      "tgt": "**全球名称**: 弓线 (*EN*) · もやい結び / * 莫耶-穆苏比* (*JP*,从 * moyau* = 停泊船) · 称人结 (*CN*) • * 帕尔斯特克* (*DE*) ● * 椅子节点* (*FR*) ■ * 导航节点 (*ES*) ・ * 座椅节点** (*RU*)"
+    },
     "17b56becaa53a34b": {
       "src": "Why Not a Plain Overhand Knot (ABoK #51)? An Overhand Knot jams permanently under heavy load. Adding one half-turn produces a Figure-Eight, which is bulkier, gentler on fibers, and breaks open easily after load.",
-      "tgt": "为什么不是平坦的高手结 (ABoK #51)?高手結在重负荷下永久卡住.添加一个半转就产生了Figure-Eight,它更庞大,对纤维更温和,在负荷后容易破裂."
+      "tgt": "为什么不是平坦的高手结 (ABoK #51) ? 高手结在重负荷下永久堵塞.添加一个半转就产生了Figure-Eight,它更庞大,对纤维更温和,在负荷后容易破裂."
     },
     "17bca846dba35456": {
       "src": "Always wet monofilament/fluorocarbon before seating Palomar or Clinch coils",
@@ -506,7 +570,7 @@
     },
     "182cdac4df3c9b11": {
       "src": "Hub for practical life references, knotcraft & outdoor fieldcraft, housing & real estate, and cooking recipes.",
-      "tgt": "实用生活参考,结工艺和户外田野工艺,住房和房地产,以及厨艺食谱的中心."
+      "tgt": "实用生活参考,结工艺和户外田野工艺,住房和房地产,以及食谱的中心."
     },
     "18463ac393679933": {
       "src": "Cinch down heavy cargo on a car/truck",
@@ -520,6 +584,10 @@
       "src": "Diamond Lanyard Knot",
       "tgt": "钻石绳结"
     },
+    "189ddc24ea9e0dfd": {
+      "src": "**Japanese *Mizuhiki* (水引)**",
+      "tgt": "日本语Mizuhiki (水引)"
+    },
     "18a5b6ef93b427ff": {
       "src": "ふた結び (二巻き)",
       "tgt": "接连 (二卷)"
@@ -527,6 +595,10 @@
     "18aa0d2b46107bf0": {
       "src": "Place VAEs in [0] and load the specific VAE shipped with FLUX.2, Qwen-Image, Wan 2.2, or LTX-2.5.",
       "tgt": "放入 [0] 中的 VAE,并加载运输的特定 VAE 与 FLUX.2,Qwen-Image,Wan 2.2 或 LTX-2.5."
+    },
+    "18cf24857f997953": {
+      "src": "**Global Names**: Marlinespike Hitch (*EN*) · マーリンスパイクヒッチ (*JP*) · 穿绳针结 / 别针结 (*CN*) · *Marlspiekerschlag* (*DE*) · *Nœud d'épissoir* (*FR*) · *Nudo de burel* (*ES*) · **ABoK #2030**",
+      "tgt": "**全球名称**:马林斯派克·希奇 (*EN*) · マーリンスパイクヒッチ (*JP*) 穿绳针结 / 别针结 (*CN*)"
     },
     "18eef09536585f8b": {
       "src": "Best-in-class bilingual English & Chinese typography and layout logic",
@@ -536,6 +608,10 @@
       "src": "Frapping Turns (2-3×)",
       "tgt": "冲击转动 (2-3×)"
     },
+    "1921d66511a60ffd": {
+      "src": "Open **Workflow → Browse Templates → Image** in ComfyUI to load the official node graph.",
+      "tgt": "在 ComfyUI 中打开 **工作流程 → 浏览模板 → 图像** 来加载官方节点图."
+    },
     "19833bb9c2103c51": {
       "src": "Underhand Loop",
       "tgt": "下手循环"
@@ -543,6 +619,10 @@
     "199d90789d7c2bdb": {
       "src": "Place a U-shaped bight of thinner cord (#95 micro-cord, waxed twine, or gutted 550 paracord) lengthwise along the handle/rope with the closed loop extending slightly past the right end.",
       "tgt": "沿着手柄/绳子沿着长度放置一个U形的薄丝线 (#95微线,waxed线,或 gutted 550 paracord),闭环稍微延伸到右端."
+    },
+    "19d760737861d3fa": {
+      "src": "**Zeppelin Bend**",
+      "tgt": "让我们来看看."
     },
     "19f602264f18e867": {
       "src": "A. Full-Song Music & Video Foley",
@@ -554,7 +634,7 @@
     },
     "1a29047704c5a31b": {
       "src": "Fast hook and lure ties on monofilament and fluorocarbon leaders ([0] test). (Skip on slick braided PE line - use the Palomar Knot above.)",
-      "tgt": "单纤维和 ?? 碳导体 ([0]测试) 上的快速扣和诱惑键 (跳过滑纹PE线 - 使用上面的Palomar结)"
+      "tgt": "单纤维和 ?? 碳导体 ([0]测试) 上的快速扣和诱惑键 (跳过滑纹PE线 - 使用上面的Palomar结)."
     },
     "1a73bf1733b95021": {
       "src": "Node graph (CUDA / MPS / ROCm)",
@@ -566,7 +646,7 @@
     },
     "1b30e31d958202ec": {
       "src": "CLIP ViT-L",
-      "tgt": "关键字:"
+      "tgt": "视频显示器"
     },
     "1b372e348062d1a6": {
       "src": "Part 3  -  Workflow 3: Video-to-Audio Foley & Sound Design ([0])",
@@ -575,6 +655,10 @@
     "1b6d40aa370fa2d5": {
       "src": "Vertical Base Wraps (3×)",
       "tgt": "垂直基层包装 (3×)"
+    },
+    "1b77a0d7014b3103": {
+      "src": "**Audio Codec / Spectrogram VAE**",
+      "tgt": "**音频编解码器/光谱图 VAE**"
     },
     "1bab5e6e39bc57cc": {
       "src": "Cuts model VRAM nearly in half with negligible visual loss; native hardware acceleration on RTX 40/50-series GPUs.",
@@ -591,6 +675,10 @@
     "1c91694169939cd0": {
       "src": "for photorealism;",
       "tgt": "对于摄影现实主义;"
+    },
+    "1c9e2a3a47b40258": {
+      "src": "**Image Workflow** → See [0]",
+      "tgt": "**图像工作流程** →查看 [0]"
     },
     "1caff122aff7a5c0": {
       "src": "Nœud de bouteille",
@@ -612,6 +700,10 @@
       "src": "Tie in safely for climbing or rescue",
       "tgt": "为了爬上或救援,安全地绑起来"
     },
+    "1dc7a5b58d6eb394": {
+      "src": "Part 1 — Rope Anatomy, Materials & Safety Physics",
+      "tgt": "第1部分 绳子解剖学,材料和安全物理"
+    },
     "1de3df70ddf4faab": {
       "src": "Steps",
       "tgt": "步骤"
@@ -619,6 +711,10 @@
     "1e14d6a02974deea": {
       "src": "Anchor the far end securely (e.g., Bowline or Round Turn).",
       "tgt": "坚固地固定远端 (例如,弓线或圆转)."
+    },
+    "1e9dd1ac935e5778": {
+      "src": "**SDXL** (2023)",
+      "tgt": "其他类型:"
     },
     "1ea442a134b2a184": {
       "src": "No",
@@ -631,6 +727,14 @@
     "1f01981abced972e": {
       "src": "普通扎法 / 缠绕收尾",
       "tgt": "普通扎法 / 绕收尾"
+    },
+    "1f3b26046011c3a4": {
+      "src": "**MMAudio**",
+      "tgt": "听起来很好"
+    },
+    "1f5968154e978d67": {
+      "src": "*Track B (Fast Native A/V)*: Text + Depth/Motion IC-LoRA → **LTX-2.5** single-pass audio+video → spatial upscale.",
+      "tgt": "*B轨道 (快速原生A/V) *:文字+深度/运动IC-LoRA → **LTX-2.5**单通道音频+视频 →空间高端."
     },
     "1f9c3beff22622b2": {
       "src": "The universal gold standard for climbing harness tie-ins and rescue anchors - retains ~75-80% rope strength, resists dynamic falls, and is trivial to inspect visually.",
@@ -672,6 +776,10 @@
       "src": "Community standard (via",
       "tgt": "欧洲标准 (通过"
     },
+    "201c30a96841c7ce": {
+      "src": "**Global Names**: Snake Knot (*EN*) · スネークノット / 蛇結び (*JP*) · 蛇结 / *Shé jié* (*CN*) · *Schlangenknoten* (*DE*) · *Nœud de serpent* (*FR*) · *Nudo serpiente* (*ES*) · **ABoK #568**",
+      "tgt": "**全球名称**:蛇结 (*EN*) · スネークノット / 蛇結び (*JP*) • 蛇结 / *Shé jié* (*CN*) ● *Schlangenknoten* (*DE*) ■ *Nœud de serpent* (*FR*) ・ *Nudo serpiente* (*ES*)"
+    },
     "204bda7b8d6fd626": {
       "src": "Zeppelin Bend / Ashley's Bend",
       "tgt": "泽普林曲线/阿什利曲线"
@@ -684,17 +792,21 @@
       "src": "FLUX.2, Qwen-Image, SD 3.5",
       "tgt": "现在,我们需要更多的信息."
     },
+    "20d51c102c50e2e8": {
+      "src": "**Working End**",
+      "tgt": "工作结束"
+    },
     "20ef38ae41803332": {
       "src": "Slide Together & Lock",
       "tgt": "一起滑动并锁定"
     },
     "2116bc62035e50a0": {
       "src": "Decoding high-resolution images or 121-frame 720p videos can spike VRAM - switch from [0] to [1] in ComfyUI whenever you hit out-of-memory errors at the final step.",
-      "tgt": "解码高分辨率图像或121画幅的720p视频可能会使VRAM升高 - 在ComfyUI中从[0]切换为 [1]每当你在最后一步击中内存错误时."
+      "tgt": "解码高分辨率图像或121画幅的720p视频可能会使VRAM升高 - 在ComfyUI中,每当你在最后一步击中out-of-memory错误时,从[0]切换到 [1]."
     },
     "2171ad53937443ca": {
       "src": "6.2 Timber Hitch & Canadian Jam Knot",
-      "tgt": "6.2 木材扣和加拿大果汁结"
+      "tgt": "6.2 木材切断和加拿大果糖结"
     },
     "2173153b79c675bb": {
       "src": "Level 6 (Fishing)",
@@ -712,6 +824,10 @@
       "src": "Part 2  -  Level 1: Installing Your Core Local Hub (ComfyUI)",
       "tgt": "第2部分 - 一级:安装您的核心本地中心 (ComfyUI)"
     },
+    "21c708a23577c45a": {
+      "src": "A closed circle where the working end crosses **over** the standing part",
+      "tgt": "一个闭圈,工作端穿过站立部分"
+    },
     "220ef2446d4a9fd1": {
       "src": "Einfaches Takling",
       "tgt": "艾因法奇斯·塔克林"
@@ -723,6 +839,10 @@
     "2229222f6593082c": {
       "src": "水结 / 扁带结",
       "tgt": "水结 / 带结"
+    },
+    "226215f111682af4": {
+      "src": "**Week 8**",
+      "tgt": "在第8周"
     },
     "2262900c546c503a": {
       "src": "Bring both ends up and tie a single loose overhand half-knot centered over the top opening.",
@@ -755,6 +875,14 @@
     "2301f0c0cf6f5422": {
       "src": "Nœud de Prusik",
       "tgt": "普鲁西克节"
+    },
+    "23247b7c66da53b8": {
+      "src": "**Combine two strings of unequal thickness**",
+      "tgt": "**结合两根不等厚度的弦**"
+    },
+    "2347ee850ed480c1": {
+      "src": "**Using Square Knot for heavy joining**",
+      "tgt": "**使用方节结用于重型结合**"
     },
     "2351b7b684bdbe6a": {
       "src": "Recipes & Cooking",
@@ -820,6 +948,10 @@
       "src": "Single continuous flexible silk or nylon braided cord (traditionally auspicious crimson red)",
       "tgt": "单一连续的柔性丝或尼龙编织绳 (传统上是吉祥的红色)"
     },
+    "258485421d2c889a": {
+      "src": "Ceremonial gift wrapping, wedding & milestone envelopes (*goshugi-bukuro*)",
+      "tgt": "仪式礼物包装,婚礼和里程碑信封 (*goshugi-bukuro*)"
+    },
     "26231e8ac0f5dfa1": {
       "src": "アンカーベンド",
       "tgt": "安卡贝ンド"
@@ -827,6 +959,10 @@
     "263ab307cd66372c": {
       "src": "Turn / Round Turn",
       "tgt": "转 / 回转"
+    },
+    "26bd06d1e3becfc9": {
+      "src": "Global Open Source (*lllyasviel*)",
+      "tgt": "全球开源 (*lllyasviel*)"
     },
     "27568ba4a53f250d": {
       "src": "Using Square Knot for heavy joining",
@@ -839,6 +975,14 @@
     "27f1fc37e2cb4b23": {
       "src": "Steps (Twist Method)",
       "tgt": "步骤 (扭曲方法)"
+    },
+    "280c97d5c4d38348": {
+      "src": "3.5 Bonus Everyday Handles: Cross-Parcel Box Binding & Japanese *Furoshiki*",
+      "tgt": "3.5 奖金日常处理:跨包裹盒绑定&日语 *Furoshiki*"
+    },
+    "281c39f359484534": {
+      "src": "Right Panel: Cobra Weave / Solomon Bar (Chinese *Pingjie* / 平结编织) — Cushioned Grip",
+      "tgt": "右面板:Cobra Weave/Solomon Bar (中文 *Pingjie* / 平结编织)"
     },
     "28257b9fedea30e0": {
       "src": "Ashley's Bend (ABoK #1452)",
@@ -870,7 +1014,7 @@
     },
     "2928aa0f8c18084b": {
       "src": "Write a unified prompt describing both visual action and soundscape (e.g., \"close-up of espresso pouring into a ceramic cup on a wooden counter; crisp liquid pouring sound, gentle cafe murmur in the background\").",
-      "tgt": "写出一个统一的提示,描述视觉动作和声音场景 (例如:\"在木头柜台上将咖啡杯倒入陶器杯中;清脆的液体倾倒声音,背景是咖啡馆的温和噪音\")."
+      "tgt": "写出一个统一的提示,描述视觉动作和声音场景 (例如\",在木头柜台上将咖啡杯倒入陶 ?? 杯中;清脆的液体倾倒声音,背景下温和的咖啡馆噪音\")."
     },
     "292c06f0045a45d0": {
       "src": "Category",
@@ -910,7 +1054,7 @@
     },
     "2aa1662c5ada5690": {
       "src": "Pull downward smoothly to multiply your tensioning leverage, then lock directly below the pulley loop with two half-hitches (or a slipped half-hitch for quick unloading).",
-      "tgt": "轻轻地拉下来,以乘以你的拉伸杆,然后用两个半扣 (或滑半扣以快速卸载) 直接锁在螺旋圈下面."
+      "tgt": "轻松拉下来,以乘以你的拉伸杆,然后用两个半扣 (或滑半扣以快速卸载) 锁在滑轮循环下方."
     },
     "2aaa39b74557c804": {
       "src": "Music, Voice & Foley Workflow → See [0]",
@@ -919,6 +1063,10 @@
     "2ae0255198e67033": {
       "src": "Provide the exact transcript of the reference clip (improves phonetic alignment dramatically in F5-TTS and CosyVoice).",
       "tgt": "提供参考片段的确切成绩单 (在F5-TTS和CosyVoice中显著改善语音对齐)."
+    },
+    "2b2114206d4ebfb9": {
+      "src": "Level 5 — Outdoor & Hammock Craft",
+      "tgt": "第五级 户外和吊床工艺"
     },
     "2b3ab0a98b662a82": {
       "src": "~14-24 GB (smart offloading)",
@@ -936,6 +1084,10 @@
       "src": "バイト / 折り返し",
       "tgt": "バイト / 折り返し"
     },
+    "2c44262b2808f4fb": {
+      "src": "[0] / [1], **SageAttention**, **TeaCache**, multi-modal chained ComfyUI graphs",
+      "tgt": "[0] / [1], **SageAttention**, **TeaCache**,多模式链接的 ComfyUI 图表"
+    },
     "2c604ad63cfe2029": {
       "src": "4.4 Square Lashing & Japanese Otoko-Musubi (男結び)",
       "tgt": "4.4 方形冲击和日本 Otoko-Musubi (男結び)"
@@ -950,7 +1102,15 @@
     },
     "2cf5d4b7222b7fc3": {
       "src": "6.3 Bonus Camp Craft: Sheepshank & Complete 3-Knot Tarp Ridgeline",
-      "tgt": "6.3 奖金营地工艺: 羊皮和完整的3节点布线"
+      "tgt": "6.3 奖励营地手工艺:羊皮和完整的3节点布线"
+    },
+    "2d1066fcc40ec43a": {
+      "src": "**FramePack**",
+      "tgt": "图片包"
+    },
+    "2d903a78d0131372": {
+      "src": "**Choose a starter model for your hardware**:",
+      "tgt": "选择您的硬件的启动型号:"
     },
     "2db6e1d1e861eea2": {
       "src": "Make a handle to carry a bottle or jar",
@@ -968,9 +1128,17 @@
       "src": "止め結び",
       "tgt": "停止结"
     },
+    "2e21c2d011fe5288": {
+      "src": "Export the frame-aligned WAV and mix it beneath your dialogue and **ACE-Step 1.5** music bed in your NLE or [0].",
+      "tgt": "导出框架对齐的WAV并将其混合在您的NLE或[0]中的对话和**ACE-Step 1.5**音乐床下."
+    },
     "2ecb9326ac676a3c": {
       "src": "Retrace Strap 2 Flat",
       "tgt": "后拉带2平面"
+    },
+    "2f05272575ce0621": {
+      "src": "Add **two locking half-hitches** around the standing line, or use **Round Turn & Two Half-Hitches**",
+      "tgt": "在站立线上添加**两个锁定半扣**,或者使用**圆转&两个半扣***"
     },
     "2f06b65e0c9ebffb": {
       "src": "A. Cleat Hitch  -  Docking to a Boat Horn Cleat",
@@ -992,9 +1160,13 @@
       "src": "平结",
       "tgt": "平结"
     },
+    "300aa8772fbae7c0": {
+      "src": "**Week 5**",
+      "tgt": "第五个星期"
+    },
     "30b1015eb0f75ea9": {
       "src": "High grip; holds simple knots well",
-      "tgt": "具有较高的抓地力,能很好地保持简单的结."
+      "tgt": "具有较高的抓地能力;能很好地保持简单的结."
     },
     "30effb5a21807a47": {
       "src": "(Optional Advanced) Attach an IC-LoRA conditioning branch (depth map, Canny edge sequence, or reference motion track) to match exact choreography or camera blocking.",
@@ -1018,7 +1190,7 @@
     },
     "3208b6d8f355ef05": {
       "src": "When an object has straight or tapered walls with NO neck (buckets, flowerpots, wide jars) - or when thin cord digs painfully into your hand - combine these two techniques:",
-      "tgt": "如果某个物体的墙壁是直的或是有角形的,并且没有项 (水桶,花盆,宽容的瓶子) - - 或者当细线痛苦地挖入你的手中时 - - 结合这两种技术:"
+      "tgt": "如果某个物体的墙壁是直的或是有角形的,而且没有项 (水桶,花盆,宽容的瓶子) - - 或者当细线痛苦地挖入你的手中时 - - 结合这两种技术:"
     },
     "3212a726bd1ceb02": {
       "src": "Nœud de camionneur",
@@ -1040,6 +1212,10 @@
       "src": "Nudo Prusik",
       "tgt": "裸体普鲁西克"
     },
+    "3298f755510fad0e": {
+      "src": "**Zero-setup 1-click installer for beginners**",
+      "tgt": "对于初学者来说**"
+    },
     "32a08e9417a2d7c8": {
       "src": "Native Audio",
       "tgt": "国产音频"
@@ -1047,6 +1223,10 @@
     "32d06d3ac56638cc": {
       "src": "The 2026 open-weight local video handbook - covering Wan 2.2, LTX-2.5, HunyuanVideo 1.5, SkyReels-V1/V2, and FramePack, plus step-by-step ComfyUI production workflows and VRAM optimization techniques.",
       "tgt": "2026年开放式本地视频手册 - 涵盖Wan 2.2,LTX-2.5,HunyuanVideo 1.5,SkyReels-V1/V2和FramePack,以及步骤式的ComfyUI生产工作流程和VRAM优化技术."
+    },
+    "32d28722713bf7e6": {
+      "src": "**Week 4**",
+      "tgt": "第四个星期"
     },
     "33021cad58922b43": {
       "src": "Permissive research / open",
@@ -1068,13 +1248,17 @@
       "src": "Nœud Palomar",
       "tgt": "帕洛马尔节"
     },
+    "336c61fc656ef265": {
+      "src": "A closed circle where the working end crosses **under** the standing part",
+      "tgt": "一个封闭的圆,工作端穿过**下**的站立部分"
+    },
     "33954cc0f7b84238": {
       "src": "Nœud de serpent",
       "tgt": "蛇的结"
     },
     "33aeadaaaa454830": {
       "src": "Nudo siberiano / Evenk",
-      "tgt": "裸体西伯利亚/Evenk"
+      "tgt": "裸体西伯利亚人 / Evenk"
     },
     "33f3c26022d0406c": {
       "src": "Vuelta de cornamusa",
@@ -1088,13 +1272,25 @@
       "src": "Spanish",
       "tgt": "西班牙语"
     },
+    "34593eed4650133a": {
+      "src": "Part 1 — Core Concepts: Why Video Is Harder Than Images",
+      "tgt": "第1部分 核心概念:为什么视频比图像更难"
+    },
+    "34945656650ee8b2": {
+      "src": "**Constrictor Knot**",
+      "tgt": "紧缩结"
+    },
     "34969c93cf69ae73": {
       "src": "绕圈 / 死圈",
       "tgt": "绕圈 / 死圈"
     },
     "34b5acd6cd8cc746": {
       "src": "Fold the middle of a 1.2-1.5 m (4-5 ft) cord into two overlapping pretzel-like loops with a top arch and two tails hanging down.",
-      "tgt": "将1.2-1.5米 (4-5英尺) 的绳子的中间折叠成两个重叠的布雷兹尔式环,顶部的弧形和两个尾巴挂在下面."
+      "tgt": "将1.2-1.5米 (4-5英尺) 长的绳子的中间折叠成两个重叠的布雷兹尔式环,顶部的弧形和两个尾巴挂在下面."
+    },
+    "3506f2a278930c06": {
+      "src": "FLUX.2, Wan 2.2, SD 3.5",
+      "tgt": "现在我们要做些什么?"
     },
     "350bd89dedfb02ce": {
       "src": "Knots to Drill (5-10 Minutes Daily)",
@@ -1104,13 +1300,17 @@
       "src": "Thread the active working end through the open right loop, then pull firmly on the hidden left tail so the locking bight slides halfway underneath the coils, burying the join invisibly. Trim flush.",
       "tgt": "通过开放的右环,然后紧紧拉住隐藏的左尾,"
     },
+    "356185a6657fe5bf": {
+      "src": "**Make a loop in the middle of a rope**",
+      "tgt": "在绳子中间做一个循环."
+    },
     "357c2abaa8e0bdcf": {
       "src": "Bowline (EN) · もやい結び / Moyai-musubi (JP, from moyau = mooring a boat) · 称人结 (CN) · Palstek (DE) · Nœud de chaise (FR) · As de guía (ES) · Беседочный узел (RU) · ABoK #1010",
       "tgt": "弓线 (EN) · もやい結び / Moyai-musubi (JP,从 moyau = 停泊船) · 称人结 (CN) · Palstek (DE) · Nœud de chaise (FR) · As de guía (ES) · Беседочный узел (RU) · ABoK #1010"
     },
     "3596ecd8d817f2a6": {
       "src": "Timber Hitch (EN) · 立木結び (JP) · 拖木结 (CN) · Zimmermannsschlag (DE) · Nœud de bois (FR) · Vuelta de braza (ES) · ABoK #1665",
-      "tgt": "树木关 (英语:Timber Hitch) · 立木結び (JP) ·拖木结 (CN) · Zimmermannsschlag (DE) · 木头结 (FR) · 火焰之旅 (ES) · ABoK #1665"
+      "tgt": "树木关 (英语:Timber Hitch) · 立木結び (JP) ·拖木结 (CN) · Zimmermannsschlag (DE) · 木头结 (FR) · 火箭轮 (ES) · ABoK #1665"
     },
     "36201155eeffaaaf": {
       "src": "Figure-Eight Cross",
@@ -1124,9 +1324,17 @@
       "src": "单结",
       "tgt": "单结"
     },
+    "3687fcd08db25b2c": {
+      "src": "Bring both ends up and tie a single loose **overhand half-knot** centered over the top opening.",
+      "tgt": "把两端拉起来,并将一个宽松的半结绑在顶部开口的中心."
+    },
     "36a000346b070f6a": {
       "src": "Historical / ultra-low-VRAM experiments",
       "tgt": "历史/超低VRAM实验"
+    },
+    "36a8ca6614f83596": {
+      "src": "**Bight**",
+      "tgt": "现在我们要做些什么?"
     },
     "36ae3bc12f0da1c5": {
       "src": "Double Fisherman's Knot / Grapevine Bend (EN) · ダブルフィッシャーマンズノット (JP) · 双渔人结 (CN) · Doppelter Spierenstich (DE) · Double nœud de pêcheur (FR) · Nudo de pescador doble (ES) · ABoK #1415",
@@ -1150,7 +1358,7 @@
     },
     "37fb867ac7f66383": {
       "src": "Skip thin slippery shoelaces or stiff plastic twine while learning. Grab two 1.5-meter (5-foot) lengths of 6-8 mm braided cotton rope or 550 Type III Paracord in contrasting colors (e.g., navy and orange) so every over vs. under crossing is instantly obvious.",
-      "tgt": "在学习过程中跳过薄滑滑的鞋带或坚硬的塑料绳. 抓住两根1.5米 (5英尺) 长的6-8毫米编织棉绳或550型III帕拉克ॉर्ड,颜色对比 (例如,海军和 ?? 色),以便每次越过与越过都立即显而易见."
+      "tgt": "在学习过程中跳过薄滑滑的鞋带或坚硬的塑料绳. 抓住两根1.5米 (5英尺) 长的6-8毫米编织棉绳或550型III帕拉克ॉर्ड,以相反的颜色 (例如,海军和 ?? 色),以便每次越过与越过都立即显而易见."
     },
     "3817348fe782ae0f": {
       "src": "8.2 Water Knot (Tape Bend / Ring Bend)  -  Joining Flat Webbing Straps",
@@ -1163,6 +1371,10 @@
     "3842dc7641fdc396": {
       "src": "Barrel Hitch",
       "tgt": "桶接头"
+    },
+    "3848f43deb2308a5": {
+      "src": "**Marlinespike Hitch**",
+      "tgt": "马林斯派克·希奇"
     },
     "385758e839c440fe": {
       "src": "西伯利亚结",
@@ -1191,6 +1403,10 @@
     "395cfeea001970ce": {
       "src": "Tighten Flat",
       "tgt": "紧张平面"
+    },
+    "395d98901f335a58": {
+      "src": "**DiffRhythm**",
+      "tgt": "其他节奏"
     },
     "39b2457147c45fee": {
       "src": "Friction Braking & Automatic Reversal",
@@ -1260,10 +1476,6 @@
       "src": "元端 (もとたん)",
       "tgt": "元端 (もとたん)"
     },
-    "3bc0ab8877c9226a": {
-      "src": "on the front), then tuck the tip back under both wraps parallel to the navy line.",
-      "tgt": "在前面),然后把尖端放在两只包裹的底下,并行于海军线."
-    },
     "3be498202e0167a5": {
       "src": "Industry-standard node engine with day-one support for every new model & LoRA",
       "tgt": "每个新型号和LoRA的第一天支持的行业标准节点引擎"
@@ -1274,7 +1486,7 @@
     },
     "3c1c67aa5ed8ca7e": {
       "src": "二重もやい結び",
-      "tgt": "二重,也,也结."
+      "tgt": "二重也也和结."
     },
     "3c51795586bb6c58": {
       "src": "Ceremonial gift wrapping, wedding & milestone envelopes (goshugi-bukuro)",
@@ -1284,6 +1496,10 @@
       "src": "1-Second Untie Trick: Flip the knot over and push the curved collar forward toward the standing line - it breaks its own back and falls open.",
       "tgt": "一秒钟解结技巧:把结子翻过来,把曲的领子向前推到站立线上 - - 它会打破自己的背部,掉下来."
     },
+    "3c72390f7f52c0b1": {
+      "src": "2. **Set the Knot**: Pre-tension all exits firmly by hand before trusting real weight.",
+      "tgt": "2. **设置结**:在依靠真实重量之前,先按手紧张所有出口."
+    },
     "3c98cdb2c407d821": {
       "src": "Friendly UI over ComfyUI backend",
       "tgt": "在 ComfyUI 后端上使用友好的UI"
@@ -1292,6 +1508,10 @@
       "src": "Bowline on a Bight",
       "tgt": "一个海湾上的弓线"
     },
+    "3ca4abbffb31c346": {
+      "src": "Always hang your strap directly onto the **rigid toggle shaft**, never the sliding rope loop",
+      "tgt": "永远把皮带直接挂在硬切换轴上,"
+    },
     "3ce8417ceeb213b9": {
       "src": "Wrapping knife handles, trekking poles, axe necks, flashlight bodies, or finishing natural rope ends with zero exposed knots.",
       "tgt": "包装刀柄,徒步旅行杆,斧头,手电筒,或完成自然绳的结尾没有露面的结."
@@ -1299,6 +1519,10 @@
     "3cfa0f54b0213e8e": {
       "src": "China (Alibaba)",
       "tgt": "中国 (阿里巴巴)"
+    },
+    "3d40002e8b7cffc2": {
+      "src": "**Kokoro-82M**",
+      "tgt": "科科罗-82M"
     },
     "3da0cb940d8970b2": {
       "src": "Pull all four exits snugly to set.",
@@ -1312,9 +1536,17 @@
       "src": "Level 1  -  Foundations & Core 6",
       "tgt": "一级 - 基础和核心"
     },
+    "3e1ab1d313da84e3": {
+      "src": "**Motion / Camera / IC-LoRA**",
+      "tgt": "动作/摄像头/IC-LoRA"
+    },
     "3e427359def3d3c8": {
       "src": "Locks a specific illustration style, film stock, or product aesthetic",
       "tgt": "锁定特定的插图风格,电影库存或产品美学"
+    },
+    "3e446be6ee49b9ad": {
+      "src": "**Steps**: (1) Make **1.5 full wraps** around the post; (2) tie a **first Half-Hitch** around the standing part; (3) tie a **second Half-Hitch** in the same direction right beside the first and snug tightly.",
+      "tgt": "**步骤**: (1) 在柱子周围进行**1.5全包裹**; (2) 在站立部分周围绑定**第一个半打**; (3) 在第一个旁边,在同一个方向上绑定一个**第二个半打."
     },
     "3e68c781a60c9183": {
       "src": ") for fitting 12B-32B image/video models onto 8-16 GB cards. Prefer",
@@ -1332,9 +1564,17 @@
       "src": "Always hang your strap directly onto the rigid toggle shaft, never the sliding rope loop",
       "tgt": "总是把皮带直接挂在刚性切换轴上,从来没有滑动绳子循环"
     },
+    "3f21a5add687263d": {
+      "src": "- **French**: *\"Le **serpent** sort du puits, fait le tour de l'arbre et rentre dans le puits.\"*",
+      "tgt": "- 法语: \"蛇从井里走,走在树上,回到井里\"."
+    },
     "3f5298b630169589": {
       "src": "One of the Eight Auspicious Symbols - an uninterrupted interwoven lattice with no visible beginning or end, representing eternity, boundless good fortune, and interconnected harmony.",
       "tgt": "代表永恒,无限的好运,以及相互关联的和睦."
+    },
+    "3f541a64a1681590": {
+      "src": "**Loaders**: [0] + [1] / [2] + [3]",
+      "tgt": "**加载器**: [0] + [1] / [2] + [3]"
     },
     "3f6dba5f5b8bcd02": {
       "src": "Place Over Bottle Neck",
@@ -1344,13 +1584,21 @@
       "src": "[0] → [1] (ComfyUI embeds the full workflow JSON inside the PNG metadata - drag any generated PNG back onto ComfyUI to reload its exact graph!).",
       "tgt": "[0] → [1] (ComfyUI将整个工作流JSON嵌入PNG元数据中 - 将生成的PNG拖回Comfy UI以重新加载其确切图形!)."
     },
+    "3f94703a2251feed": {
+      "src": "via **ComfyUI-Manager → Snapshot** before updating.",
+      "tgt": "在更新之前使用 **ComfyUI-Manager →快照**."
+    },
     "3fb70fc59b22d008": {
       "src": "Cleat Hitch",
-      "tgt": "关键字:"
+      "tgt": "关节扣"
     },
     "3fba8f36d2792882": {
       "src": "(1) Wrap around the post and cross over the standing part forming an [0]; (2) wrap around the post a second time below the crossing; (3) tuck the working end under the diagonal crossing bar and pull taut.",
       "tgt": "(1) 绕着柱子,并穿过站立部分,形成[0]; (2) 在交叉点下方再次绕着杆子; (3) 将工作端插入对角交叉杆下,并拉紧."
+    },
+    "3fc26b67cfca070d": {
+      "src": "Select **Qwen-Image** as your base diffusion model.",
+      "tgt": "选择 **Qwen-Image**作为您的基本扩散模型."
     },
     "3fd67570af958d55": {
       "src": "China / Global",
@@ -1363,6 +1611,14 @@
     "40536dd8a0e2d0c7": {
       "src": "Generation",
       "tgt": "一代一代"
+    },
+    "406c60318f91f7fa": {
+      "src": "**Sheepshank**",
+      "tgt": "这里是我的家."
+    },
+    "4074320ccf2636d1": {
+      "src": "**Yes (single pass)**",
+      "tgt": "是的 (单通票)"
     },
     "40949341a41d1026": {
       "src": "Second pass: [0] (tiled latent diffusion at [1]) to hallucinate crisp skin pores, fabric weave, and architectural micro-detail up to 4K without blowing VRAM.",
@@ -1378,7 +1634,7 @@
     },
     "40ef26ff0f9bfc72": {
       "src": "Adjustable Jewelry & Lanyard Hack",
-      "tgt": "可调节珠宝和连衣帽"
+      "tgt": "可调节珠宝和绳子"
     },
     "4116927e80ec998f": {
       "src": "Permanent Binding Caution",
@@ -1484,9 +1740,17 @@
       "src": "Tuck the working end back down into the same loop parallel to its entry. Hold the working end and loop leg together while pulling the standing part upward to set the collar.",
       "tgt": "将工作端重新插入同一个循环,并行于其入口. 保持工作端和循环腿在一起,同时将站立部分向上拉动以设置领."
     },
+    "44dad274672f7ccc": {
+      "src": "ComfyUI-MMAudio",
+      "tgt": "舒适的UI-MMAudio"
+    },
     "45610771d18986ae": {
       "src": "Belegen einer Klampe",
       "tgt": "一个小镇."
+    },
+    "4573c76f1a8dcafd": {
+      "src": "**Watch Model Licenses Before Commercial Use**: Apache 2.0 and MIT models (**Wan 2.2**, **ACE-Step 1.5**, **F5-TTS**, **CosyVoice 3.0**, **Kokoro-82M**) have minimal commercial friction. Community-licensed models (**FLUX.2 Dev**, **LTX-2.5**, **SD 3.5**, **HunyuanVideo**, **YuE2** weights) carry revenue caps, regional clauses, or non-commercial restrictions—always read the model card's",
+      "tgt": "**商业使用前的观看模型许可**:Apache 2.0和MIT模型 (**Wan 2.2**,**ACE-Step 1.5**, **F5-TTS**, ****CosyVoice 3.0**, ***Kokoro-82M**) 具有最小的商业摩擦.社区授权的模型 (***FLUX.2 Dev**,***LTX-2.5**,[7]SD 3.5**,[8]HunyuanVideo**,[9]YuE2**权重) 带有收入上限,区域条款或非商业限制."
     },
     "45ca56d179d4788c": {
       "src": "Related",
@@ -1508,6 +1772,10 @@
       "src": "Adjust tension on a tent guyline or clothesline",
       "tgt": "调整帐棚线或洗衣线上的紧张"
     },
+    "4716d17ed2150aea": {
+      "src": "**Ceremonial gift wrapping, toggles & decorative art**",
+      "tgt": "**仪式礼物包装,切换和装饰艺术**"
+    },
     "471e4566a67ba539": {
       "src": "Sheet Bend / Weaver's Knot (EN) · 一重つぎ (JP) · 接绳结 (CN) · Schotstek (DE) · Nœud d'écoute (FR) · Vuelta de escota (ES) · ABoK #1430 / #1434",
       "tgt": "· 一重つぎ (JP) · 接绳结 (CN) · Schotstek (DE) · Nœud d'écoute (FR) · Vuelta de escota (ES) · ABoK #1430 / #1434"
@@ -1520,6 +1788,10 @@
       "src": "Loses Ende",
       "tgt": "失败了"
     },
+    "47ba78060c76d2b2": {
+      "src": "MMDiT",
+      "tgt": "其他类型"
+    },
     "47bcb954c9fc1abe": {
       "src": "Wrap & Tuck Through",
       "tgt": "包裹并插入"
@@ -1527,6 +1799,10 @@
     "47d42771b46a23b0": {
       "src": "绳弯 / U形弯",
       "tgt": "绳 ?? / U形 ??"
+    },
+    "48221674c63c3adc": {
+      "src": "Ultra-fast, tiny 82M model; runs smoothly even on **CPU**",
+      "tgt": "超快,微小的82M型号;即使在**CPU**上运行顺利"
     },
     "482575f785d35360": {
       "src": "8.2 Chinese Button Knot (Niu-kou-jie / 纽扣结) & Korean Danchu Maedeup (단추매듭)",
@@ -1560,6 +1836,10 @@
       "src": "ACE-Step 1.5 (MIT, <4GB), YuE2",
       "tgt": "试验结果显示出,ACE-步骤1.5 (MIT,<4GB),YuE2"
     },
+    "48f2b88f67eaa508": {
+      "src": "**Style / Genre Prompt**: Specify genre, mood, vocal type, key/BPM, and instrumentation (e.g., [0]).",
+      "tgt": "**风格/类型提示**: 指定类型,情绪,声调,键/BPM和仪器 (例如[0])."
+    },
     "4910bc259db51c13": {
       "src": "Square Knot / Reef Knot (EN) · 本結び / 真結び (JP) · 平结 (CN) · Kreuzknoten (DE) · Nœud plat (FR) · Nudo llano / rizo (ES) · ABoK #1405",
       "tgt": "平方结/珊瑚结 · 本結び / 真結び (JP) · 平结 (CN) · Kreuzknoten (DE) · 结平 (FR) · Nudo llano / rizo (ES) · ABoK #1405"
@@ -1568,21 +1848,29 @@
       "src": "Apply a gentle high-pass filter ([0]) and normalize via [1]:",
       "tgt": "应用一个温柔的高通道过 ?? 器 ([0]) 并通过 [1] 正常化:"
     },
+    "493324c0f11f48d3": {
+      "src": "**Always match the exact VAE to the model family**: Place VAEs in [0] and load the specific VAE shipped with FLUX.2, Qwen-Image, Wan 2.2, or LTX-2.5.",
+      "tgt": "**始终与模型家族准确匹配VAE**:将VAE放置在[0],并加载与FLUX.2,Qwen-Image,Wan 2.2或LTX-2.5交付的特定VAE."
+    },
     "49495837bbc1a560": {
       "src": "Start Here (Levels 0-1): [0]  -  Rope anatomy, strength efficiency physics, safety rules, and your first 6 essential knots (Plates [1]-[2]).",
-      "tgt": "开始这里 (0-1级):[0] - 绳子解剖学,强度效率物理,安全规则,以及您的第6个基本结 (板 [1]- [2])."
+      "tgt": "开始在这里 (0至1级) [0] - 绳子解剖学,强度效率物理,安全规则,以及您的第6个基本结 (平板 [1]-[2])."
     },
     "4961b89de2a527ad": {
       "src": "A. Siberian Hitch (Evenk / Nenets Quick-Release Hitch)",
-      "tgt": "A.西伯利亚扣 (Evenk / Nenets快速释放扣)"
+      "tgt": "A. 西伯利亚扣 (Evenk / Nenets快速释放扣)"
     },
     "498aaf9af4982ba3": {
       "src": "Watch Model Licenses Before Commercial Use",
       "tgt": "在商业使用之前查看模型许可证"
     },
+    "49aa1879b5e60141": {
+      "src": "*Voice / Dubbing*: 3-second clean reference clip → **CosyVoice 3.0 / Qwen3-TTS / F5-TTS** (or **Kokoro-82M** for instant preset voices).",
+      "tgt": "*语音/翻唱*:3秒的清洁参考片段 → **CosyVoice 3.0 / Qwen3-TTS / F5-TTS** (或**Kokoro-82M**即时预设声音)."
+    },
     "49b199f56f79d617": {
       "src": "Dock a boat to a cleat or tie onto an anchor ring",
-      "tgt": "将船停靠在船尾或绑定在一个 якорь环上"
+      "tgt": "将船停泊在船尾或绑定在一个 якорь环上"
     },
     "49ca188d9a95c00a": {
       "src": "Mixture-of-Experts (high-noise + low-noise experts) & dense 5B; top open T2V/I2V quality + huge LoRA ecosystem",
@@ -1596,17 +1884,29 @@
       "src": "Pomme de touline",
       "tgt": "豆腐"
     },
+    "4a158ef56b6f78e7": {
+      "src": "ComfyUI / SwarmUI / Draw Things",
+      "tgt": "舒适UI / SwarmUI / 绘制东西"
+    },
     "4a4fed59ce2c0352": {
       "src": "プルージック",
       "tgt": "普鲁吉克"
     },
     "4a54439414c8115c": {
       "src": "Nudo de cinta / agua",
-      "tgt": "裸体的皮带/水"
+      "tgt": "带皮的裸体/水"
     },
     "4a68b5ed4108ee82": {
       "src": "テープ結び",
       "tgt": "磁带结"
+    },
+    "4ab102f28a0da593": {
+      "src": "**Chinese *Zhongguo Jie* (中国结)**",
+      "tgt": "华人中文 (中国结)"
+    },
+    "4ab1b46febe2f149": {
+      "src": "**Around the Tree**: Wrap the working end **behind and around** the vertical standing part.",
+      "tgt": "围绕树:把工作端绕在垂直站立部分的背后."
     },
     "4b148872b2552760": {
       "src": "Nudo diamante",
@@ -1652,6 +1952,10 @@
       "src": "モンキーフィスト / 猿の拳",
       "tgt": "猿的拳头"
     },
+    "4d3c900f67788023": {
+      "src": "**Yes** (diffusion)",
+      "tgt": "是的 (扩散)"
+    },
     "4d670d3e345e5a04": {
       "src": "1.1 Rope & Knot Anatomy",
       "tgt": "1.1 绳和结的解剖学"
@@ -1668,9 +1972,17 @@
       "src": "Speed Distillation LoRA",
       "tgt": "速度蒸留LORA"
     },
+    "4e603a1c9e2075b4": {
+      "src": "**Origin**: Created by square-rigged sailors to weight the end of a thin *heaving line* thrown from ship to dock.",
+      "tgt": "**起源**:由方形船员创建,用于将从船上扔到码头的薄线的末端重量."
+    },
     "4e999d3466eb66bc": {
       "src": "Global / China (m-a-p)",
       "tgt": "全球/中国 (m-a-p)"
+    },
+    "4ea551096239be45": {
+      "src": "**Short tails on a Water Knot**",
+      "tgt": "短尾巴在水结上"
     },
     "4ecbb519d6136a2e": {
       "src": "シベリアンヒッチ",
@@ -1702,7 +2014,7 @@
     },
     "500c8fa0b7cb9152": {
       "src": "Japanese Saltwater Classic: The FG Knot (Fine Grip / GT Knot)",
-      "tgt": "日本盐水经典:FG结 (精确抓住/GT结)"
+      "tgt": "日本盐水经典:FG结 (精致抓住/GT结)"
     },
     "5031e67257fba63e": {
       "src": "[0]  -  Fast Chinese mirrors and Asian open-source ecosystem",
@@ -1730,7 +2042,7 @@
     },
     "5222230a1a46967e": {
       "src": "EDC & Camp Craft (Levels 4 & 5): [0]  -  Snake & Diamond knife lanyards, Monkey's Fist fobs, Common Whipping, Marlinespike hammock toggles, Farrimond guylines, Timber Hitch, and Canadian Jam compression (Plates [1]-[2]).",
-      "tgt": "EDC和营地工艺 (4级和5级):[0] - 蛇和钻石刀带,猿拳扣,普通鞭打,马林斯派克吊带切换器,法里蒙德的吉林线,木头扣,加拿大果糖压缩 (板 [1]- [2])."
+      "tgt": "EDC和营地工艺 (4级和5级):[0] - 蛇和钻石刀带,猿拳扣,普通鞭打,马林斯派克吊带切换器,法里蒙德吉林,木材扣,加拿大果汁压缩 (板 [1]- [2])."
     },
     "52389434ade491a0": {
       "src": "Copy [0] to [1] in ComfyUI (or configure SwarmUI's model folder path) so ComfyUI, SwarmUI, and Forge Neo all share one single [2] folder on disk.",
@@ -1764,6 +2076,10 @@
       "src": "Nudo margarita",
       "tgt": "裸体马格丽塔"
     },
+    "53374b60a951a634": {
+      "src": "Part 1 — Hardware, VRAM & Quantization Foundations",
+      "tgt": "第1部分 硬件,VRAM和量化基础"
+    },
     "535224a0bc2928ea": {
       "src": "Multilingual Memory Stories (Same Geometry Worldwide)",
       "tgt": "多语言记忆故事 (全球相同的几何)"
@@ -1787,6 +2103,10 @@
     "5480a923c087070d": {
       "src": "Rectified Flow Transformer + VLM encoder",
       "tgt": "纠正流量变压器+VLM编码器"
+    },
+    "549a13bd237d6909": {
+      "src": "**Trucker's Hitch**",
+      "tgt": "卡车司机的困境"
     },
     "54b39dc6f74c7e85": {
       "src": "Combining two strings or ropes of unequal thickness or different materials (e.g., thin twine to thick cord).",
@@ -1858,7 +2178,7 @@
     },
     "571dacde5d189de6": {
       "src": "B. Canadian Jam Knot (Arbor Knot)  -  High-Compression Bundle Cinch",
-      "tgt": "B. 加拿大果糖结 (Arbor Knot) - 高压缩捆绑扣"
+      "tgt": "B. 加拿大果糖结 (Arbor Knot) - 高压缩捆绑式扣扣"
     },
     "574c26f66b15bc0f": {
       "src": "Best for Cobra handles, Monkey's Fists, and full-size knife lanyards. Pro tip: Pull out the 7 white inner core strands (\"gutting\") to wrap flat, slim knife or tool handles.",
@@ -1871,6 +2191,10 @@
     "57caafb1e3ae8cdc": {
       "src": "Origin / Language Focus",
       "tgt": "起源/语言重点"
+    },
+    "581b862ca9026d0d": {
+      "src": "DiT",
+      "tgt": "其他类型"
     },
     "5820f19cf715153e": {
       "src": "[0]  -  Tomato and egg stir-fry recipe",
@@ -1888,13 +2212,25 @@
       "src": "Troubleshooting & Pitfalls",
       "tgt": "解决问题和陷 ??"
     },
+    "58781e66f4ebbba6": {
+      "src": "**Clean form-based UI + cutting-edge models**",
+      "tgt": "**基于清洁形式的UI+最先进的模型**"
+    },
     "588824c59ffb63e7": {
       "src": "Case B: Making Handles & Carrying Objects (Bottles, Buckets, Boxes & Grips)",
       "tgt": "案例B:制作手柄和携带物体 (瓶子,桶,盒子和握手)"
     },
+    "5891f4cc33a47cee": {
+      "src": "**Chinese Button Knot**",
+      "tgt": "在中国,"
+    },
     "58ac95ab5345d560": {
       "src": "Shortcut: Figure-Eight on a Bight",
       "tgt": "捷径:海湾上的八人形"
+    },
+    "58cb83374c2c7151": {
+      "src": "**Drag firewood logs or compress a sleeping pad tight**",
+      "tgt": "**拖动柴木或紧紧地压缩床包**"
     },
     "58cefd331e032ce7": {
       "src": "Generational Evolution (2022 → 2026)",
@@ -1903,6 +2239,10 @@
     "58f55ce8f0ca82e7": {
       "src": "Dress a symmetrical ceremonial Awaji-musubi and spherical Button Knot toggle",
       "tgt": "穿上一个对称的仪式Awaji-musubi和球形按键结切换"
+    },
+    "59252f7bd8aed016": {
+      "src": "**Core 4-Stage Node Graph**:",
+      "tgt": "核心四阶段节点图:"
     },
     "592cc1e7307d6f92": {
       "src": "Form a Bight (Thick Rope)",
@@ -1916,6 +2256,14 @@
       "src": "Draw Things (Metal) or ComfyUI / MLX backends with [0] / [1] checkpoints",
       "tgt": "绘制物体 (金属) 或 ComfyUI / MLX 后端具有 [0] / [1] 检查点"
     },
+    "594967b15b1099bb": {
+      "src": "**History**: First printed in 1914 as the **\"Lineman's Rider\"** by American telegraph workers, then named by British glacier climbers in the 1928 *Alpine Journal*—\"Queen of Knots.\"",
+      "tgt": "在1928年\"阿尔卑斯日报\"中被英国冰川登山者命名为\"结之女王\"."
+    },
+    "59661133456766b4": {
+      "src": "Video generation adds a **time axis ([0])** on top of height and width ([1]):",
+      "tgt": "视频生成在高度和宽度 ([1]) 上添加了一个**时间轴 ([0])**:"
+    },
     "598dca1d46091676": {
       "src": "Nudo canadiense",
       "tgt": "加拿大裸体运动员"
@@ -1924,9 +2272,17 @@
       "src": "3.3 Bottle Sling (Jug Sling)  -  Bottle Carrying Handle",
       "tgt": "3.3 瓶架 (瓶架) - 瓶装手柄"
     },
+    "59fccf4f47ba25f5": {
+      "src": "**SwarmUI**",
+      "tgt": "这里是我的家."
+    },
     "5a21ea36a152df39": {
       "src": "Unterhand-Auge",
       "tgt": "下手大手"
+    },
+    "5a4edc954c52faeb": {
+      "src": "**Common Whipping**",
+      "tgt": "现在,我们要做些什么?"
     },
     "5a742e3660173a68": {
       "src": "Nœud de jambe de chien",
@@ -1948,13 +2304,25 @@
       "src": "Everyday Problem-Solving (Level 2): [0]  -  Combining unequal/slick strings, bottle & bucket handles, braided paracord grips, and tensioned cargo tie-downs (Plates [1]-[2]).",
       "tgt": "日常问题解决 (二级):[0] - 结合不平等/滑动的绳子,瓶子和水桶手柄,编织的双绳手柄和紧张的货物绑定 (板 [1]- [2])."
     },
+    "5bb741c1590875f9": {
+      "src": "8.1 Japanese *Awaji-Musubi* (あわじ結び — Abalone Knot)",
+      "tgt": "8.1 日本语 *Awaji-Musubi* (あわじ結び)"
+    },
     "5bc386e6398c4f9e": {
       "src": "Mask flaws (hands, jewelry, background artifacts) in ComfyUI's Mask Editor (or InvokeAI's unified canvas) and re-denoise only the masked region at [0].",
       "tgt": "在ComfyUI的面具编辑器 (或InvokeAI的统一帆布) 中掩盖缺陷 (手,珠宝,背景文物) 并仅在[0]重新表达掩盖区域."
     },
+    "5bd2e69b5bd953b7": {
+      "src": "**Zero extra inference latency** when merged into base weights ([0]).",
+      "tgt": "**零额外推理延迟**当合并为基础权重 ([0])."
+    },
     "5c199ea0adaa5ebb": {
       "src": "The Round Turn (1.5 wraps) creates capstan friction so you can hold massive strain with one hand while calmly tying the two locking half-hitches with the other - and it never jams onto the post.",
-      "tgt": "圆圈转 (1.5圈) 创造了卡普斯坦摩擦,所以你可以用一只手握住巨大的压力,同时平静地用另一只手绑定两个锁定半扣 - 它永远不会卡在杆上."
+      "tgt": "圆圈转 (1.5圈) 创造了卡普斯坦摩擦,因此你可以用一只手握住巨大的压力,同时平静地用另一只手绑定两个锁定半扣 - 它永远不会卡在杆上."
+    },
+    "5c25592791ab65b0": {
+      "src": "**Wrap Behind**: Pass the working end **underneath and behind** the standing part to the opposite side.",
+      "tgt": "**包裹后面**:把工作端**放在站立部分的下面和后面."
     },
     "5c3b6ab7f8ef2d5c": {
       "src": "CPU or 2 GB GPU",
@@ -1976,9 +2344,25 @@
       "src": "Taut-Line / Midshipman's Hitch",
       "tgt": "战斗线/中尉的困境"
     },
+    "5d55aacfb5b9c09f": {
+      "src": "**MIT** (code & weights)",
+      "tgt": "**MIT** (代码和权重)"
+    },
     "5d56cb50a3c66002": {
       "src": "Hitch jams instead of flipping smoothly",
       "tgt": "而不是顺利翻转."
+    },
+    "5d7662ba18d7e997": {
+      "src": "**Global Names**: Diamond Knot / Lanyard Knot (*EN*) · ダイヤモンドノット (*JP*) · 钻石结 / *Zuànshí jié* (*CN*) · *Diamantenknoten* (*DE*) · *Nœud de diamant* (*FR*) · *Nudo diamante* (*ES*) · **ABoK #787**",
+      "tgt": "**全球名称**:钻石结 / 兰雅德结 (*EN*) · ダイヤモンドノット (*JP*) 钻石結 / *Zuànshí jié* (*CN*) • *Diamantenknoten* (*DE*) ■ *Nœud de diamant* (*FR*)"
+    },
+    "5d76dd78fd675a1e": {
+      "src": "Code Apache 2.0 · Weights **CC BY-NC 4.0**",
+      "tgt": "代码Apache 2.0 · 重量 **CC BY-NC 4.0**"
+    },
+    "5da04a12fde9295a": {
+      "src": "Place **SD 3.5** (or SDXL) checkpoints in [0] or [1].",
+      "tgt": "在 [0] 或 [1] 中放置 **SD 3.5** (或 SDXL) 检查点."
     },
     "5dcca2cf5b7402f5": {
       "src": "Clip Into a Locking Pear (HMS) Carabiner",
@@ -1990,7 +2374,7 @@
     },
     "5dfe447931ae4a75": {
       "src": "Nudo de burel",
-      "tgt": "裸体的布雷尔"
+      "tgt": "裸体布雷尔"
     },
     "5e217a40859800eb": {
       "src": "4.3 Prusik Friction Hitch",
@@ -2004,6 +2388,10 @@
       "src": "Taut-Line Hitch",
       "tgt": "紧接线接头"
     },
+    "5e52a40ed641e927": {
+      "src": "*Foley*: Silent video clip + cue → **MMAudio** frame-aligned SFX → FFmpeg / DaVinci Resolve mux.",
+      "tgt": "无声视频片段 + 线索 → **MMAudio**框架对齐SFX → FFmpeg / DaVinci 解析 mux."
+    },
     "5e8905d12c996868": {
       "src": "Prusik Friction Hitch",
       "tgt": "普鲁西克摩擦扣"
@@ -2012,9 +2400,17 @@
       "src": "Example: Putting All Three Together (Solo AI Short Film Pipeline)",
       "tgt": "举例:将三者结合起来 (单人AI短片管道)"
     },
+    "5ea80f32496bad42": {
+      "src": "**Voiceover, streaming TTS & voice cloning**",
+      "tgt": "语音转播,流媒体TTS和语音克隆"
+    },
     "5ee1e7d596e52831": {
       "src": "Step 3: Stem Separation & Mastering",
       "tgt": "第三步:干部分离和掌握"
+    },
+    "5f0f2aa15534efc0": {
+      "src": "**Vertical Base Wraps (3×)**: Wind 3 neat, flat vertical coils of paracord around two or three fingers.",
+      "tgt": "**垂直基线包装 (3×) **:吹3个整洁,平的垂直卷轴,围绕两个或三个手指."
     },
     "5f6929512a2b2767": {
       "src": "Foundations (Level 0) and the first 6 essential knots (Level 1) that solve roughly 80% of everyday, camping, household, and boating tasks - covering rope anatomy, strength-efficiency physics, and multilingual terminology.",
@@ -2040,13 +2436,29 @@
       "src": "Running 8B-14B video models on consumer GPUs (12-24 GB VRAM) relies on four key optimizations in ComfyUI:",
       "tgt": "在消费者 GPU (12-24 GB VRAM) 上运行 8B-14B 视频模型依赖于 ComfyUI 的四个关键优化:"
     },
+    "60811c4a0a84ceab": {
+      "src": "Split the generated track into [0], [1], [2], and [3] stems using **Demucs ([4])** locally:",
+      "tgt": "将生成的轨道分割成 [0], [1], [2], 和 [3] 根,使用 **Demucs ([4]) ** 本地:"
+    },
     "610c10b41bcfd974": {
       "src": "Knot capsizes and pulls completely apart under load",
       "tgt": "结在负荷下翻转并完全撕裂"
     },
+    "612315c9d134eab5": {
+      "src": "Flat, pictorial, symmetric latticework with decorative side \"ears\" (*er-yi*)",
+      "tgt": "平面,图形,对称的格子,装饰侧面\"耳\" (*er-yi*)"
+    },
+    "6139068cd0b3a3ab": {
+      "src": "**Steps**:",
+      "tgt": "步骤:"
+    },
     "614bb5380e4c2c0c": {
       "src": "Twist a half-hitch upside down and drop it over the final horn so the working end locks snugly underneath its own crossing bar, lying parallel to the previous turn.",
       "tgt": "扭转一个半接头颠倒下来,把它放到最后一个角上,这样工作端将紧紧地锁在自己的交叉杆下面,与之前的转折平行."
+    },
+    "61581b3fa590d460": {
+      "src": "Compresses both space *and* time (e.g., 4× temporal × 8× spatial) while keeping frame-to-frame motion coherent",
+      "tgt": "压缩空间*和*时间 (例如,4 × 时间 × 8 × 空间),同时保持相对相的连贯性"
     },
     "615abacec4ac1aef": {
       "src": "Safety Note",
@@ -2055,6 +2467,10 @@
     "6182fac80f50960e": {
       "src": "Nœud de serrage canadien",
       "tgt": "卡纳迪安的螺丝结"
+    },
+    "61967feb61990255": {
+      "src": "**Tighten Flat**: Pull all four strands snugly.",
+      "tgt": "拉紧四根绳子紧紧地拉起来."
     },
     "61b2b27a8671311d": {
       "src": "C. Constrictor Knot (ABoK #1249)",
@@ -2080,6 +2496,14 @@
       "src": "B. Improved Clinch Knot  -  Classic Monofilament Hook Tie",
       "tgt": "B. 改进的紧接结 - 经典的单纤维吊带"
     },
+    "631d08b6a52b3d76": {
+      "src": "**Metallic Artifacts in Generated Songs**: Reduce guidance scale slightly, avoid cramming 10+ conflicting genre tags into one prompt, and use **ACE-Step 1.5 XL** when VRAM permits.",
+      "tgt": "**生成歌曲中的金属艺术品**:稍微减少指导尺度,避免将10多个相互冲突的类型标签塞入一个提示符,并在VRAM允许时使用**ACE-Step 1.5 XL**."
+    },
+    "639845592563ac4a": {
+      "src": "**FLUX.2** *(Klein 4B / Dev / Pro)*",
+      "tgt": "现在,我们要做些什么?"
+    },
     "63c134c35e015c83": {
       "src": "Right-Over-Left Knot",
       "tgt": "右上左节结"
@@ -2087,6 +2511,10 @@
     "63e41a3b895cedbe": {
       "src": "Repeat Alternating Stack",
       "tgt": "重复交替堆"
+    },
+    "64096733d27cc031": {
+      "src": "**Full songs with vocals locally**",
+      "tgt": "完全的歌曲与当地歌手**"
     },
     "64304245111d51d9": {
       "src": "Alpine Butterfly Loop (EN) · バタフライノット (JP) · 蝴蝶结 / 阿尔卑斯蝴蝶结 (CN) · Schmetterlingsknoten (DE) · Nœud de papillon alpin (FR) · Nudo mariposa alpina (ES) · Австрийский проводник (RU, \"Austrian Guide's Knot\") · ABoK #1053",
@@ -2099,6 +2527,10 @@
     "646b6623424680f3": {
       "src": "Level 5 (Outdoor)",
       "tgt": "第五层 (室外)"
+    },
+    "647e6579fe603796": {
+      "src": "**Munter Hitch (HMS)**",
+      "tgt": "现在,我们要做些什么?"
     },
     "649db2e35d8b4096": {
       "src": "Nudo de camionero",
@@ -2136,17 +2568,21 @@
       "src": "Forming a mid-line loop without needing either rope end, handling tri-directional loads safely (left, right, or loop pull), and isolating a frayed/damaged section inside the unused eye.",
       "tgt": "形成一个中线循环,不需要任何绳头,安全处理三向负载 (左,右或循环拉动),并隔离未使用的眼睛内部的磨损/损坏部分."
     },
+    "6597174bb4ebb0cb": {
+      "src": "**Photorealistic images & multi-ref edits**",
+      "tgt": "**摄影逼真的图像和多个ref编辑**"
+    },
     "65cdd6dbb3eeb3ea": {
       "src": "双接绳结",
       "tgt": "双接绳结"
     },
     "65df88b111d74a54": {
       "src": "B. Diamond Lanyard Knot (Two-Strand Diamond / Bosun's Whistle Knot)",
-      "tgt": "B.钻石绳结 (钻石双线结/波森的笛结)"
+      "tgt": "B.钻石绳结 (双线钻石结/Bosun's Whistle Knot)"
     },
     "65eba02cd361d50e": {
       "src": "Min VRAM",
-      "tgt": "最短VRAM"
+      "tgt": "最短的VRAM"
     },
     "66482e925ab6e395": {
       "src": "Retrace the Exact Path",
@@ -2180,6 +2616,10 @@
       "src": "Leave ~1 meter (3 ft) of working tail and tie a loose [0].",
       "tgt": "留下大约1米 (3英尺) 的工作尾巴,并绑定一个宽松的[0]."
     },
+    "674ffb1bc6ff48e7": {
+      "src": "**ACE-Step 1.5**",
+      "tgt": "**ACE-步骤1.5**"
+    },
     "67548fd117f86064": {
       "src": "Loop Through Hardware",
       "tgt": "通过硬件循环"
@@ -2200,6 +2640,10 @@
       "src": "Choosing the Right Local TTS Engine",
       "tgt": "选择合适的本地TTS引擎"
     },
+    "67e543a15fd00730": {
+      "src": "**Qwen-Image**",
+      "tgt": "图片来源:"
+    },
     "67e836a1eb5b4b13": {
       "src": "Step 1: Structure Your Prompt & Lyrics",
       "tgt": "步骤1:构建你的提示和歌词"
@@ -2214,7 +2658,7 @@
     },
     "687d96a6dc1f47d3": {
       "src": "4. Cross-Check & Back Up: Following French contrôle croisé and German Partnercheck safety doctrines, inspect both your own knot and your partner's before loading. On slick synthetic cords, add a double overhand stopper on the tail.",
-      "tgt": "4. 交叉检查和备用:根据法国的控制交叉和德国的合作伙伴检查安全原则,在加载之前检查自己的结和伴侣的结.在滑滑的合成绳上,在尾部上加上双手塞."
+      "tgt": "4. 交叉检查和备用:按照法国的控制交叉和德国的合作伙伴检查安全原则,在加载之前检查自己的结和伴侣的结.在滑滑的合成电缆上,在尾部添加双手塞."
     },
     "689541e460eed5c4": {
       "src": "Figure-Eight Loop",
@@ -2227,6 +2671,10 @@
     "692a24f8b9f969cc": {
       "src": "Part 2  -  Level 1: Beginner Text-to-Image Workflow (ComfyUI)",
       "tgt": "第2部分 - 一级:初学者文本到图像工作流程 (ComfyUI)"
+    },
+    "69321f83146bb6e6": {
+      "src": "Technical climbing and rescue knots require hands-on instruction from qualified professionals and redundant partner inspection (*Partnercheck* / *contrôle croisé*) before trusting human life. Practice thoroughly at ground level first.",
+      "tgt": "技术上升和救援节点需要从合格的专业人员那里获得实践指导和冗余的合作伙伴检查 (*Partnercheck* / *contrôle croisé*) 在信任人类生命之前.首先在地面上彻底练习."
     },
     "6951733be371b59a": {
       "src": "3D Causal Spatiotemporal VAE",
@@ -2256,6 +2704,10 @@
       "src": "Voiceover, streaming TTS & voice cloning",
       "tgt": "发声,流媒体TTS和语音克隆"
     },
+    "6b4a0fb17ca8e334": {
+      "src": "Part 2 — Workflow 2: Voiceover, Voice Cloning & Multilingual Dubbing",
+      "tgt": "部分2 工作流程2:语音,语音克隆和多语言翻唱"
+    },
     "6b6078b224bd0a5b": {
       "src": "Remember: Right over Left, then Left over Right (same strand crosses over both times)",
       "tgt": "记住:右上左上,然后左上右上 (同样的线条两次交叉)"
@@ -2268,9 +2720,21 @@
       "src": "Nœud sibérien",
       "tgt": "西伯利亚结"
     },
+    "6c0915c7b4ba1546": {
+      "src": "**Improved Clinch Knot**",
+      "tgt": "改善了紧握结."
+    },
+    "6c21ff740ab12c60": {
+      "src": "**Familiar WebUI layout & low-VRAM speed**",
+      "tgt": "**熟悉的WebUI布局和低VRAM速度**"
+    },
     "6c3507e8adb03dae": {
       "src": "CUDA Out of Memory (OOM)",
       "tgt": "记忆中的CUDA (OOM)"
+    },
+    "6c4588617fda48a4": {
+      "src": "[0] — How to prepare for and evaluate an Open House + seller agent questions",
+      "tgt": "[0] 如何准备和评估开放之家+卖家代理问题"
     },
     "6c7a0d13b2816660": {
       "src": "Part 4  -  Local VRAM Optimization Toolkit",
@@ -2302,7 +2766,7 @@
     },
     "6d64bc503e7b8f4b": {
       "src": "ツェッペリンベンド",
-      "tgt": "让我们来看看."
+      "tgt": "让我们一起来看看."
     },
     "6d6e68f597c74b72": {
       "src": "was the pioneering 2022-2023 interface for SD 1.5 and SDXL, but it is no longer recommended for modern FLUX.2, Qwen-Image, Wan 2.2, LTX-2.5, or audio workflows. See",
@@ -2328,9 +2792,21 @@
       "src": "Master Multilingual Cross-Reference Table (38 Global Knots)",
       "tgt": "主多语言交叉参考表 (38个全球节点)"
     },
+    "6e4631bd2c778110": {
+      "src": "VAE",
+      "tgt": "美国国家"
+    },
     "6e4900098a07ccb4": {
       "src": "Pull the top loop and two loose tails evenly upward so the woven ring cinches tightly around the neck. Tie the two loose tails together above the bottle (Square Knot or Sheet Bend) to match the top arch - creating a balanced, twin-strand carrying handle.",
-      "tgt": "将顶部环和两个松散的尾巴均 ?? 上拉,使织成的戒指紧紧地围绕着瓶子.将两个松松的尾部在瓶子上方捆绑在一起 (方节或叶子折叠),以匹配顶部弧度 - 创造一个平衡的双线承载柄."
+      "tgt": "把顶部环和两个松散的尾巴均 ?? 上拉,使织成的戒指紧紧地围绕着瓶子.把两个松松的尾部在瓶子上方捆绑在一起 (方节或叶子折叠),以匹配顶部弧度 - 创造一个平衡的双线承载手柄."
+    },
+    "6e5c1e2707d95727": {
+      "src": "**Fast native Audio + Video in one pass**",
+      "tgt": "快速原生音频+视频在一个通行**"
+    },
+    "6e74d68588573b6c": {
+      "src": "Load the official **Wan 2.2 I2V** workflow in **ComfyUI** (using native ComfyUI Wan nodes or [0]).",
+      "tgt": "在 **ComfyUI** 中加载官方的 **Wan 2.2 I2V** 工作流程 (使用原生 ComfyUI Wan节点或 [0])."
     },
     "6e96def9de50fa39": {
       "src": "Lumpy / lopsided Monkey's Fist",
@@ -2339,6 +2815,10 @@
     "6ec836fd910a0999": {
       "src": "Min Local VRAM (Quantized / Offloaded)",
       "tgt": "最少本地VRAM (量化/卸载)"
+    },
+    "6edaf28dcbc06008": {
+      "src": "**Clove Hitch**",
+      "tgt": "这里是我的家."
     },
     "6ee62969e8e5fc1a": {
       "src": "Double Fisherman's Knot",
@@ -2364,6 +2844,10 @@
       "src": "Japanese Awaji-musubi, Chinese Button Knot / Korean Danchu, Panchang Endless Knot (tiaoxian)",
       "tgt": "日语Awaji-musubi,中国按键结/韩国丹丘,潘长无止境结 (天津语)"
     },
+    "700809db7c1936e2": {
+      "src": "**Week 2**",
+      "tgt": "第二个星期"
+    },
     "701399bf3c01d4e0": {
       "src": "The signature two-part EDC recipe combines a Snake Knot column (textured pocket-draw grip) terminated by a Diamond Lanyard Knot (compact sculptural stopper that anchors beads or caps the lanyard).",
       "tgt": "这种特色的两部分EDC配方结合了一根蛇结柱 (纹理的口袋拉伸手柄),由钻石绳结 (紧缩的雕塑塞,安装珠子或盖绳) 结束."
@@ -2372,9 +2856,17 @@
       "src": "Artistic stylization, vibrant color gradients, creative illustration",
       "tgt": "艺术风格化,生动的色彩渐变,创意插图"
     },
+    "705eee9725a455a6": {
+      "src": "Never ship a raw first pass for hero visuals—chain a second refinement pass in the same ComfyUI graph:",
+      "tgt": "永远不要在同一个 ComfyUI 图中发送原始的第一通行证:"
+    },
     "70989ab881b62ed0": {
       "src": "Use explicit section tags so the model builds genuine verse-chorus dynamics instead of repetitive loops:",
       "tgt": "使用明确的部分标签,以便模型构建真正的诗歌合唱动态,而不是重复的循环:"
+    },
+    "709cbb9d77e3d591": {
+      "src": "**3D Causal Spatiotemporal VAE**",
+      "tgt": "**3D因果空间时间 VAE**"
     },
     "709edc6f4a198a29": {
       "src": "Run YuE2 on a 24 GB GPU with dual-track English or Mandarin lyric sheets.",
@@ -2386,11 +2878,23 @@
     },
     "70e25575e9093938": {
       "src": "Hang a hammock on a twig toggle / adjust guylines fast",
-      "tgt": "挂一个吊床在一个枝子切换/快速调整线条"
+      "tgt": "挂一个吊床在一个枝子切换 / 调整Guylines快速"
+    },
+    "70f059befb54f81a": {
+      "src": "**Attach a rope quickly to a post or rail**",
+      "tgt": "**快速将绳子固定在杆子或轨道上**"
+    },
+    "714e600853015efd": {
+      "src": "**Make Opposing Loops**: Twist two adjacent loops facing opposite directions and fold them together like closing a book.",
+      "tgt": "**做相反的环节**:扭曲两个相邻的环,面向相反方向,然后将它们折叠在一起,就像关闭一本书一样."
     },
     "7175517a370b5cd2": {
       "src": "or",
       "tgt": "或"
+    },
+    "717705166b01caca": {
+      "src": "**Twisted Figure-Eight Follow-Through**",
+      "tgt": "\"扭曲的八个字符\""
     },
     "71ce19bdcfe3ae68": {
       "src": "Part 3  -  Workflow Track B: Single-Pass Native Audio-Video ([0])",
@@ -2422,7 +2926,7 @@
     },
     "732a8f17ce38a6a0": {
       "src": "Flaschenknoten",
-      "tgt": "玻璃瓶结"
+      "tgt": "瓶子结"
     },
     "73407a15e28fb1da": {
       "src": "Industry-standard backend; day-one support for FLUX.2, Wan 2.2, LTX-2.5, ACE-Step, and 12,000+ custom nodes",
@@ -2434,7 +2938,7 @@
     },
     "7428c4b2ede89754": {
       "src": "EDC Paracord Lanyards & Outdoor Bushcraft Knots",
-      "tgt": "EDC 帕拉科德绳子和户外灌木工结"
+      "tgt": "EDC 帕拉科德绳子和户外灌木工节点"
     },
     "74449aa028e06348": {
       "src": "Native Metal / CoreML / MLX",
@@ -2460,9 +2964,17 @@
       "src": "雀头结 / 牛结",
       "tgt": "雀头结 / 牛结"
     },
+    "750e02f3f4c21a9a": {
+      "src": "Human performance (33 facial expressions in V1) & **Diffusion Forcing** infinite-length video (V2)",
+      "tgt": "人类表现 (V1中的33个表情) & **扩散强迫**无限长度视频 (V2)"
+    },
+    "752b49b5c36b6be2": {
+      "src": "**Standing Part**",
+      "tgt": "现在,我们要做什么?"
+    },
     "75633755fd1ba836": {
       "src": "Technical & Life Safety (Levels 3 & 7): [0]  -  Climbing tie-ins, tri-directional mid-line loops, Prusik friction hitches, square lashing, Japanese Otoko-musubi, Arctic quick-release, Munter HMS, and webbing Water Knots (Plates [1], [2], [3], [4]).",
-      "tgt": "技术和生命安全 (3级和7级):[0] - 爬行绑定,三向中线环,普鲁斯克摩擦扣,方形扣,日本Otoko-musubi,北极快速释放,蒙特HMS,和网水结 (板片 [1], [2], [3], [4])."
+      "tgt": "技术和生命安全 (3级和7级):[0] - 爬行绑定,三向中线循环,普鲁西克摩擦扣,方形扣,日本Otoko-musubi,北极快速释放,蒙特HMS,和网水结 (板片 [1], [2], [3], [4])."
     },
     "75a1ff5218246da4": {
       "src": "Compresses 25-40 sampling steps down to 4-8 steps for rapid local iteration",
@@ -2507,6 +3019,14 @@
     "771a12fa53888876": {
       "src": "Nœud de cuillère amélioré",
       "tgt": "改善的匙结"
+    },
+    "7724a3e2df7c5b4c": {
+      "src": "**Mispronounced Proper Nouns or Bilingual Switching**: Spell tricky English acronyms phonetically or switch to **Qwen3-TTS / CosyVoice 3.0**, which handle Chinese–English code-switching natively.",
+      "tgt": "**错误发音的正名词或双语切换**:拼写复杂的英语缩写词,或者切换到**Qwen3-TTS/CosyVoice 3.0**,"
+    },
+    "7729361c2fc2bf1a": {
+      "src": "**Global Names**: Farrimond Friction Hitch (*EN*, Barry Farrimond, 2008) · ファリモンドフリクションヒッチ (*JP*) · 法里蒙德摩擦结 (*CN*) · *Farrimond-Klemmknoten* (*DE*)",
+      "tgt": "**全球名称**:法里蒙德摩擦扣 (*EN*,巴里·法里莫德,2008) · ファリモンドフリクションヒッチ (*JP*) · 法里蒙ド摩擦结 (*CN*)"
     },
     "77373ba04f7f9c32": {
       "src": "Around the Tree",
@@ -2588,13 +3108,17 @@
       "src": "Record or extract a 3-10 second reference clip",
       "tgt": "录制或提取3-10秒的参考片段"
     },
+    "7b31903e96993a1e": {
+      "src": "*Hanbok* garment ornaments (*norigae*), royal pouches, musical instruments",
+      "tgt": "汉堡服装饰品,皇家包,乐器"
+    },
     "7b75fe140de18591": {
       "src": "secure a rope directly to an object (post, tree, ring, spar, or another rope).",
       "tgt": "将绳子直接固定在某个物体 (柱,树,戒指,松子或其他绳子) 上."
     },
     "7b7f1eb8fcecf3e2": {
       "src": "Water Knot / Tape Knot / Ring Bend (EN) · テープ結び / ウォーターノット (JP) · 水结 / 扁带结 (CN) · Bandschlingenknoten (DE) · Nœud de sangle (FR) · Nudo de cinta / agua (ES) · ABoK #1412",
-      "tgt": "水结 / 带结 (英语) · テープ結び / ウォーターノット (JP) · 水结 (CN) · Bandschlingenknoten (DE) · Nœud de sangle (FR) ·Nudo de cinta / agua (ES) · ABoK #1412"
+      "tgt": "水结 / 带结 (EN) · テープ結び / ウォーターノット (JP) · 水结 (CN) · Bandschlingenknoten (DE) · Nœud de sangle (FR) ·Nudo de cinta / agua (ES) · ABoK #1412"
     },
     "7b8f21abd8ac3ca1": {
       "src": "Tiled High-Res Upscaling:",
@@ -2607,6 +3131,10 @@
     "7b9ebe41c854d3d4": {
       "src": "Structured Lyrics:",
       "tgt": "结构化歌词:"
+    },
+    "7ba52a7da8bcc665": {
+      "src": "**InvokeAI**",
+      "tgt": "呼唤AI"
     },
     "7ba6d4471e87322c": {
       "src": "Levels 6-7  -  Marine, Fishing & Rescue",
@@ -2654,7 +3182,7 @@
     },
     "7dd35fa8584b0e0c": {
       "src": "(1) Wrap once around the log and cross the working end around the standing part; (2) twist the working end back around its own loop 3+ times (5+ turns on slick synthetic cord) in the same direction; (3) pull lengthwise - tension clamps the twisted coils directly into the wood bark. (Add a Half-Hitch near the front end - a Killick Hitch - so long logs steer straight.)",
-      "tgt": "(1) 一次绕木头包裹,并将工作端穿过站立部分; (2) 扭转工作端回自己的循环3+次 (5+转在滑滑的合成绳子上) 在同一个方向; (3) 拉纵向 - 紧张将扭曲的线圈直接固定在木皮上. (在前端附近添加半扣 - 基利克扣 - 所以长的木头直向.)"
+      "tgt": "(1) 一次绕木头包裹,并将工作端穿过站立部分; (2) 扭转工作端回自己的循环3+次 (5+旋转在滑滑的合成绳) 在同一个方向; (3) 拉纵向 - 紧张直接将扭曲的卷轴固定在木皮上. (在前端附近添加半扣 - 基利克扣 - 所以长的木头直向.)"
     },
     "7df535a70e5d1ce8": {
       "src": "Technical Add-On (Levels 6-7): One 1-inch flat nylon webbing scrap (Water Knot), one wide pear-shaped locking HMS carabiner (Munter Hitch), and a short length of 20 lb monofilament with a blunted practice hook (Palomar & Improved Clinch).",
@@ -2663,6 +3191,10 @@
     "7df7a3c250e9a916": {
       "src": "LoRA Type",
       "tgt": "标签:"
+    },
+    "7e301bf76057af94": {
+      "src": "**Pinokio**",
+      "tgt": "皮诺基奥"
     },
     "7ea1c164012ac680": {
       "src": "Unbacked Clove Hitch on slick pole",
@@ -2696,6 +3228,10 @@
       "src": "拖木结",
       "tgt": "拖木结"
     },
+    "7f54ad1d8f43be98": {
+      "src": "A visual, beginner-to-advanced handbook across **8 progressive levels** and **21 consistent illustrated plates**, synthesized from maritime, alpine, bushcraft, EDC, and cultural knotting traditions in **English**, **Japanese** (ロープワーク・水引), **Chinese** (实用绳结・中国结), **German** (Seemanns- & Bergsteigerknoten), **French** (Nœuds marins & d'escalade), **Spanish** (Cabuyería), **Korean** (매듭), and **Siberian / Eurasian nomadic** ropework.",
+      "tgt": "一本视觉,初学者到高级手册**8个渐进级**和**21个一致的插图板**,由海上,阿尔卑斯山,灌木工,EDC和文化结结传统合成**英语**,**日本** (ロープワーク・水引),**中国** (实用绳结・中国结),**德语** (Seemanns- & Bergsteigerknoten),**法国** (Nœuds marins & d'escalade),**西班牙** (Cabuyería),**韩语**"
+    },
     "7f5eba45c7f5aabe": {
       "src": "Full reference fidelity; best on 24-32+ GB GPUs.",
       "tgt": "在24-32GB以上的GPU上最适合."
@@ -2724,6 +3260,10 @@
       "src": "Never Use a Square Knot for Heavy Rope Joining",
       "tgt": "永远不要用正方节结来连接重绳"
     },
+    "809f9b0f89f170f3": {
+      "src": "Local generative AI performance is governed primarily by **memory capacity (VRAM or Unified RAM)** and **memory bandwidth**.",
+      "tgt": "本地生成AI性能主要由**内存容量 (VRAM或统一RAM)**和**内记带宽**决定."
+    },
     "80a830ea47610652": {
       "src": "Case C: Adjustable Tension & Heavy Cargo Tie-Downs",
       "tgt": "案例C:可调节电压和重型货物绑定"
@@ -2748,6 +3288,10 @@
       "src": "Wrapping Turns (3-4×)",
       "tgt": "包装转 (3-4×)"
     },
+    "81c5bb43d8eeceb9": {
+      "src": "**Interactive painting & inpainting**",
+      "tgt": "**互动绘画和内绘画**"
+    },
     "820c73bfad7cf6af": {
       "src": "Always match the exact VAE to the model family",
       "tgt": "总是准确地将VAE与模型家族匹配"
@@ -2755,6 +3299,10 @@
     "8212bd1860ec4019": {
       "src": "Full songs with vocals locally",
       "tgt": "完整的歌曲,"
+    },
+    "82334fc58a717d4b": {
+      "src": "**Crucial Diameter Rule**: The Prusik accessory loop must be **50%–70% of the main rope's diameter** (e.g., 6–7 mm cord on a 10 mm climbing rope).",
+      "tgt": "**关键直径规则**:普鲁斯克配件环必须是主要绳子直径的**50%~70% (例如,10mm爬绳上的6~7mm绳子)."
     },
     "824b555f36791536": {
       "src": "Level & Theme",
@@ -2782,7 +3330,7 @@
     },
     "82e4823933fe10cb": {
       "src": "Doppelter Palstek",
-      "tgt": "双人\"帕尔斯特克\""
+      "tgt": "双胞胎帕尔斯特克"
     },
     "82e77fd04d87cde3": {
       "src": "绕桩双半结",
@@ -2822,7 +3370,7 @@
     },
     "83b82335a300fca2": {
       "src": "Unequal thickness (thick rope + thin string)",
-      "tgt": "不同厚度 (厚绳+薄绳)"
+      "tgt": "不平等的厚度 (厚的绳子+薄的绳)"
     },
     "83b872f2e75bbe49": {
       "src": "Prusikknoten",
@@ -2830,7 +3378,7 @@
     },
     "8409b7d21bb31b32": {
       "src": "Seno",
-      "tgt": "这里"
+      "tgt": "塞诺"
     },
     "84241210890acb10": {
       "src": "Deep-Dive Guide",
@@ -2886,7 +3434,7 @@
     },
     "86cbe63377e0ecb8": {
       "src": "Zeppelinstek",
-      "tgt": "泽普林斯泰克"
+      "tgt": "塞普林斯塔克"
     },
     "86d7031eb36c2967": {
       "src": "Rigidly joining two poles at [0] for shelters, camp tables, tripod frames, garden trellises, and traditional Japanese takegaki bamboo fences.",
@@ -2896,6 +3444,10 @@
       "src": "3. Attach two sliding [0] along the ridgeline clipped to your tarp's ridge grommets - slide them outward to stretch the tarp flat!",
       "tgt": "3. 将两条沿着剪切的脊柱线滑动的[0]钉子固定在布料的脊梁上 - - 滑动它们向外拉伸布料平坦!"
     },
+    "86f2c5af05453e38": {
+      "src": "**Broken Custom Nodes After Update**: Pin working Python environments or snapshot ComfyUI +",
+      "tgt": "**更新后破碎的自定义节点**: 固定工作Python环境或 ComfyUI+快照"
+    },
     "8720d8393964645b": {
       "src": "English Term",
       "tgt": "英语术语"
@@ -2904,13 +3456,21 @@
       "src": "Load a built-in template in ComfyUI",
       "tgt": "在 ComfyUI 中加载内置模板"
     },
+    "87535a8a513979c2": {
+      "src": "**Figure-Eight Loop**",
+      "tgt": "图8 循环"
+    },
     "877622c7ff44237b": {
       "src": "Tying an anchor rode, mooring buoy, or tow line directly to a metal ring or shackle where constant wave surge causes severe chafing.",
-      "tgt": "绑定一个 якорь骑,停泊浮标,或拖绳直接到一个金属环或链子,不断的波浪引起严重的摩擦."
+      "tgt": "绑定一个 якорь骑,停泊浮标,或拖绳直接到金属环或链子,当不断的波浪引起严重的摩擦."
     },
     "877cccd47d4caa75": {
       "src": "Bind two poles at 90° for shelters or fences",
       "tgt": "绑定两个杆在90°的避难所或围墙"
+    },
+    "87d3e2236646c10d": {
+      "src": "Part 3 — Level 2: End-to-End Multi-Modal Workflows",
+      "tgt": "部分3 级别2:端到端的多模式工作流程"
     },
     "87f5813435dccaeb": {
       "src": "As de guía por seno",
@@ -2932,6 +3492,10 @@
       "src": "VAE / Codec Type",
       "tgt": "VAE/编解码器类型"
     },
+    "88485096ecf871c4": {
+      "src": "**Create a non-slip fixed loop at the end of a line**",
+      "tgt": "**在线路末端创建一个不滑的固定循环**"
+    },
     "8938a3a5992ec3ba": {
       "src": "Attention Acceleration",
       "tgt": "注意力加快"
@@ -2939,6 +3503,10 @@
     "893a308fe92559eb": {
       "src": "猴拳结",
       "tgt": "拳结"
+    },
+    "8979926725f2c5b2": {
+      "src": "**Make a soft, thick ergonomic grip handle**",
+      "tgt": "**制作一个柔软,厚厚的人体控制手柄**"
     },
     "899c53b3f9229bf1": {
       "src": "Place the matching [0] in [1] and [2] adapters in [3].",
@@ -2964,9 +3532,13 @@
       "src": "In East Asian decorative knotwork, tying the loose frame is only 30% of the craft; the remaining **70% is *tiaoxian***. Never yank both ends at once - instead, trace the cord's path from the center outward, gently nudging slack millimeter-by-millimeter along each weave and balancing every outer ear-loop (er-yi) until the entire lattice sits crisp, plump, and perfectly symmetrical.",
       "tgt": "在东亚的装饰结合中,绑定宽松的框架只有30%的工艺;剩下的**70%是*tiaoxian***.永远不要一次拉两端 - 相反,从中心向外追踪绳子的路径,轻轻地沿着每条织物沿着毫米按毫米推动宽松,平衡每一个外部耳环 (er-yi) 直到整个网格都清晰,丰满,完全对称."
     },
+    "89e2418a2220470f": {
+      "src": "**Global Names**: Bowline on a Bight (*EN*) · 二重もやい結び (*JP*) · 双环称人结 (*CN*) · *Doppelter Palstek* (*DE*) · *Nœud de chaise double* (*FR*) · *As de guía por seno* (*ES*)",
+      "tgt": "**全球名称**:海湾上的弓线 (*EN*) · 二重もやい結び (*JP*) • 双环称人结 (*CN*)"
+    },
     "89f13fd061f3f74f": {
       "src": "Bleeding-edge custom wrappers (e.g., [0], [1], [2])",
-      "tgt": "流血边缘定制包装 (例如[0], [1], [2])"
+      "tgt": "血流边缘定制包装 (例如[0], [1], [2])"
     },
     "8a332b980d8e13ad": {
       "src": "Why LoRA Remains Essential in 2026",
@@ -3044,6 +3616,14 @@
       "src": "Form a small overhand loop in the standing part (working-end side crossing on top).",
       "tgt": "在站立部分形成一个小的上手循环 (工作端侧面在顶部交叉)."
     },
+    "8bef713dbf163c99": {
+      "src": "**Dress Flat & Leave Long Tails**: Pull all four exits snugly to set.",
+      "tgt": "拉住所有四个出口,以便设置."
+    },
+    "8bfa926de2c330aa": {
+      "src": "**Back Down the Hole & Tighten**: Tuck the working end **back down** into the same loop parallel to its entry. Hold the working end and loop leg together while pulling the standing part upward to set the collar.",
+      "tgt": "**回落洞和紧固**:把工作端**回落**插入同一个循环,并行于其入口.将工作端和循环腿保持在一起,同时把站立部分向上拉上来设置领."
+    },
     "8c2018babdadb37a": {
       "src": "Frame sequences [0]",
       "tgt": "图像序列 [0]"
@@ -3110,7 +3690,7 @@
     },
     "8e59398d57076a32": {
       "src": "Nœud de chaise double",
-      "tgt": "双人座椅"
+      "tgt": "双人座椅结"
     },
     "8eaa83c57a97ff4a": {
       "src": "UK / US (Stability AI)",
@@ -3134,7 +3714,11 @@
     },
     "8f4d152171e3d464": {
       "src": "Wrap the orange end twice around the navy rope (forming an [0] on the front), then tuck the tip back under both wraps parallel to the navy line.",
-      "tgt": "环绕海军绳子两次 (在前面形成0),然后将尖端放在海军线的平行两侧."
+      "tgt": "绕过海军绳子两次 (前面形成[0]),然后把尖端放在海军线的平行两个包裹下."
+    },
+    "8f64d5d8612d655a": {
+      "src": "**Character / Subject LoRA**",
+      "tgt": "**人格/主题 LoRA**"
     },
     "8f6c3bc2a6f59ed1": {
       "src": "バタフライノット",
@@ -3164,6 +3748,10 @@
       "src": "instead.",
       "tgt": "而不是."
     },
+    "90b998de1f22919c": {
+      "src": "**Japanese *Furoshiki* Cloth Handle (*Ma-musubi*)**: Tie opposite corners of a [0] square cloth using flat **Square Knots (*Ma-musubi*)** to form an instant reusable tote bag or twin wine-bottle carrier.",
+      "tgt": "**日本Furoshiki*布柄 (*Ma-musubi*) **:使用平面的**正方形结 (Ma-square Knots) **绑定[0]方形布的对角,形成一个即时可重复使用的托特袋或双葡萄酒瓶载体."
+    },
     "90c45c3b26c98e62": {
       "src": "Add two locking half-hitches around the standing line, or use Round Turn & Two Half-Hitches",
       "tgt": "添加两个锁定半扣在站立线,或使用圆转 & 两个半扣"
@@ -3186,7 +3774,7 @@
     },
     "91a1ccadb8d8727a": {
       "src": "Right Panel: Cobra Weave / Solomon Bar (Chinese Pingjie / 平结编织)  -  Cushioned Grip",
-      "tgt": "右面板:Cobra Weave/Solomon Bar (中文:平结编织)"
+      "tgt": "右面板:Cobra Weave/所罗门条 (中国Pingjie/平结编织)"
     },
     "91b4929a9c499aa4": {
       "src": "接绳结",
@@ -3220,6 +3808,10 @@
       "src": "Run RIFE ([0]) to smooth 16/24 fps outputs to 48/60 fps, followed by a lightweight video upscaler ([1] / [2]) for crisp 1080p delivery.",
       "tgt": "运行 RIFE ([0]) 以将16/24fps输出光滑到48/60fps,然后使用轻量级视频升级器 ([1] / [2]) 实现清晰的1080p交付."
     },
+    "9346e811d8197adf": {
+      "src": "**ComfyUI**",
+      "tgt": "舒适的UI"
+    },
     "935bfff0c0f768b2": {
       "src": "Quick Reference: Choose the Right Knot for Your Task",
       "tgt": "快速参考:选择合适的结"
@@ -3235,6 +3827,14 @@
     "941b6d8930eec4a5": {
       "src": "Natural multi-speaker dialogue, strong EN/CN code-switching",
       "tgt": "自然的多音频对话,强大的EN/CN代码切换"
+    },
+    "945ac3a42ca7f880": {
+      "src": "**4-Channel → 16-Channel High-Bit [0]**: Dramatically sharper micro-text, eyes, hands, and subtle color gradients without banding.",
+      "tgt": "**4-频道 → 16-频道高位[0]**:显著更清晰的微文本,眼睛,手和微妙的色彩梯度."
+    },
+    "94c50a0cbe49982c": {
+      "src": "Square Lashing, Japanese *Otoko-musubi*, Siberian Hitch, Kalmyk Loop, Constrictor Knot",
+      "tgt": "卡尔米克循环,紧缩结"
     },
     "94f7a10f717c15d1": {
       "src": "Munter Hitch / Italian Hitch (EN, Swiss guide Werner Munter) · ムンターヒッチ / イタリアンヒッチ (JP) · 意大利半扣 / 门特结 (CN) · Halbmastwurf / HMS (DE, origin of the \"HMS\" pear carabiner standard) · Nœud de demi-cabestan (FR) · Nudo dinámico (ES) · ABoK #1818",
@@ -3270,7 +3870,7 @@
     },
     "95bf18de5d9293bb": {
       "src": "Nudo llano / rizo",
-      "tgt": "裸露的伊拉诺/里佐"
+      "tgt": "裸体拉诺/瑞佐"
     },
     "95d1ae6511d02f88": {
       "src": "Square Lashing / Japanese Otoko-Musubi",
@@ -3282,7 +3882,7 @@
     },
     "962a5fbc464d1f47": {
       "src": "4.5 Siberian Hitch (Evenk Knot), Kalmyk Loop & Constrictor Knot",
-      "tgt": "4.5 西伯利亚扣节 (Evenk结),卡尔米克环节和紧缩结"
+      "tgt": "4.5 西伯利亚扣节,卡尔米克扣节和紧缩扣节"
     },
     "9646f0c9ba0f4c2a": {
       "src": "Named after Western Mongol Kalmyk nomadic herders near the Caspian Sea and documented in Lev Skryagin's Морские узлы (1982). Structurally a slipped Inuit/Eskimo Bowline: a secure fixed loop that collapses instantly with a single pull on the tail, even after heavy load.",
@@ -3340,6 +3940,10 @@
       "src": "8.1 Japanese Awaji-Musubi (あわじ結び  -  Abalone Knot)",
       "tgt": "8.1 日本的阿瓦吉-穆苏比 (あわじ結び - 阿巴隆结)"
     },
+    "98988515efc3430c": {
+      "src": "**Clean Web UI without node spaghetti**",
+      "tgt": "**没有节点意大利面的清洁WebUI**"
+    },
     "98a81921221dfe00": {
       "src": "Left Panel: Barrel Hitch (ABoK #2177)  -  Buckets, Pots & Straight Cylinders",
       "tgt": "左面板:桶扣 (ABoK#2177) - 桶,盆子和直筒"
@@ -3352,9 +3956,17 @@
       "src": "Reversed Bowline (Cowboy / Inside-Out)",
       "tgt": "逆向弓线 (牛仔/内外)"
     },
+    "990c5a82ea3130dd": {
+      "src": "**Pass Through the Loop**: Tuck the working end **down through the original front loop**, forming a crisp",
+      "tgt": "**通过循环**:把工作端**通过原来的前环**,形成一个脆的"
+    },
+    "991d3d5985e3044c": {
+      "src": "*\\*Structurally related to the Carrick Bend family.*",
+      "tgt": "结构上与卡里克·本德家族有关."
+    },
     "993e3d601853a02d": {
       "src": "(1) Pass the working end through the metal ring twice (double-cushioned round turn); (2) pass around the standing line and tuck back underneath the round turn right against the ring; (3) lock with a second half-hitch around the standing line (seize the tail with twine for permanent mooring).",
-      "tgt": "(1) 将工作端通过金属环两次 (双枕圆旋转); (2) 绕过站立线,然后在圆旋右转的下方靠着环; (3) 用第二个半扣绕着站立的线锁定 (用绳子抓住尾部以永久固定)."
+      "tgt": "(1) 将工作端经过金属环两次 (双缓冲圆旋转); (2) 绕过站立线,然后在圆旋右转的下方靠着环; (3) 用第二个半扣绕着站立的线锁定 (用绳子抓住尾部以永久固定)."
     },
     "99663353305ec0d7": {
       "src": "4-Channel → 16-Channel High-Bit [0]",
@@ -3424,9 +4036,17 @@
       "src": "5.1 Snake Knot & Diamond Lanyard Knot",
       "tgt": "5.1 蛇结和钻石绳结"
     },
+    "9c1f57c538a33bf5": {
+      "src": "**Choosing EDC Cordage**:",
+      "tgt": "选择EDC电缆:"
+    },
     "9c3c8ee5ba26a17e": {
       "src": "Clean Melt Finish",
       "tgt": "清洁的融化完成"
+    },
+    "9c48cc33cd04edca": {
+      "src": "**Combine two heavy ropes & untie easily later**",
+      "tgt": "结合两个重绳子,然后轻松解开."
     },
     "9c5778e822547e3c": {
       "src": "Multi-Reference & Conversational Editing",
@@ -3436,6 +4056,10 @@
       "src": "Multilingual low-latency streaming (~100-150ms), natural emotion",
       "tgt": "多语言低延迟流媒体 (~100-150ms),自然情感"
     },
+    "9c94bffdec551b4a": {
+      "src": "**Overhand Loop**",
+      "tgt": "现在,我们需要更多的时间."
+    },
     "9ca3d3ff9e0e7a23": {
       "src": "Maps of Content (MOCs)",
       "tgt": "内容地图 (MOC)"
@@ -3444,9 +4068,13 @@
       "src": "Snake Knot (EN) · スネークノット / 蛇結び (JP) · 蛇结 / Shé jié (CN) · Schlangenknoten (DE) · Nœud de serpent (FR) · Nudo serpiente (ES) · ABoK #568",
       "tgt": "蛇结 (EN) · スネークノット / 蛇結び (JP) · 蛇結 / Shé jié (CN) · Schlangenknoten (DE) · Nœud de serpent (FR) ·Nudo serpiente (ES) · ABoK #568"
     },
+    "9cdb06874f33f30f": {
+      "src": "**Snake Knot**",
+      "tgt": "蛇结"
+    },
     "9ce6a66d9d5589e5": {
       "src": "Center a longer weaving cord (orange, ~10× the desired grip length) behind the core.",
-      "tgt": "在核心后面中心一个较长的编织绳 (?? 色, ~ 10 × 想要的抓取长度)."
+      "tgt": "在核心后面中心一个更长的编织绳 (?? 色, ~ 10 × 所需的抓取长度)."
     },
     "9cf07e66b0e74163": {
       "src": "Up Out of the Hole",
@@ -3460,6 +4088,10 @@
       "src": "Leave 8-10 cm (3-4 in) minimum tails and inspect before every load",
       "tgt": "留下8-10厘米 (3-4英寸) 的尾巴,并在每次装载之前检查"
     },
+    "9d82cee103fe20f0": {
+      "src": "**Cleat Hitch**",
+      "tgt": "克莱特·希奇"
+    },
     "9d8a8511a709bbfd": {
       "src": "Kreuzknoten",
       "tgt": "关键字"
@@ -3467,10 +4099,6 @@
     "9ddbdb5f19e5cc9b": {
       "src": "Replaces 2023's 4-channel SD 1.5 VAE; yields crisp micro-text, eyes, hands, and smooth gradients",
       "tgt": "取代2023年的4通道SD 1.5 VAE;提供清晰的微文本,眼睛,手和光滑的梯度"
-    },
-    "9dfcd6557acfb3a0": {
-      "src": "Wrap the orange end twice around the navy rope (forming an",
-      "tgt": "绕着海军绳子两次包裹"
     },
     "9e159d8ff21ff662": {
       "src": "Draw Tight Into a Sphere",
@@ -3504,9 +4132,17 @@
       "src": "Don't limit discovery to a single region - some of the strongest open-weight models and ComfyUI workflows originate across different global communities:",
       "tgt": "一些最强大的开放式模型和 ComfyUI 工作流源于不同的全球社区:"
     },
+    "9fa524ec725decfb": {
+      "src": "**Week 6**",
+      "tgt": "第六个星期"
+    },
     "9fbb016f5dbf9414": {
       "src": "Canadian Jam Knot / Arbor Knot (EN) · カナディアンジャムノット (JP) · 加拿大紧绳结 / 压缩打包结 (CN) · Kanadischer Klemmknoten (DE)",
-      "tgt": "加拿大果 ?? 结 (EN) · 加拿ディアンジャムノット (JP) ·加拿大紧绳结 (CN) ·"
+      "tgt": "加拿大果 ?? 结 (EN) · 加拿ディアンジャムノット (JP) ·加拿大紧绳结 (CN) · 压缩打包结 (DE)"
+    },
+    "9fec765f29fee602": {
+      "src": ")**: Community standard (via",
+      "tgt": ")**:社区标准 (通过"
     },
     "a01af3c5f818b34c": {
       "src": "Clove Hitch",
@@ -3518,7 +4154,11 @@
     },
     "a09c99bc6e462832": {
       "src": "loop in Rope A atop an inverted",
-      "tgt": "在线索A上一个反转的循环"
+      "tgt": "一个反转的绳子A的循环"
+    },
+    "a0d139256a1c79b3": {
+      "src": "**F5-TTS**",
+      "tgt": "一个国家或地区"
     },
     "a0ef1f4ac1ac6ca1": {
       "src": "Knotcraft, EDC & Outdoor Fieldcraft",
@@ -3544,9 +4184,13 @@
       "src": "Metallic Artifacts in Generated Songs",
       "tgt": "产生歌曲中的金属工艺品"
     },
+    "a177f51d04169731": {
+      "src": "**Apache 2.0**",
+      "tgt": "这里是Apache 2.0."
+    },
     "a17f3a33850b6428": {
       "src": "Invented by Clifford W. Ashley during friction tests for slippery mohair cords. Two interlocking overhand knots exit side-by-side through the center; exceptional security on stiff or slick synthetic rope, though harder to untie than the Zeppelin Bend.",
-      "tgt": "克利福德·W·阿什利 (Clifford W. Ashley) 在滑动的毛毛绳的摩擦测试中发明了它.两个相互锁定的高手节点通过中心并排出;在硬或滑滑的合成绳上具有特殊的安全性,但比齐普林曲线更难解锁."
+      "tgt": "由克利福德·W·阿什利 (Clifford W. Ashley) 在滑滑的毛毛绳的摩擦测试中发明.两个相互锁定的高手结通过中心并排出;在硬或滑的合成绳上具有特殊的安全性,尽管比齐普林曲线更难解锁."
     },
     "a1c37ffea64d01bd": {
       "src": "Automates Python venvs, Git clones, CUDA/PyTorch setup for ComfyUI, ACE-Step, CosyVoice, and more",
@@ -3574,11 +4218,15 @@
     },
     "a2a4bf81213d3eea": {
       "src": "锚结",
-      "tgt": "结结"
+      "tgt": "结"
     },
     "a31a4756c54a5ad4": {
       "src": "MIT (code & weights)",
       "tgt": "MIT (代码和权重)"
+    },
+    "a31fc070b6790997": {
+      "src": "**Sampler Settings (Good Starting Defaults)**:",
+      "tgt": "**采样器设置 (良好的起始默认值) **:"
     },
     "a327abb9163bfdb1": {
       "src": "Figure-Eight Follow-Through / Rewoven Eight (EN) · ダブルエイトノット (JP) · 双八字结 / 追随八字结 (CN) · Gesteckter Achterknoten / Achter-Schlaufe (DE) · Nœud en huit doublé (FR) · Nudo en ocho por seno / seguido (ES) · ABoK #1047",
@@ -3596,9 +4244,17 @@
       "src": "Hitch collapses dangerously if toggle falls out",
       "tgt": "如果切换机掉下来,扣子会危险地崩塌."
     },
+    "a37e049c996b406f": {
+      "src": "**Prusik slipping on main rope**",
+      "tgt": "普鲁西克在主绳上滑倒"
+    },
     "a38768338848eda3": {
       "src": "Prusik Hitch",
       "tgt": "普鲁西克·希奇"
+    },
+    "a38cf71ac887c986": {
+      "src": "**Best For**: **Combining two strings or ropes of unequal thickness or different materials** (e.g., thin twine to thick cord).",
+      "tgt": "**最适合**: **结合两根不等厚度或不同材料的弦或绳子** (例如,从薄绳到厚绳)."
     },
     "a3d7604c821ea839": {
       "src": "<4 GB (Base) · 12-24 GB (XL)",
@@ -3632,9 +4288,13 @@
       "src": "Standard Synthetics (Nylon / Polyamide, Polyester, 550 Paracord)",
       "tgt": "标准合成材料 (尼龙/聚氨基胺,聚氨酸,550paracord)"
     },
+    "a5ca8b7c96d4533c": {
+      "src": "**Style / Concept LoRA**",
+      "tgt": "**风格/概念LORA**"
+    },
     "a6095dea68ca093f": {
       "src": "Dragging deadfall firewood back to camp, hoisting poles, securing to thick tree trunks, and starting Diagonal Lashings.",
-      "tgt": "拖回营地,举起木杆,固定在树干上,并启动对角射击."
+      "tgt": "拖回营地,举起木杆,靠在树干上,然后开始对角射击."
     },
     "a614ce90d6a51263": {
       "src": "From 2023 UNet diffusion to 2026 Multimodal Diffusion Transformers (MMDiT) and Rectified Flow - covering global open-weight models (FLUX.2, Qwen-Image, HiDream, Stable Diffusion 3.5, Chroma) and practical self-hosted ComfyUI workflows.",
@@ -3643,6 +4303,10 @@
     "a62d2c5f01a3e65b": {
       "src": "羊角结",
       "tgt": "羊角结"
+    },
+    "a6434966c713e02e": {
+      "src": "ComfyUI + FP8/GGUF",
+      "tgt": "舒适UI + FP8/GGUF"
     },
     "a649dbed3f71e213": {
       "src": "Without strong conditioning, objects morph or melt after 3-5 seconds. Modern solutions use Image-to-Video (I2V) anchoring, First-Last Frame interpolation, Mixture-of-Experts noise specialization (Wan 2.2), or Diffusion Forcing (SkyReels-V2).",
@@ -3662,11 +4326,15 @@
     },
     "a6d77f5616f35dc6": {
       "src": "Feed the video frames + a concise acoustic cue into the MMAudio node (e.g., \"crisp gravel footsteps, distant ocean waves, gentle coastal wind, no music\").",
-      "tgt": "输入视频镜头 + 简洁的音响线索到MMAudio节点 (例如\",清脆的砂岩脚步,遥远的海洋波浪,温和的海岸风,没有音乐\")."
+      "tgt": "输入视频镜头 + 简洁的音响线索到MMAudio节点 (例如\",清脆的石灰脚步,遥远的海洋波浪,温和的海岸风,没有音乐\")."
     },
     "a6ea0ab70ca0abd9": {
       "src": "RTX 3060 / 4060 Laptop",
       "tgt": "RTX 3060 / 4060笔记本电脑"
+    },
+    "a6f02151b09c66ed": {
+      "src": "Pinokio / WebUI / ComfyUI",
+      "tgt": "皮诺基奥 / WebUI / 舒适UI"
     },
     "a6f611fca77a5f91": {
       "src": "Typical Strength",
@@ -3684,9 +4352,17 @@
       "src": "For flagship vocal realism (non-commercial / personal creative work)",
       "tgt": "对于旗舰声乐现实主义 (非商业/个人创意作品)"
     },
+    "a805c652d5b0fb65": {
+      "src": "**2D 16-Channel Spatial VAE**",
+      "tgt": "**2D 16通道空间 VAE**"
+    },
     "a8128e94db943389": {
       "src": "Modern MMDiT models split weights into separate [0], [1], and [2] files - verify all three are present in the right folders.",
       "tgt": "现代MMDiT模型将权重分成独立的 [0], [1], 和 [2] 文件 - 验证所有三个文件都存在于正确的文件 ?? 中."
+    },
+    "a817014d7a298a87": {
+      "src": "**Week 3**",
+      "tgt": "第3个星期"
     },
     "a82930368590e57d": {
       "src": "Structurally a cousin of the Western maritime Carrick Bend (ABoK #1439), tied simultaneously with 3-5 parallel strands of crisp mizuhiki paper cord (typically red & white or red & gold).",
@@ -3704,13 +4380,21 @@
       "src": "The long, inactive main body of the rope",
       "tgt": "长长的,不活动的绳子的主体"
     },
+    "a908d9385a5453be": {
+      "src": "**Make a ribbed EDC knife, flashlight, or zipper lanyard**",
+      "tgt": "**做一个带肋的EDC刀,手电筒,或拉链带**"
+    },
+    "a96e259b0769f739": {
+      "src": "ComfyUI",
+      "tgt": "舒适的"
+    },
     "a9a6dd2d8437b5c4": {
       "src": "Knot Anatomy & Beginner Essentials",
       "tgt": "结子解剖学与初学者必需知识"
     },
     "a9ad920d226a0c18": {
       "src": "Lay the center of a long rope flat on the ground and stand the bucket/jar squarely on top.",
-      "tgt": "将长绳的中心放在地面上,并将桶/瓶放在上面."
+      "tgt": "把一个长绳的中心放在地上,然后把桶/瓶放在上面."
     },
     "aa098486a7e5caad": {
       "src": "Cleat Hitch, Anchor Bend, Palomar Knot, Improved Clinch, Munter Hitch (HMS), Water Knot, Bowline on a Bight",
@@ -3734,7 +4418,7 @@
     },
     "aa55f663f231d97a": {
       "src": "3.7 Trucker's Hitch (Mechanical Advantage Tie-Down)",
-      "tgt": "3.7 卡车司机的困境 (机械优势"
+      "tgt": "3.7 卡车司机的困难 (机械优势结合)"
     },
     "aa5a7dc1c66c1c32": {
       "src": "Use only a wide, pear-shaped locking HMS carabiner",
@@ -3750,7 +4434,7 @@
     },
     "ab22b22e5574b0ca": {
       "src": "Verbesserter Clinchknoten",
-      "tgt": "词汇编译器 紧接节点"
+      "tgt": "语法编辑:Clinchknoten"
     },
     "ab36a4353fa6709c": {
       "src": "RGB pixel grids [0]",
@@ -3762,7 +4446,7 @@
     },
     "ab7370ff9ca749c0": {
       "src": "Keep your brake hand securely on the orange brake strand at all times. The hitch flips automatically inside the pear basket to brake smoothly in either direction. Feed the brake strand parallel to the load strand to reduce rope twist.",
-      "tgt": "保持您的制动手在红色制动链上. 扣子自动在梨篮内翻转,以便在任何方向平稳地制动. 将制动线与负载链平行,以减少绳索扭曲."
+      "tgt": "保持您的制动手牢固地在红色制动丝在任何时候. 扣子自动翻转在梨篮内平稳制动在任何方向. 给制动絲平行于负载丝减少绳索扭曲."
     },
     "abc34cf2b33d5832": {
       "src": "缩绳结",
@@ -3774,7 +4458,7 @@
     },
     "abf6119507b3a74d": {
       "src": "Loop collar sits awkwardly; tail exits outside instead of inside",
-      "tgt": "圈领坐得不舒服;尾巴出于外面而不是内面"
+      "tgt": "圈领坐得不舒服;尾巴出现在外面而不是内面"
     },
     "ac507ec1ed17e3a0": {
       "src": "Dress & Tighten",
@@ -3804,6 +4488,10 @@
       "src": "Reduce guidance scale slightly, avoid cramming 10+ conflicting genre tags into one prompt, and use ACE-Step 1.5 XL when VRAM permits.",
       "tgt": "稍微减少指导尺度,避免将10多个相互冲突的类型标签塞入一个提示符,并在VRAM允许时使用ACE-Step 1.5 XL."
     },
+    "acf62bf98ec27546": {
+      "src": "**Farrimond Friction Hitch**",
+      "tgt": "现在,我们要做些什么?"
+    },
     "ad363fb36bb110f7": {
       "src": "Style / Concept LoRA",
       "tgt": "风格/概念 LoRA"
@@ -3818,7 +4506,7 @@
     },
     "ada194840075355d": {
       "src": "(1) Fold 15 cm (6 in) of line into a doubled bight and thread through the hook eye; (2) tie a loose Overhand Knot with the doubled line, then stretch the front loop completely over the entire hook or lure; (3) wet thoroughly and draw tight above the eye.",
-      "tgt": "(1) 将15厘米 (6英寸) 的线条折叠成一条加倍的腹口,并通过鱼眼线条; (2) 用加倍线条绑定一个松散的超手结,然后将前环完全拉伸到整个鱼眼或诱号上; (3) 彻底浸湿并紧紧地拉到眼睛上方."
+      "tgt": "(1) 将15厘米 (6英寸) 的线条折叠成一条加倍的腹口,并通过鱼眼线条; (2) 用加倍线条绑定一个松散的超手结,然后将前环完全拉伸到整个鱼眼或诱惑; (3) 彻底浸湿并紧紧地拉在眼睛上方."
     },
     "adea31f84e54aee1": {
       "src": "Bend the end of the thicker rope (navy) into a smooth U-shaped bight.",
@@ -3878,11 +4566,15 @@
     },
     "afe7f337c0ef986a": {
       "src": "Originating with Japanese anglers targeting massive Giant Trevally, the FG Knot weaves thin, slippery braided PE main line in 16-20 alternating finger-trap half-turns around a thick fluorocarbon leader - creating a razor-slim, ultra-strong connection that glides smoothly through rod guides without snagging.",
-      "tgt": "由日本捕鱼者对巨型特雷瓦利捕鱼而生,FG结在16-20个交替的手指圈半旋转中编织了薄,滑滑的编织PE主线,围绕着厚色的碳酸盐引头 - 创造了一个光滑滑滑,超强的连接,在没有抓住的情况下顺利滑过杆指导."
+      "tgt": "FG结由日本捕鱼者在巨型特雷瓦利捕鱼时编织出来. FG节在16-20个交替的手指圈半旋转中编织出薄,滑滑的编织PE主线,围绕一个厚的光碳引头旋转,创建了一个光滑的,超强的连接,在没有抓住的情况下顺利滑过杆指导."
     },
     "afeb2a83424b5dbc": {
       "src": "Bight",
       "tgt": "海湾"
+    },
+    "affa0acd93427313": {
+      "src": "~4 GB VRAM",
+      "tgt": "大约4GB的VRAM"
     },
     "b02156beb73cf509": {
       "src": "Zero-config Metal/MLX acceleration on macOS & iOS",
@@ -3900,9 +4592,17 @@
       "src": "Vuelta de escota",
       "tgt": "苏格兰之旅"
     },
+    "b114ff55a79b9127": {
+      "src": "Part 1 — Foundations: How 2026 Image Models Differ from 2023",
+      "tgt": "第1部分 基础:2026年图像模型与2023年不同"
+    },
     "b153d0284444f428": {
       "src": "Emergency belaying, rappelling, or controlled lowering when a belay device is dropped or unavailable - using only one wide, pear-shaped locking HMS carabiner.",
       "tgt": "在降落或无法使用降落装置时,应急降落,拖拉或控制降落 - 仅使用一个宽宽的梨形锁 HMS  carabiner."
+    },
+    "b196526503d4c5e1": {
+      "src": "**SkyReels-V1 / V2**",
+      "tgt": "它们的位置是:"
     },
     "b1acd77a19a5d160": {
       "src": "2.2 Square Knot (Reef Knot) & Granny Knot Warning",
@@ -3932,9 +4632,13 @@
       "src": "8.3 Chinese Panchang Mystic / Endless Knot (盘长结)",
       "tgt": "8.3 中文板长结/无尽结"
     },
+    "b240ed385d3bdc4d": {
+      "src": "**Structured Lyrics**:",
+      "tgt": "结构化歌词:"
+    },
     "b272acfb1abae818": {
       "src": "Hold two parallel core strands (navy) - such as the upper carrying loop of a Bottle Sling or Barrel Hitch - taut.",
-      "tgt": "保持两个平行的核心线 (海底) - 比如瓶筒或桶扣的上方承载环 - 紧张."
+      "tgt": "保持两个平行的核心线 (海底) - 比如瓶筒或桶扣的上载环 - 紧张."
     },
     "b2af0f3059aac282": {
       "src": "Sibirischer Stek",
@@ -3944,6 +4648,10 @@
       "src": "8.1 Munter Hitch (HMS)  -  Emergency Belay & Controlled Lowering",
       "tgt": "8.1 蒙特切 (HMS) - 紧急延迟和控制降落"
     },
+    "b2d3e736c2a6ff2c": {
+      "src": "**Tie a Loose Single Figure-Eight**: Leave ~1 meter (3 ft) of working tail and tie a loose [0].",
+      "tgt": "**绑一个松散的单个数字-八**: 离开~1米 (3英尺) 的工作尾巴和绑一个宽松的 [0]."
+    },
     "b2e5aab6e5e65666": {
       "src": "3D Causal [0]",
       "tgt": "3D因果关系 [0]"
@@ -3951,6 +4659,10 @@
     "b33cf5ed5a094680": {
       "src": "Clean form-based UI + cutting-edge models",
       "tgt": "基于形式的清洁UI + 尖端模型"
+    },
+    "b393e7f9fbd2bc44": {
+      "src": "Remember: *Right over Left*, then **Left over Right** (same strand crosses over both times)",
+      "tgt": "记住: *右转左*,然后 **左转右** (同一线条两次交叉)"
     },
     "b3a781dcfbb6b4dd": {
       "src": "Technical climbing and rescue knots require hands-on instruction from qualified professionals and redundant partner inspection (Partnercheck / contrôle croisé) before trusting human life. Practice thoroughly at ground level first.",
@@ -3970,7 +4682,7 @@
     },
     "b3d87f7b5d0a4b44": {
       "src": "Every knot in the world - across all 3,854 entries of Clifford W. Ashley's The Ashley Book of Knots (ABoK, 1944) - is built from just six basic rope shapes and four functional families:",
-      "tgt": "世界上每一条结 - - 在Clifford W. Ashley的\"阿什利结之书\" (ABoK,1944) 中的3,854条结中 - - 都由仅仅六种基本的绳子形状和四个功能家族构成:"
+      "tgt": "世界上每一条结 - - 在Clifford W. Ashley的\"阿什利结书\" (ABoK,1944) 中所有3,854条条目中 - - 都由仅仅六种基本的绳子形状和四个功能家族构成:"
     },
     "b3f3266cf2d3f390": {
       "src": "CPU Block Offloading",
@@ -3983,6 +4695,10 @@
     "b45c4ad57c26e0aa": {
       "src": "Life & Living MOC",
       "tgt": "生命与生活"
+    },
+    "b4616dbbc4bc666f": {
+      "src": "**Week 7**",
+      "tgt": "第七个星期"
     },
     "b4cf6c04f19be5c5": {
       "src": "stable-diffusion-webui",
@@ -4034,7 +4750,7 @@
     },
     "b69d7a7b7fd6e0a8": {
       "src": "[0]  -  Community checkpoints, LoRAs, and ComfyUI workflows",
-      "tgt": "[0] - 社区检查站,LORA和ComfyUI工作流程"
+      "tgt": "[0] - 社区检查点,LORA和ComfyUI工作流程"
     },
     "b6cac9456c6c934c": {
       "src": "B. Anchor Bend (Fisherman's Bend)  -  Chafe-Resistant Anchor Ring Hitch",
@@ -4046,7 +4762,7 @@
     },
     "b6faec90a71be3b0": {
       "src": "Improved Clinch Knot",
-      "tgt": "改善了紧接结"
+      "tgt": "改善的紧接结"
     },
     "b703f76e6845aaee": {
       "src": "Direct spiritual successor with superior memory management for 6-12 GB GPUs",
@@ -4060,6 +4776,10 @@
       "src": "Level 1",
       "tgt": "一级"
     },
+    "b76abe8246a5f679": {
+      "src": "**Video Workflow** → See [0]",
+      "tgt": "**视频工作流程** →查看 [0]"
+    },
     "b76c316d1451b344": {
       "src": "Frame Interpolation & Upscaling",
       "tgt": "框架插入和升级"
@@ -4068,9 +4788,25 @@
       "src": "Goal / User Profile",
       "tgt": "目标/用户配置文件"
     },
+    "b79b9a6eb42c43af": {
+      "src": "1. **Dress the Knot**: Arrange every strand so parallel ropes lie flat side-by-side with zero unintended twists or overlaps. A sloppy knot loses strength and can capsize under load.",
+      "tgt": "1. **结结结:把每一根绳子排列成平行的绳子,并排并排,没有意外的扭曲或重叠.一个粗心大意的结结会失去强度,并且可能在负载下颠倒."
+    },
     "b7a236ca8fd3fad3": {
       "src": "Monkey's Fist (EN) · モンキーフィスト / 猿の拳 (JP) · 猴拳结 / Hóu quán jié (CN) · Affenfaust (DE) · Pomme de touline (FR) · Puño de mono (ES) · ABoK #2200",
       "tgt": "?? 子拳 · モンキーフィスト / 猿の拳 · ?? 拳结 / Hóu quán jié · 阿芬法乌斯特 · 波姆德托琳 · 普尼奥·莫诺 · ABoK #2200"
+    },
+    "b7af33a6ec7bb21b": {
+      "src": "*Full Songs*: Structured lyrics ([0] / [1]) → **ACE-Step 1.5** (MIT, fast) or **YuE2** (top vocal quality) → Demucs stem separation & mastering.",
+      "tgt": "*完整歌曲*:结构化歌词 ([0] / [1]) → **ACE-Step 1.5** (MIT,快速) 或 **YuE2** (顶级声乐质量) → 德穆克斯茎分离和掌握."
+    },
+    "b7c01ad805add17a": {
+      "src": "**Steps**: (1) Wrap around the post and cross **over** the standing part forming an [0]; (2) wrap around the post a **second time** below the crossing; (3) tuck the working end **under the diagonal crossing bar** and pull taut.",
+      "tgt": "**步骤**: (1) 绕着柱子,并**交叉** 形成一个[0]; (2) 绕在柱子下方**第二次**; (3) 插入工作端**在对角交叉杆**下,拉紧."
+    },
+    "b7fdcb107f8f19bf": {
+      "src": "**Awaji Knot**",
+      "tgt": "没有人知道."
     },
     "b84389c4fadb9934": {
       "src": "2.3 Sheet Bend & Double Sheet Bend (Joining Unequal Strings)",
@@ -4138,7 +4874,7 @@
     },
     "b9e5d4550e916303": {
       "src": "tied at a rope's end to prevent unreeving through an opening or to provide a grip.",
-      "tgt": "绑在绳子的末端,以防止穿过开口或提供抓住."
+      "tgt": "绑在绳子的末端,以防止通过一个开口或提供抓住."
     },
     "b9e979ad941ddde5": {
       "src": "LTX Community License (free under \\$10M/yr revenue)",
@@ -4159,6 +4895,10 @@
     "ba7bc519827f8402": {
       "src": "Double Overhand (Side 1)",
       "tgt": "双手 (第一页)"
+    },
+    "ba8666c52cf0fe2c": {
+      "src": "Match the LoRA strictly to its **exact base model architecture** (a Wan 2.2 LoRA will not load on LTX-2.5; an SDXL LoRA will not load on FLUX.2).",
+      "tgt": "严格匹配LoRA与其**确切的基础模型架构** (Wan 2.2 LoRA不会在LTX-2.5上加载;SDXL LoRA将不会在FLUX.2上加載)."
     },
     "ba9165994b1827c1": {
       "src": "Nudo tensor",
@@ -4190,7 +4930,7 @@
     },
     "bb99412f9ab2cfde": {
       "src": "Anchor Bend / Anchor Hitch (EN) · アンカーベンド (JP) · 锚结 (CN) · Roringstek / Ankerstich (DE) · Nœud d'ancre (FR) · Vuelta de rezón (ES) · ABoK #1841",
-      "tgt": "安克 Bend · アンカーベンド · 结 (CN) · 罗林斯特克 / 安克尔斯蒂奇 · 恩克 (FR) · Vuelta de rezón · ABoK #1841"
+      "tgt": "安克 Bend · アンカーベンド · 结 (CN) · Roringstek / Ankerstich · Nœud d'ancre (FR) · Vuelta de rezón (ES) · ABoK #1841"
     },
     "bb994d3015a547ff": {
       "src": "巻き結び",
@@ -4204,6 +4944,10 @@
       "src": "Trucker's Hitch",
       "tgt": "卡车司机的困难"
     },
+    "bbc0491171862b46": {
+      "src": "2. Tension **Tree #2** with a [0] or **Farrimond Hitch** until guitar-string tight.",
+      "tgt": "2.用[0]或**Farrimond Hitch**紧张木头,直到吉他弦紧."
+    },
     "bbcc32cc57ae2088": {
       "src": "Memory Palace",
       "tgt": "记忆宫"
@@ -4215,6 +4959,10 @@
     "bc0fef87501c6174": {
       "src": "Pass Through the Loop",
       "tgt": "通过循环"
+    },
+    "bc2e64d075f4b27b": {
+      "src": "**Week 1**",
+      "tgt": "第一个星期"
     },
     "bc4aee686f07622e": {
       "src": "Mariposa alpina",
@@ -4272,6 +5020,10 @@
       "src": "スネークノット / 蛇結び",
       "tgt": "蛇结"
     },
+    "bea4338afebcde1d": {
+      "src": "**Square / Reef Knot**",
+      "tgt": "**方形/珊瑚节点**"
+    },
     "beb3340132fdab6c": {
       "src": "Combine two strings of unequal thickness",
       "tgt": "结合两根不平等厚度的弦"
@@ -4287,6 +5039,10 @@
     "bf8ec5d6480b2cee": {
       "src": "Insert [0] between [1] and the sampler.",
       "tgt": "在 [1] 和采样器之间插入 [0]."
+    },
+    "bf9f33a5af62ce7d": {
+      "src": "**Load a built-in template in ComfyUI**: Open **Workflow → Browse Templates → Image** and select the matching model template.",
+      "tgt": "**在ComfyUI中加载内置模板**:打开**工作流程 →浏览模板 →图像**并选择匹配的模型模板."
     },
     "bfc7b8d3402e4229": {
       "src": "Entry (6-8 GB VRAM)",
@@ -4324,9 +5080,17 @@
       "src": "普鲁士结",
       "tgt": "普鲁士结"
     },
+    "c0d3c0df0a8c97e0": {
+      "src": "Part 1 — Workflow 1: Full-Song Music Creation ([0] & [1])",
+      "tgt": "第1部分 工作流程1:全曲音乐创作 ([0] & [1])"
+    },
     "c0e1deded9082eff": {
       "src": "LoRA (Low-Rank Adaptation)",
-      "tgt": "劳拉 (低级适应)"
+      "tgt": "低级调整 (LoRA)"
+    },
+    "c0f5e2c9f730981e": {
+      "src": "LoRA",
+      "tgt": "罗拉"
     },
     "c1006fb9d6689a8f": {
       "src": "Hot-swappable & composable",
@@ -4334,7 +5098,7 @@
     },
     "c1098238f4afacf4": {
       "src": "Tying hooks, swivels, jigs, and lures on both monofilament/fluorocarbon and slick braided PE line (~95-100% line strength retention).",
-      "tgt": "在单纤维/二氧化碳和滑滑编织的PE线上绑定钉子,旋转,拉杆和诱惑 (约95-100%的线强度保留)."
+      "tgt": "在单纤维/ ?? 碳和滑滑编织的PE线上绑定钉子,旋转,螺杆和诱惑 (约95-100%的线强度保留)."
     },
     "c11de91286d4ee6d": {
       "src": "Core 2026 Guides",
@@ -4350,7 +5114,7 @@
     },
     "c15d0b3eb5ae57e4": {
       "src": "Compressing sleeping pads, wool blankets, rolled tarps, firewood bundles, or bushcraft pack frames drum-tight single-handedly.",
-      "tgt": "压缩床包,羊毛毯,卷布,火柴捆绑,或灌木机包框架单手紧固鼓."
+      "tgt": "压缩床包,羊毛毯,卷布,火柴捆绑,或灌木机包框架单手鼓紧."
     },
     "c173ae794a0efbdb": {
       "src": "Character / Subject LoRA",
@@ -4392,6 +5156,10 @@
       "src": "Pescador doble",
       "tgt": "双鱼类"
     },
+    "c36a254b6fc279c7": {
+      "src": "4. **Cross-Check & Back Up**: Following French *contrôle croisé* and German *Partnercheck* safety doctrines, inspect both your own knot and your partner's before loading. On slick synthetic cords, add a **double overhand stopper** on the tail.",
+      "tgt": "4. **交叉检查和回升**:根据法国的*contrôle croisé*和德国的*Partnercheck*安全原则,在加载之前检查自己的结和伴侣的结.在滑滑的合成绳上,在尾部上加上**双手塞**."
+    },
     "c36d819e7bc6d2b7": {
       "src": "Use",
       "tgt": "使用"
@@ -4416,9 +5184,17 @@
       "src": "Compresses both space and time (e.g., 4× temporal × 8× spatial) while keeping frame-to-frame motion coherent",
       "tgt": "压缩空间和时间 (例如,4×时间 × 8×空间),同时保持相对相的连贯性"
     },
+    "c4cde9863f848a7c": {
+      "src": "**SD 1.5** (2022)",
+      "tgt": "**SD 1.5** (2022 年)"
+    },
     "c4d9dcd73067232f": {
       "src": "MMDiT + Vision-Language encoder",
       "tgt": "视觉语言编码器"
+    },
+    "c5516622d533df1a": {
+      "src": "**Visual Safety Check**: Both short tails **must exit on the SAME side** of the knot.",
+      "tgt": "**视觉安全检查**:两个短尾**必须在结的同一个边**出口."
     },
     "c57365324a606652": {
       "src": "Part 1  -  Rope Anatomy, Materials & Safety Physics",
@@ -4440,6 +5216,10 @@
       "src": "Double nœud de pêcheur",
       "tgt": "双重的渔夫结"
     },
+    "c664b98e22fb98a1": {
+      "src": "**Cinch down heavy cargo on a car/truck**",
+      "tgt": "一辆汽车/卡车上的重货物"
+    },
     "c66892d57a0d767b": {
       "src": "AI & Tech MOC",
       "tgt": "人工智能与技术部"
@@ -4456,13 +5236,29 @@
       "src": "ひばり結び",
       "tgt": "接下来是什么?"
     },
+    "c6e73f707de5d31e": {
+      "src": "**Dialogue & Narration**: Record or synthesize character dialogue using **CosyVoice 3.0** / **F5-TTS** (3-second zero-shot voice consistency across scenes).",
+      "tgt": "**对话与叙述**:使用 **CosyVoice 3.0** / **F5-TTS** (3秒零镜头语音一致度跨场景) 记录或合成角色对话."
+    },
     "c71544c699a5cc15": {
       "src": "齐柏林结",
       "tgt": "齐柏林结"
     },
+    "c7838d55aa3d2f39": {
+      "src": "**Draw Things** (Metal) or **ComfyUI / MLX** backends with [0] / [1] checkpoints",
+      "tgt": "**Draw Things** (Metal) 或**ComfyUI/MLX**后端具有 [0] / [1] 检查点"
+    },
+    "c794a4a957cfbafe": {
+      "src": "**LTX-2.5**",
+      "tgt": "**LTX-2.5**"
+    },
     "c7b4aa0b837b63f2": {
       "src": "Models like Wan 2.2 and HunyuanVideo 1.5 produce silent video clips. MMAudio bridges the gap by watching every video frame and synthesizing temporally synchronized sound effects.",
       "tgt": "像Wan 2.2和HunyuanVideo 1.5这样的模型可以制作无声视频片段.MMAudio通过观看每个视频框并合成时间同步的声音效果来弥合这一差距."
+    },
+    "c82edad2ef3691f5": {
+      "src": "**[0] ([1])**: Cuts model VRAM nearly in half with negligible visual loss; native hardware acceleration on RTX 40/50-series GPUs.",
+      "tgt": "**[0] ([1]) **:将模型VRAM缩减近一半,视觉损失微不足道;在RTX 40/50系列GPU上实现原生硬件加速."
     },
     "c8553b7b80162150": {
       "src": "License Checklist",
@@ -4492,9 +5288,17 @@
       "src": "The Prusik accessory loop must be 50%-70% of the main rope's diameter (e.g., 6-7 mm cord on a 10 mm climbing rope).",
       "tgt": "普鲁斯克配件循环必须是主要绳子直径的50-70% (例如,10mm爬绳上的6-7毫米绳子)."
     },
+    "c904f4e9446de02f": {
+      "src": "Use **Forge Neo** or **ComfyUI** with [0] / [1] weights and [2] offloading",
+      "tgt": "使用**Forge Neo**或**ComfyUI**使用[0] / [1]重量和 [2]卸载"
+    },
     "c90d1514bfc81399": {
       "src": "Square / Reef Knot",
       "tgt": "方形/珊瑚礁结"
+    },
+    "c9219a2e11b04202": {
+      "src": "**Barrel Hitch**",
+      "tgt": "现在我们要做些什么?"
     },
     "c9322758ba04dc86": {
       "src": "Carry the thin end around the back of BOTH thick legs (short tail first, then standing part).",
@@ -4536,6 +5340,10 @@
       "src": "12-16 GB (Klein) · 16-24+ GB (Dev)",
       "tgt": "12-16 GB (克莱因) · 16-24+ GB (德夫)"
     },
+    "cad17b30d5e078a0": {
+      "src": "**Provide the exact transcript** of the reference clip (improves phonetic alignment dramatically in F5-TTS and CosyVoice).",
+      "tgt": "**提供参考片段的精确转录** (在F5-TTS和CosyVoice中显著改善语音对齐)."
+    },
     "cae466dd31bcadcf": {
       "src": "Follow the original strand backward through the Figure-Eight, keeping both strands strictly parallel around every bend.",
       "tgt": "通过图8向后沿着原始线条,在每个曲线周围保持两条线条严格平行."
@@ -4552,9 +5360,17 @@
       "src": "Interactive painting & inpainting",
       "tgt": "互动绘画和内绘画"
     },
+    "cb4c5e1daaef3c3a": {
+      "src": "**Reversed Bowline (Cowboy / Inside-Out)**",
+      "tgt": "翻转的弓线 (牛仔/内外)"
+    },
     "cb6cc3e83f13e5f3": {
       "src": "Tuck Both Ends Up Through Center",
       "tgt": "两端都穿过中心"
+    },
+    "cbc0e7b00f46265d": {
+      "src": "**Global Names**: Prusik Knot (*EN*, Dr. Karl Prusik, 1931) · プルージック (*JP*) · 普鲁士结 (*CN*) · *Prusikknoten* (*DE*) · *Nœud de Prusik* (*FR*) · *Nudo Prusik* (*ES*) · **ABoK #1763**",
+      "tgt": "**全球名称**:普鲁西克结 (*EN*,Karl Prusik博士,1931) · プルージック (*JP*) · 普鲁士结 (*CN*) • *普鲁斯克结* (*DE*) ● *Nœud de Prusic* (*FR*) ■ *Nudo Prusig* (*ES*)"
     },
     "cbd7906549ddd413": {
       "src": "VAE (Variational Autoencoder)",
@@ -4620,9 +5436,21 @@
       "src": "Munter Hitch on narrow carabiner",
       "tgt": "蒙特·希奇在狭窄的卡拉宾"
     },
+    "cf26d69ed7f01b57": {
+      "src": "**CosyVoice 3.0**",
+      "tgt": "现在,我们要做些什么?"
+    },
+    "cf66a0269598e626": {
+      "src": "**Double Fisherman's Knot**",
+      "tgt": "双重渔夫结"
+    },
     "cf873664e1d06923": {
       "src": "Siberian Hitch",
       "tgt": "西伯利亚的拖拉机"
+    },
+    "cf989ea142f203f5": {
+      "src": "Apache 2.0",
+      "tgt": "阿帕奇2.0"
     },
     "cfbd79610f9b9c3b": {
       "src": "Form an interlocking basket of two crossed loops on your fingers, weave the ends in an alternating \"over-one, under-one\" (tiao-yi, ya-yi / 挑一压一) pinwheel around the center, and draw all four sides gradually until it contracts into a taut sphere.",
@@ -4631,6 +5459,10 @@
     "cfd0bdacb325b2e5": {
       "src": "Awaji Knot",
       "tgt": "阿瓦吉结"
+    },
+    "cfd2eb402fbe44d1": {
+      "src": "**Video** (Wan 2.2, LTX-2.5, HunyuanVideo 1.5)",
+      "tgt": "视频 (Wan 2.2,LTX 2.5,Hunyuan视频 1.5)"
     },
     "cfd9a9eaa4243120": {
       "src": "Common Pitfalls & Best Practices",
@@ -4644,6 +5476,10 @@
       "src": "Audio & Music (ACE-Step 1.5, MMAudio, TTS)",
       "tgt": "音频和音乐 (ACE-步骤1.5,MMAudio,TTS)"
     },
+    "d012e634449b7616": {
+      "src": "on the front), then tuck the tip back **under both wraps** parallel to the navy line.",
+      "tgt": "在前面),然后把尖端放在海军线的平行处."
+    },
     "d014652a19fd600c": {
       "src": "Steps:",
       "tgt": "步骤:"
@@ -4654,7 +5490,7 @@
     },
     "d05badfcb0482cdf": {
       "src": "Clip both loops onto the wide top basket of a locking HMS carabiner and lock the gate. (Never use a narrow oval or non-locking carabiner!)",
-      "tgt": "将两条环切在一个锁 HMS 卡拉宾的宽顶篮上,锁上门口. (永远不要使用狭窄的圆形或不锁卡拉賓!)"
+      "tgt": "把两条环切在一个锁 HMS 卡拉宾的宽顶篮子上,锁上门口. (永远不要使用窄的圆形或不锁卡拉賓!)"
     },
     "d063ad0625204b1c": {
       "src": "Pull Loop Under to Hide the End",
@@ -4704,6 +5540,10 @@
       "src": "China (ACE Studio & StepFun)",
       "tgt": "中国 (ACE工作室和StepFun)"
     },
+    "d236c160ff756b1f": {
+      "src": "Part 2 — Level 1: Installing Your Core Local Hub (ComfyUI)",
+      "tgt": "部分2 级别1:安装您的核心本地中心 (ComfyUI)"
+    },
     "d251def380c7d6b0": {
       "src": "Chinesischer Knopfknoten",
       "tgt": "在中国,"
@@ -4720,6 +5560,10 @@
       "src": "Avoid OOM during decoding",
       "tgt": "在解码过程中避免OOM"
     },
+    "d368a99294311585": {
+      "src": "**Taut-Line Hitch**",
+      "tgt": "为了让我们有更多的机会,"
+    },
     "d3ae14a50bfe463f": {
       "src": "Why",
       "tgt": "为什么?"
@@ -4727,6 +5571,10 @@
     "d3e1c5f8a6e240fc": {
       "src": "Origin",
       "tgt": "产地"
+    },
+    "d3ffb2a9f40b7fe1": {
+      "src": "**Consent & Licensing**: Only clone voices with explicit permission from the speaker. For music release/monetization, stick to **MIT / Apache 2.0** weights (**ACE-Step 1.5**, **DiffRhythm**, **Kokoro-82M**, **F5-TTS**, **CosyVoice 3.0**) rather than [0] weights (**YuE2**).",
+      "tgt": "**同意和授权**:仅在发言人的明确许可下克隆声音.对于音乐发布/货币化,坚持**MIT/Apache 2.0**权重 (**ACE-Step 1.5**, **DiffRhythm**,**Kokoro-82M**, ****F5-TTS**,***CosyVoice 3.0**) 而不是[0]权重."
     },
     "d48bb02611c65bc3": {
       "src": "Both short tails must exit on the SAME side of the knot.",
@@ -4768,6 +5616,10 @@
       "src": "[0]  -  End-to-end home buying process (11 steps)",
       "tgt": "[0] - 全面购房过程 (11步)"
     },
+    "d61996739104bd0c": {
+      "src": "**Targeted Inpainting**: Mask flaws (hands, jewelry, background artifacts) in ComfyUI's Mask Editor (or **InvokeAI**'s unified canvas) and re-denoise only the masked region at [0].",
+      "tgt": "**有针对性的绘画**:在ComfyUI的面具编辑器 (或**InvokeAI**的统一帆布) 中掩盖缺陷 (手,珠宝,背景文物) 并仅在[0]重新表现掩盖区域."
+    },
     "d64b1f61125205e6": {
       "src": "What Runs Smoothly Locally",
       "tgt": "在当地顺利运行的东西"
@@ -4786,7 +5638,7 @@
     },
     "d79667c5e3b7c52c": {
       "src": "Running diffusion directly on raw 1024×1024 images or 121-frame 1080p video clips would be prohibitively slow and memory-hungry. A VAE shrinks raw media by 10×-50× into a dense latent representation where the diffusion transformer (MMDiT / DiT) performs denoising efficiently, then decodes the finished latent back into pixels or sound.",
-      "tgt": "直接在原始的1024×1024图像或121-画幅的1080p视频片段上运行扩散将是非常缓慢的,并且需要大量的内存. VAE将原始媒体缩小10×-50×,使其成为密集的潜在表示,扩散变压器 (MMDiT / DiT) 有效地进行无声化,然后将完成的潜在回归到像素或声音中."
+      "tgt": "直接在原始的1024×1024图像或121-画幅的1080p视频片段上运行扩散将是非常缓慢的,并且需要大量的内存. VAE将原始媒体缩小10×-50×,使其成为密集的潜在表示,扩散变压器 (MMDiT / DiT) 有效地进行无声化,然后将完成的潜在重新解码为像素或声音."
     },
     "d7be0c3ab9e17869": {
       "src": "Levels 4 & 5  -  Practical Theme Tracks: Customizing Everyday Carry (EDC) knives, flashlights, keychains, and tool grips with tactile paracord knotwork, paired with rain-and-cold-ready outdoor, hammock, tarp, and bushcraft rigging.",
@@ -4810,7 +5662,11 @@
     },
     "d847710e47b9280d": {
       "src": "Canadian Jam Knot",
-      "tgt": "加拿大果汁结"
+      "tgt": "加拿大糖果结"
+    },
+    "d862cb89b7393a87": {
+      "src": "**MMDiT** + Flow Matching + 16-ch VAE",
+      "tgt": "**MMDiT** + 流量匹配 + 16-ch VAE"
     },
     "d87c9ca31f373cc5": {
       "src": "Hub",
@@ -4826,7 +5682,7 @@
     },
     "d9c6d640f7e209a2": {
       "src": "Bandschlingenknoten",
-      "tgt": "乐队结"
+      "tgt": "连锁链"
     },
     "d9f5edd304fb3d32": {
       "src": "Flat, pictorial, symmetric latticework with decorative side \"ears\" (er-yi)",
@@ -4839,6 +5695,10 @@
     "da0cd65c9e8c6333": {
       "src": "Tie a flat bandage, parcel, or light bundle",
       "tgt": "绑一个平面的带,包裹或轻松的束"
+    },
+    "da231adbce29b93d": {
+      "src": "**Motion vs. Appearance Separation**: Camera pans, zooms, and character choreography are increasingly controlled via lightweight **IC-LoRAs / Motion LoRAs** instead of text prompts alone.",
+      "tgt": "**运动与外观分离**:摄像头,变焦和角色编舞越来越多地通过轻量级的**IC-LoRAs/Motion LoRAs**而不是单独的文本提示来控制."
     },
     "da2f5895eb2f31f0": {
       "src": "Marine, Fishing & World Cultural Knotwork",
@@ -4860,9 +5720,25 @@
       "src": "A closed circle where the working end crosses under the standing part",
       "tgt": "一个闭圈,工作端在站立部分下面交叉"
     },
+    "dab14ad904172ad7": {
+      "src": "Dress a symmetrical ceremonial *Awaji-musubi* and spherical Button Knot toggle",
+      "tgt": "穿上一个对称的仪式服,"
+    },
+    "dab20a69ec73c75d": {
+      "src": "**Images** (FLUX.2, Qwen-Image, SD 3.5)",
+      "tgt": "**图像** (FLUX.2,Qwen-图像,SD 3.5)"
+    },
     "dac767ccbb750c50": {
       "src": "Nœud de Zeppelin",
       "tgt": "塞普林节点"
+    },
+    "daf2562971f78590": {
+      "src": "**Global Names**: Figure-Eight Knot (*EN*) · 八の字結び (*JP*) · 八字结 (*CN*) · *Achterknoten* (*DE*) · *Nœud en huit* (*FR*) · *Nudo en ocho* (*ES*) · **ABoK #520**",
+      "tgt": "**全球名称**: 八字结 (*EN*) ·八字結 (*JP*) 八文字结 (*CN*)"
+    },
+    "dafb0dc4799c3dec": {
+      "src": "RTX 3090 / 4090 / 5090",
+      "tgt": "RTX 3090 / 4090 / 5090"
     },
     "db4e21736c5f5328": {
       "src": "Modern open-weight music generators combine a structural planner (arrangement, chords, vocal timing) with an audio diffusion / codec synthesizer, turning lyric sheets and genre tags into complete mastered tracks.",
@@ -4870,7 +5746,7 @@
     },
     "db4e5b090de009ff": {
       "src": "Unties Easily After Heavy Load?",
-      "tgt": "沉重负担后容易脱节吗?"
+      "tgt": "沉重负担后容易解脱?"
     },
     "db950b7c8c153a7b": {
       "src": "Up Through the Bight",
@@ -4908,9 +5784,21 @@
       "src": "FLUX.2 Dev (FP8/GGUF), Qwen-Image 7B, SD 3.5 Large, HunyuanVideo 1.5 (offloaded), FramePack I2V, CosyVoice 3",
       "tgt": "FLUX.2 Dev (FP8/GGUF),Qwen-Image 7B,SD 3.5 大,HunyuanVideo 1.5 (已下载),框架包I2V,CosyVoice 3"
     },
+    "dc809d20fd492f80": {
+      "src": "**Commercial Licensing**: Check [0] vs [1] / [2] / [3] license terms before commercial deployment.",
+      "tgt": "**商业许可**:在商业部署之前检查 [0] 与 [1] / [2] / [3] 许可条件."
+    },
     "dc8676908a67db46": {
       "src": "Four Main Types of LoRA in Modern Media Pipelines",
       "tgt": "现代媒体管道中的四种主要类型"
+    },
+    "dc898a42874f8bb0": {
+      "src": "**Overhand Knot**",
+      "tgt": "没有人知道."
+    },
+    "dc89c517182306a9": {
+      "src": "**Foley & Soundtrack**: Generate synced sound effects with **MMAudio** and a custom royalty-free score with **ACE-Step 1.5** (MIT license).",
+      "tgt": "**Foley & Soundtrack**:使用**MMAudio**生成同步音效,并使用**ACE-Step 1.5** (MIT许可证) 创建自定义无版权的乐谱."
     },
     "dc9cc0907cf33871": {
       "src": "Home blessings, wall amulets, clothing frogs (pankou), lunar New Year talismans",
@@ -4926,7 +5814,11 @@
     },
     "dcc600e4b00e3ee8": {
       "src": "Schlangenknoten",
-      "tgt": "连锁链"
+      "tgt": "连锁节点"
+    },
+    "dd1812e48fb141fb": {
+      "src": "**Broken Custom Nodes After Update**: Pin working Python environments or snapshot ComfyUI + [0] via **ComfyUI-Manager → Snapshot** before updating.",
+      "tgt": "**更新后破碎的自定义节点**: 在更新之前通过 ** ComfyUI 管理器 → 快照** 固定工作Python环境或快照."
     },
     "dd193c22a2f0979c": {
       "src": "Apple Silicon (32-128 GB Unified RAM)",
@@ -4936,9 +5828,33 @@
       "src": "Part 3  -  Level 2: Controlled Generation (LoRA, ControlNet & Typography)",
       "tgt": "第3部分:第二级:控制生成 (LoRA,ControlNet和排版)"
     },
+    "dd393b99d67fcd2a": {
+      "src": "file before shipping commercial client work.",
+      "tgt": "在运送商业客户工作之前."
+    },
     "dd8f79992dcbb7ff": {
       "src": "ダブルフィッシャーマンズ",
       "tgt": "双鱼人"
+    },
+    "dd910f72a2eddc7e": {
+      "src": "Part 3 — Level 2: Controlled Generation (LoRA, ControlNet & Typography)",
+      "tgt": "部分3 级别2:受控生成 (LoRA,ControlNet和排版)"
+    },
+    "ddaf4e50e439c770": {
+      "src": "MMAudio",
+      "tgt": "音频"
+    },
+    "ddbd2513c6ec0446": {
+      "src": "**Right-Over-Left Knot**: Reverse—cross the right strand **over** the core, pass the left strand **over** it, **behind** the core, and **up through** the right loop. Pull snug.",
+      "tgt": "逆向穿过右线,穿过核心,通过左线,在核心后面,然后通过右环."
+    },
+    "dde655ae96db2738": {
+      "src": "Modern open-weight music generators combine a **structural planner** (arrangement, chords, vocal timing) with an **audio diffusion / codec synthesizer**, turning lyric sheets and genre tags into complete mastered tracks.",
+      "tgt": "现代开放式音乐生成器将**结构规划** (排列,和弦,声调) 与**音频扩散/编码合成**相结合,将歌词表和类型标签转化为完整的掌握曲目."
+    },
+    "ddeb645cd97448fe": {
+      "src": "**Pass Through the Loop**: Tuck the working end **down through the original front loop**, forming a crisp [0].",
+      "tgt": "通过循环:把工作端通过原始前循环,形成一个清脆的0."
     },
     "de4c686a53492549": {
       "src": "1.3 Four Golden Rules of Safe Knot Tying",
@@ -4968,6 +5884,10 @@
       "src": "Overlap the Ropes",
       "tgt": "覆盖绳子"
     },
+    "dfb3e0a83b158ce5": {
+      "src": "**Prusik Hitch**",
+      "tgt": "普鲁西克·希奇"
+    },
     "e0069b9705629faf": {
       "src": "Flatten all parallel pairs (zero crossed strands), pull all four exits firmly to set, and verify a 10-15 cm (4-6 in) tail remains.",
       "tgt": "将所有并行对 (零交叉线) 平平,把四个出口都拉稳定,并验证 10-15 厘米 (4-6 英寸) 的尾巴残留."
@@ -4976,17 +5896,41 @@
       "src": "カナディアンジャムノット",
       "tgt": "在加拿大,"
     },
+    "e038c9257150e1df": {
+      "src": "**Audio & Music** (ACE-Step 1.5, MMAudio, TTS)",
+      "tgt": "**音频和音乐** (ACE-步骤1.5,MMAudio,TTS)"
+    },
     "e0915857aba626d0": {
       "src": "No (jams tight)",
       "tgt": "没有."
+    },
+    "e1080f59526814ac": {
+      "src": "**MIT**",
+      "tgt": "美国工业大学"
+    },
+    "e15fb690b5d49cb1": {
+      "src": "**Draw Things**",
+      "tgt": "画一些东西"
+    },
+    "e18623c644455bed": {
+      "src": "Finish with a **Clove Hitch** on the horizontal pole.",
+      "tgt": "在水平杆上完成."
     },
     "e1be51546120f6c0": {
       "src": "Qwen-Image, FLUX.2",
       "tgt": "图片来源:"
     },
+    "e1d5ac4512b878cd": {
+      "src": "Level 4 — EDC Item Decor & Lanyards",
+      "tgt": "级别4 EDC物品装饰和绳子"
+    },
     "e1e538d6091b74b1": {
       "src": "Full-song music (LM planner + DiT)",
-      "tgt": "完整的歌曲音乐 (LM计划器+DIT)"
+      "tgt": "全曲音乐 (LM计划器+DIT)"
+    },
+    "e220d2c5457b0cbc": {
+      "src": "**HunyuanVideo 1.5**",
+      "tgt": "视频 1.5 节目"
     },
     "e22adc8b90d123d2": {
       "src": "Nœud Awaji",
@@ -4995,6 +5939,10 @@
     "e2426642ba4d737b": {
       "src": "パロマーノット",
       "tgt": "这里是我的家."
+    },
+    "e267879493f4925b": {
+      "src": "*Flow*: Prompt + Ref Image → VLM/T5 Encode → **FLUX.2 / Qwen-Image / SD 3.5** (+ LoRA / ControlNet) → 16-ch [0] Decode → Inpaint & 4x Upscale.",
+      "tgt": "*流动*:提示符 + Ref 图像 → VLM/T5 编码 → **FLUX.2 / Qwen-Image / SD 3.5** (+ LoRA / ControlNet) → 16-ch [0] 解码 → 涂料和4x Upscale."
     },
     "e279fa0f84492680": {
       "src": "Chunk long scripts by paragraph or sentence",
@@ -5070,7 +6018,7 @@
     },
     "e545642746deed28": {
       "src": "Achter-Schlaufe",
-      "tgt": "后面的小区"
+      "tgt": "后面的格拉夫"
     },
     "e55bc8f2e487b1dc": {
       "src": "Part 3  -  Level 2: End-to-End Multi-Modal Workflows",
@@ -5140,25 +6088,45 @@
       "src": "Farrimond Friction Hitch",
       "tgt": "法里蒙摩擦扣"
     },
+    "e7e081cdca29d850": {
+      "src": "Models like **Wan 2.2** and **HunyuanVideo 1.5** produce silent video clips. **MMAudio** bridges the gap by watching every video frame and synthesizing temporally synchronized sound effects.",
+      "tgt": "像**Wan 2.2**和**HunyuanVideo 1.5**这样的模型可以制作无声视频片段."
+    },
     "e7e7e927e3fdc303": {
       "src": "4.1 Figure-Eight Follow-Through & Figure-Eight on a Bight",
       "tgt": "4.1 图-八 通过 & 图 - 八 在海湾"
+    },
+    "e8384f16d86b82cd": {
+      "src": "**Visual Check**: You should see **two symmetrical interlocking U-bights** with both ends exiting parallel on each side. If ends splay diagonally, you tied a **Granny Knot** (*same direction twice*)—untie and reverse Step 2!",
+      "tgt": "**视觉检查**:你应该看到**两个对称的相互锁定的U节点**,两端从两边出面并行.如果两端横向,你绑了一个**大奶结** (*同一方向两次*) 解开并逆转步骤2!"
     },
     "e855d025d9abd987": {
       "src": "Visual Check",
       "tgt": "视觉检查"
     },
+    "e88d23ac2380a11a": {
+      "src": "**Slide Together & Lock**: Pull both standing lines apart until the two barrel knots collide and nest solidly together.",
+      "tgt": "**一起滑动和锁定**:把两条直线分开,直到两条桶结碰撞并牢固地结合在一起."
+    },
     "e8b59ba0a93e6ee2": {
       "src": "Load the official Wan 2.2 I2V workflow in ComfyUI (using native ComfyUI Wan nodes or [0]).",
       "tgt": "在 ComfyUI 中加载官方 Wan 2.2 I2V 工作流程 (使用原生 Comfy UI Wan 节点或 [0])."
+    },
+    "e8d0a6a652944a3c": {
+      "src": "**Cinematic I2V / T2V (commercial-safe)**",
+      "tgt": "**电影 I2V / T2V (商业安全) **"
     },
     "e8fd0e3c34d1e67f": {
       "src": "Ultra-fast joint Audio-Video diffusion, multi-shot continuity, IC-LoRA (depth/edge/motion control)",
       "tgt": "超快速联合音频视频扩散,多镜头连续性,IC-LoRA (深度/边/运动控制)"
     },
+    "e9167f895850aff8": {
+      "src": "Japanese Saltwater Classic: The *FG Knot* (Fine Grip / GT Knot)",
+      "tgt": "日本盐水经典:FG结 (精致抓住/GT结)"
+    },
     "e9209ad519b904bf": {
       "src": "About 60-90 cm (2-3 ft) above the second anchor hook, tie a pulley loop in the standing line (Beginner: Slip Knot; Pro non-jamming: [0]).",
-      "tgt": "大约在第二个安克鱼的60-90厘米 (2-3英尺) 上方,在站立线上绑定一个螺杆圈 (初学者:滑动结;专业者不阻塞: [0])."
+      "tgt": "大约在第二个安克鱼的60-90厘米 (2-3英尺) 上方,在站立线上绑定一个螺杆圈 (初学者:滑动结;专业无阻塞: [0])."
     },
     "e944df23b9d131e1": {
       "src": "双套结",
@@ -5170,7 +6138,7 @@
     },
     "e97f4d2b5f23e129": {
       "src": "Most 3D Causal Video VAEs require width/height divisible by [0] or [1] and frame counts matching [2] (e.g., [3], [4], [5] frames) or [6]. Odd frame counts outside the model's stride cause blurry final frames or shape errors.",
-      "tgt": "大多数3D因果视频VAE需要宽度/高度可除以[0]或[1]和相匹配的相框数[2] (例如, [3], [4], [5]相框) 或 [6].模型步伐之外的奇数相框会导致模糊的最终相框或形状错误."
+      "tgt": "大多数3D因果视频VAE需要宽度/高度可除以[0]或[1]和相匹配的相框数[2] (例如, [3], [4], [5]相框) 或[6].模型步伐之外的奇数相框会导致模糊的最终相框或形状错误."
     },
     "e98256a9b109579a": {
       "src": "Figure-Eight Stopper",
@@ -5179,6 +6147,22 @@
     "ea5fec33df449816": {
       "src": "[0]  -  Rope anatomy, strength efficiency physics, safety rules, and the Core 6 beginner knots",
       "tgt": "[0] - 绳子解剖学,强度效率物理,安全规则和核心6初学者结"
+    },
+    "eb0db0804153a117": {
+      "src": "**Turn / Round Turn**",
+      "tgt": "转向/转向"
+    },
+    "eb2d70c32ce17707": {
+      "src": "**Chunk long scripts by paragraph or sentence**: Generate per-paragraph audio clips with consistent seed/reference to avoid drift, then concatenate with natural [0] pauses.",
+      "tgt": "**按段落或句子生成长脚本**:以一致的种子/引用生成每段音频片段,以避免漂移,然后用自然的 [0] 暂停连接."
+    },
+    "eb4caaca7091d349": {
+      "src": "**Best For**: Forming a strong, **non-slip fixed loop** at the end of a line that **breaks open effortlessly** even after extreme loading.",
+      "tgt": "**最适合**:在线路末端形成一个坚固的,**不滑的固定环,即使在极度负荷下也可以轻松打开."
+    },
+    "eb52081c67620d5e": {
+      "src": "Part 4 — Level 3: Production Polish (Inpainting, Detailers & 4x Upscaling)",
+      "tgt": "部分4 级别3:生产波兰语 (涂料,细节和4倍升级)"
     },
     "ebd4cf60557d5f9b": {
       "src": "Fold a generous bight in half, start a standard Bowline using the doubled bight as the \"rabbit,\" then open the folded tip of the bight and pass it completely down and around the entire twin loop before cinching the collar tight.",
@@ -5202,7 +6186,11 @@
     },
     "ecafa16c45699255": {
       "src": "Nœud en huit",
-      "tgt": "结在骨头上"
+      "tgt": "结在头上"
+    },
+    "ed14317318bcb65b": {
+      "src": "**Round Turn & 2 Half-Hitches**",
+      "tgt": "周转和两次半撞."
     },
     "ed27a5f418f1176d": {
       "src": "Nœud de cabestan",
@@ -5258,15 +6246,15 @@
     },
     "ef1f0b963bfa0f37": {
       "src": "Coca (por debajo)",
-      "tgt": "可口可乐 (因为失败)"
+      "tgt": "哥卡 (因为失败)"
     },
     "ef3055282324a894": {
       "src": "join two separate rope ends together to extend length.",
-      "tgt": "连接两个单独的绳头一起延长长度."
+      "tgt": "连接两个单独的绳头,以延长长度."
     },
     "ef3891f741e39c1c": {
       "src": "(1) Form an overhand loop with the standing side on top; (2) fold the loop over the standing line, pull a bight of the standing line up through the eye, and slide a wooden stick or aluminum toggle horizontally through it; (3) snug firmly against the toggle. Pull out the toggle to collapse instantly.",
-      "tgt": "(1) 将站立的侧面放在上面,形成一个上方循环; (2) 将循环折叠在站立线上,通过眼睛拉上一个站立線,并将木棍或 ?? 切换器水平滑过它; (3) 紧紧地握住切换机. 拉出切换仪,即时崩塌."
+      "tgt": "(1) 将站立的侧面放在上面,形成一个上方循环; (2) 将循环折叠在站立线上,通过眼睛拉上一个站立線的角,并将木棍或 ?? 切换器水平滑过它; (3) 紧紧地握住切换机. 拉出切换仪,即时崩塌."
     },
     "ef548bf66caebd48": {
       "src": "Belay/lower without a device or join flat webbing straps",
@@ -5280,6 +6268,10 @@
       "src": "Part 2  -  Level 1: Your First 6 Essential Knots",
       "tgt": "第2部分:第一级:你的第6个关节"
     },
+    "efe1f755d620daaa": {
+      "src": "**Music, Voice & Foley Workflow** → See [0]",
+      "tgt": "**音乐,声音和福利工作流程** → 查看 [0]"
+    },
     "efe59fdc9669f782": {
       "src": "Dress Parallel & Tighten",
       "tgt": "穿搭并行并紧"
@@ -5291,6 +6283,10 @@
     "f041840ca6eb02c1": {
       "src": "Binding around an object - first-aid bandages (lays flat against skin), shoelaces (slipped reef knot), rolled sails (reefing), parcels, and Japanese furoshiki cloth wraps.",
       "tgt": "绑在物体周围:急救带 (贴在皮肤上),鞋带 (滑过的礁石结),卷起的帆 (礁石),包裹和日本furoshiki布包裹."
+    },
+    "f07ce63c1470bb36": {
+      "src": "**Grip a thick rope with a smaller loop**",
+      "tgt": "抓住一个厚的绳子,用一个较小的循环."
     },
     "f08137d95b13beec": {
       "src": "RTX 3060 12GB, RTX 4070 Ti Super / 5070 Ti",
@@ -5311,6 +6307,10 @@
     "f132f9e3dd687a94": {
       "src": "Common Mistakes & Instant Fixes",
       "tgt": "常见的错误和即时解决方案"
+    },
+    "f136e65b526174c8": {
+      "src": "For the full 2026 open-weight image ecosystem (**FLUX.2**, **Qwen-Image**, **HiDream**, **SD 3.5**, **Chroma**) and modern **ComfyUI** workflows, see [0] and [1].",
+      "tgt": "对于整个2026开放式图像生态系统 (**FLUX.2**,**Qwen-Image**, **HiDream**, ****SD 3.5**,***Chroma**) 和现代的**ComfyUI**工作流程,请参阅[0]和 [1]."
     },
     "f1a7c34627d724f8": {
       "src": "Enable TeaCache (skips redundant latent computations across consecutive steps) and attach 4-8 step speed-up LoRAs for 3×-5× faster draft iteration.",
@@ -5340,6 +6340,10 @@
       "src": "Prusik slipping on main rope",
       "tgt": "普鲁西克在主绳上滑倒"
     },
+    "f2cd49e70846ea67": {
+      "src": "**Figure-Eight Stopper**",
+      "tgt": "图8 停止器"
+    },
     "f3daf60f64fdbcab": {
       "src": "Fast official mirrors and early releases of Qwen-Image, Wan 2.2, CosyVoice, ACE-Step",
       "tgt": "快速官方镜像和Qwen-Image,Wan 2.2,CosyVoice,ACE-Step的早期发布"
@@ -5364,13 +6368,21 @@
       "src": "Anchor Bend",
       "tgt": "据悉,"
     },
+    "f47bd8b761d3ed12": {
+      "src": "FLUX.2, HiDream",
+      "tgt": "现在,我们需要更多的时间."
+    },
+    "f50998455b491337": {
+      "src": "LTX-2.5 (IC-LoRA)",
+      "tgt": "时间表:"
+    },
     "f5232da9749036f8": {
       "src": "\\Structurally related to the Carrick Bend family.*",
       "tgt": "结构上与卡里克·本德家族有关."
     },
     "f555895e0046ee0c": {
       "src": "Pull both standing ends straight up and join them overhead with a [0] handle to lift upright without tipping.",
-      "tgt": "拉起两端直立,并用一个[0]手柄将它们连接到头上,以便在不倾斜的情况下垂直举起."
+      "tgt": "拉起两端直立,并用一个[0]手柄将它们连接到头上,以便在不倾斜的情况下直立起来."
     },
     "f5ae7b5c02a21794": {
       "src": "Water changes how cordage behaves: wet lines swell or turn glass-slick, tides cycle tension continuously, and fishing line loses up to half its rated strength if cinched dry.",
@@ -5392,17 +6404,33 @@
       "src": "1. Anchor Tree #1 with a [0] (glove-friendly, 1-tug release).",
       "tgt": "1. 安克树1号有[0] (手套友好,1拉释放)."
     },
+    "f679feb4be6a9161": {
+      "src": "**Bowline on a Bight**",
+      "tgt": "一个海湾上的波林"
+    },
     "f67c6c379abea42c": {
       "src": "Uneven gaps; marble slips out or cords overlap",
       "tgt": "间隙不均,大理石滑出或绳子重叠"
+    },
+    "f68467d1d34f74d5": {
+      "src": "**Images with crisp EN/CN text & layouts**",
+      "tgt": "**图像与清晰的EN/CN文本和布局**"
     },
     "f6966acee0d7b248": {
       "src": "Feed your hero keyframe into the [0] conditioning node.",
       "tgt": "输入你的英雄键盘到[0]条件节点."
     },
+    "f6f307e8c5dfc08a": {
+      "src": "Fast official mirrors and early releases of **Qwen-Image**, **Wan 2.2**, **CosyVoice**, **ACE-Step**",
+      "tgt": "快速官方镜像和Qwen-Image**,Wan 2.2**,CosyVoice**,ACE-Step**的早期发布"
+    },
     "f6f9bbed62d46139": {
       "src": "Lead the line to the far side of the cleat base and wrap one clean foundational turn around the base to absorb the primary strain.",
       "tgt": "将线条带到底部的另一侧,并绕着底部进行一个干净的基础转折,以吸收主要的应变."
+    },
+    "f74fe1d52cc3f785": {
+      "src": "Part 2 — Level 1: Beginner Text-to-Image Workflow (ComfyUI)",
+      "tgt": "部分2 级别1:初学者文本到图像工作流程 (ComfyUI)"
     },
     "f751b9f92d8607dc": {
       "src": "Nudo Farrimond",
@@ -5438,7 +6466,11 @@
     },
     "f89cf432dabdc27d": {
       "src": "(1) Wrap around the stake, fold a bight in the working end, and wind 2-3 tight coils upward around the standing line; (2) tuck a fresh folded bight underneath the coil loop leaving a quick-release tail pointing down; (3) pinch to slide tension; pull the dangling tail for instant 1-tug release.",
-      "tgt": "(1) 绕着钉子包裹,在工作端折叠一个套,并绕着站立线上卷起2-3个紧密的卷轴; (2) 将新折叠的套放在卷轴环下,留下一个向下指向的快速释放尾巴; (3) 挤压滑动张力;拉下悬挂的尾巴即时1拉释放."
+      "tgt": "(1) 绕着钉子包裹,在工作端折叠一个套,并绕着站立线上卷起2-3个紧密的卷轴; (2) 将一个新折叠的套放在卷轴环下,留下一个向下指向的快速释放尾巴; (3) 挤压滑动紧张;拉下悬挂的尾巴即时1拉释放."
+    },
+    "f8a97e02a76ed365": {
+      "src": "**HiDream** *(HiDream-O1 / Image)*",
+      "tgt": "现在,我们要做些什么?"
     },
     "f94a08777d42812c": {
       "src": "3.2 Zeppelin Bend & Ashley's Bend",
@@ -5448,6 +6480,10 @@
       "src": "Global Open Source (lllyasviel)",
       "tgt": "全球开源"
     },
+    "f9d905f8535cad0b": {
+      "src": "**Full power across Image, Video & Audio**",
+      "tgt": "在图像,视频和音频中提供全功率."
+    },
     "fa4c8a477d20c6eb": {
       "src": "Snake Knot, Diamond Lanyard Knot, Monkey's Fist, Common Whipping, Box Sinnet",
       "tgt": "蛇结,钻石绳结,猿拳,普通鞭打,盒子"
@@ -5455,6 +6491,18 @@
     "fa85cbe210f1a1f1": {
       "src": "In slick nylon or braided ropes subjected to slack/ring-loading cycles, a plain Bowline can shake loose. Finish the tail with a Yosemite finish or a double overhand stopper knot around the loop leg.",
       "tgt": "在滑滑的尼龙或编织的绳子中,一个平坦的波林可以松动. 完成尾巴与约塞米特的结尾或环腿周围的双手塞节结."
+    },
+    "fa8e97696b1a5f78": {
+      "src": "**Global Names**: Figure-Eight Follow-Through / Rewoven Eight (*EN*) · ダブルエイトノット (*JP*) · 双八字结 / 追随八字结 (*CN*) · *Gesteckter Achterknoten* / *Achter-Schlaufe* (*DE*) · *Nœud en huit doublé* (*FR*) · *Nudo en ocho por seno / seguido* (*ES*) · **ABoK #1047**",
+      "tgt": "**全球名称**:图-八 通过/重编八 (*EN*) · ダブルエイトノット (*JP*) • 双八字结 / 追随八字結 (*CN*)"
+    },
+    "faaf6387c3bc6615": {
+      "src": "**Global Names**: Munter Hitch / Italian Hitch (*EN*, Swiss guide Werner Munter) · ムンターヒッチ / イタリアンヒッチ (*JP*) · 意大利半扣 / 门特结 (*CN*) · *Halbmastwurf / HMS* (*DE*, origin of the **\"HMS\" pear carabiner** standard) · *Nœud de demi-cabestan* (*FR*) · *Nudo dinámico* (*ES*) · **ABoK #1818**",
+      "tgt": "**全球名称**:蒙特·希奇/意大利·希切 (*EN*,瑞士导游韦纳·蒙特) · ムンターヒッチ/イタリアンヒッチ (*JP*) ·意大利半扣/门特结 (*CN*)"
+    },
+    "fac6614e4e68808d": {
+      "src": "**Underhand Loop**",
+      "tgt": "在下手循环."
     },
     "fac9a1ef4d4b105c": {
       "src": "Core Technique",
@@ -5496,9 +6544,17 @@
       "src": "縮め結び",
       "tgt": "缩め結び"
     },
+    "fcc07c32ac3be9ca": {
+      "src": "**Visual Check**: One side displays **two neat [0]s**; flip over to see **four clean parallel bars ([1])**.",
+      "tgt": "**视觉检查**:一侧显示**两个整洁的[0]s**;翻过来看到**四个干净的平行条 ([1])**."
+    },
     "fceaedd12f652f08": {
       "src": "Describe what moves and how the camera moves (e.g., \"slow handheld dolly-in, rain ripples across neon pavement, character turns head slowly toward camera and blinks, shallow depth of field\").",
       "tgt": "描述什么是移动的,以及摄像机如何移动 (例如:\"手持式的缓慢动作,雨在新光路面上波动,角色慢慢转向摄像头,闪光,视野深度浅)."
+    },
+    "fcef7715b097911d": {
+      "src": "**Tie in safely for climbing or rescue**",
+      "tgt": "**安全地绑在上升或救援**"
     },
     "fd04c094ff73a3e4": {
       "src": "Part 1  -  Level 4 (Theme Track A): EDC Item Decor, Paracord Lanyards & Gear Accents",
@@ -5528,6 +6584,14 @@
       "src": "In camp, rain, mud, and cold hands punish any knot that jams. Bushcraft rigging prioritizes 1-tug release, toggle hardware, adjustable friction, and gear compression.",
       "tgt": "在营地里,雨,泥土和寒冷的手会惩罚任何堵塞的结."
     },
+    "fd98e03d826535ee": {
+      "src": "Clean vocal sibilance or balance instrument levels in **Audacity**, **Reaper**, or **Logic Pro**, and normalize final loudness to [0] for streaming/video use.",
+      "tgt": "在**Audacity**,**Reaper**或**Logic Pro**中清理声响或平衡仪器水平,并将最终音量正常化为[0]用于流媒体/视频使用."
+    },
+    "fe3b1d720ea063e5": {
+      "src": "**Global Names**: Palomar Knot (*EN*) · パロマーノット (*JP*) · 帕洛玛结 (*CN*) · *Palomarknoten* (*DE*) · *Nœud Palomar* (*FR*) · *Nudo Palomar* (*ES*)",
+      "tgt": "**全球名称**:帕洛马结 (*EN*) · パロマーノット (*JP*) 帕洛玛结 (*CN*)"
+    },
     "fe69d1c3a9206513": {
       "src": "Nudo clinch mejorado",
       "tgt": "裸体紧握改进"
@@ -5548,6 +6612,14 @@
       "src": "Doppelter Spierenstich",
       "tgt": "双色球运动员"
     },
+    "ff0f1ef26186b89e": {
+      "src": "**Apache 2.0** (cleanest commercial freedom)",
+      "tgt": "**Apache 2.0** (最清洁的商业自由)"
+    },
+    "ff31bf84d2d91807": {
+      "src": "Don't limit discovery to a single region—some of the strongest open-weight models and ComfyUI workflows originate across different global communities:",
+      "tgt": "一些最强大的开放式重量模型和ComfyUI工作流源于不同的全球社区:"
+    },
     "ff3ea9c7bb0bea7d": {
       "src": "[0] weights + CPU block offloading + 4-step distilled LoRAs",
       "tgt": "[0]重量+CPU块卸载+4步蒸制的LORA"
@@ -5555,6 +6627,14 @@
     "ff9613fd6b14dc11": {
       "src": "Part 1  -  Level 6 (Theme Track C): Marine, Boating & Fishing Knots",
       "tgt": "第1部分 - 第6级 (主题曲目C):海洋,船舶和渔业节点"
+    },
+    "ffa0065ca39414fa": {
+      "src": "**Character voices, podcasts, or personal voice cloning (EN/CN)**: Use **F5-TTS** (MIT) or **CosyVoice 3.0 / Qwen3-TTS** (Apache 2.0, supports real-time streaming and natural English-Chinese code-switching).",
+      "tgt": "**字符声音,播客或个人语音克隆 (EN/CN) **:使用 **F5-TTS** (MIT) 或 **CosyVoice 3.0 / Qwen3-TTS ** (Apache 2.0,支持实时流媒体和自然的英语-中文代码切换)."
+    },
+    "ffa8337b83f62f41": {
+      "src": "**YuE2**",
+      "tgt": "现在我们要做些什么?"
     },
     "ffe6e273bd710ac4": {
       "src": "Drag firewood logs or compress a sleeping pad tight",
@@ -5597,6 +6677,10 @@
     "1582cda07492f0ac": {
       "src": "第一，拿出您准备好的看房重点关注内容，就是在上一条中提到的云看房中不确定的地方逐一确认。",
       "tgt": "First, take out the main focus of the room you are ready to see, which is to confirm one by one the uncertain places in the cloud room mentioned in the previous article."
+    },
+    "17443ceb3849edf1": {
+      "src": "**第二**，在房屋外部，要查看外墙是否有裂缝，墙角是否有发霉；在房屋内部，要查看屋顶是否是爆米花涂层，墙壁是否刚刚新刷了油漆，油漆下面是否能看出有发霉的印记，地板是否平整，卫生间水池或座便器下面是否有漏水的印记，厨房抽油烟机是否有烟囱等等。",
+      "tgt": "** Secondly, on the outside of the house, check if there are cracks in the walls, whether there are wrinkles in the corners of the wall; on the inside of the home, check whether the roof is coated with popcorn, whether the wall has just been painted, whether you can see any wrinkle marks under the paint, if the floor is flat, if there is any leakage under the bathroom pool or toilet seat, if a kitchen lighter has a cigarette butt, etc. **"
     },
     "17c75a68e4bd6e3f": {
       "src": "屋顶瓦片状况",
@@ -5653,6 +6737,10 @@
     "385450b13f1d0f87": {
       "src": "买房流程一览表",
       "tgt": "The process of buying a house"
+    },
+    "3b20d2ee84f5779b": {
+      "src": "**第一**，拿出您准备好的看房重点关注内容，就是在上一条中提到的云看房中不确定的地方逐一确认。",
+      "tgt": "** First **, bring out the main focus of the room you are preparing, which is to confirm one by one the uncertain places in the cloud room mentioned in the previous article."
     },
     "3d2f19764f5690a0": {
       "src": "番茄罐头一个（可选）",
@@ -5905,6 +6993,10 @@
     "f93af06630888c3e": {
       "src": "实地看房三方面",
       "tgt": "A three-dimensional view"
+    },
+    "fa77cf3f696a1b24": {
+      "src": "**第三**，观察和您同去看 Open House 的潜在买家。来看 Open House 的人多吗？他们是很认真在看？还是随便逛逛就走了？他们是否在向卖家经纪人提问？他们是否对房子非常感兴趣？他们是否在反复查看房子的某个地方？",
+      "tgt": "**Third**, observe the potential buyers of the Open House with whom you visit. How many people visit the Open house? Are they serious about it? Or do they just walk away? Do they ask questions of the seller's agent?"
     },
     "fcc53de0f2619d10": {
       "src": "卖家为什么要卖房子？",
