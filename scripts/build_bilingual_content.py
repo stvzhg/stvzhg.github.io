@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import json
 import pathlib
+import re
 import shutil
 import sys
 from typing import Dict, List, Tuple
@@ -61,6 +62,24 @@ def make_translator(direction: str, lookup: Dict[str, Dict[str, str]], missing_c
         return segment
 
     return _translate
+
+
+def rewrite_localized_attachments(body: str, target_lang: str, attachments_dir: pathlib.Path) -> str:
+    """For non-English pages (e.g. `zh`), swap `90-Meta/Attachments/<topic>/<file>` embeds
+    to `90-Meta/Attachments/<topic>-<lang>/<file>` whenever a localized asset exists."""
+    if target_lang == "en" or not attachments_dir.is_dir():
+        return body
+
+    pattern = re.compile(r"!\[\[90-Meta/Attachments/([^/\]]+)/([^\|\]]+)(\|[^\]]+)?\]\]")
+
+    def _replace(match: re.Match[str]) -> str:
+        folder, filename, suffix = match.group(1), match.group(2), match.group(3) or ""
+        loc_folder = f"{folder}-{target_lang}"
+        if (attachments_dir / loc_folder / filename).is_file():
+            return f"![[90-Meta/Attachments/{loc_folder}/{filename}{suffix}]]"
+        return match.group(0)
+
+    return pattern.sub(_replace, body)
 
 
 def main() -> None:
@@ -168,6 +187,7 @@ def main() -> None:
                 new_body = transform_markdown_body(body, tr_fn)
 
             new_body = rewrite_wikilinks(new_body, target_lang, stem_to_rel, title_lookup)
+            new_body = rewrite_localized_attachments(new_body, target_lang, attachments_src)
             fm_out = rebuild_frontmatter(
                 raw_yaml,
                 new_title=new_title,
