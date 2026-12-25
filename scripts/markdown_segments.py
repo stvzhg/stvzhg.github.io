@@ -125,6 +125,9 @@ def detect_language(body: str, fields: Dict[str, object]) -> str:
 
 def is_brand_or_spec_only(text: str) -> bool:
     """Return True if text is purely model/tool identifiers, numbers, or specs (skip NMT)."""
+    # Preserve multilingual nomenclature lines like `Bowline (EN) · もやい結び (JP) · 称人结 (CN)` verbatim
+    if "·" in text and "(EN)" in text and ("(CN)" in text or "(JP)" in text):
+        return True
     # Never skip Chinese text
     if re.search(r"[\u4e00-\u9fff]", text):
         return False
@@ -335,10 +338,24 @@ def transform_markdown_body(body: str, translate_fn: Callable[[str], str]) -> st
     fence_char = ""
     fence_len = 0
     in_math = False
+    protected_table_cols: set[int] = set()
+    in_table = False
 
     i = 0
     while i < len(lines):
         line = lines[i]
+
+        # Reset table column protection once we leave a table block
+        is_table_line = (
+            "|" in line
+            and (
+                line.lstrip().startswith("|")
+                or (i + 1 < len(lines) and TABLE_SEP_RE.match(lines[i + 1]))
+            )
+        )
+        if not is_table_line and not TABLE_SEP_RE.match(line):
+            in_table = False
+            protected_table_cols = set()
 
         # 1. Fenced code block tracking
         if in_fence:
@@ -383,9 +400,26 @@ def transform_markdown_body(body: str, translate_fn: Callable[[str], str]) -> st
             continue
 
         # 4. Markdown table row
-        if "|" in line and (line.lstrip().startswith("|") or (i + 1 < len(lines) and TABLE_SEP_RE.match(lines[i + 1]))):
+        if is_table_line:
             indent, cells, _ = split_table_cells(line)
-            new_cells = [translate_inline_text(c, translate_fn, in_table=True) for c in cells]
+            is_header_row = not in_table and (i + 1 < len(lines) and TABLE_SEP_RE.match(lines[i + 1]))
+            if is_header_row:
+                in_table = True
+                protected_table_cols = {
+                    idx
+                    for idx, cell in enumerate(cells)
+                    if re.match(
+                        r"^(?:\*\*)?(japanese|chinese|german|french|spanish|korean|russian)\b",
+                        cell.strip().lower(),
+                    )
+                }
+                new_cells = [translate_inline_text(c, translate_fn, in_table=True) for c in cells]
+            else:
+                in_table = True
+                new_cells = [
+                    c if idx in protected_table_cols else translate_inline_text(c, translate_fn, in_table=True)
+                    for idx, c in enumerate(cells)
+                ]
             out.append(f"{indent}| " + " | ".join(new_cells) + " |")
             i += 1
             continue
