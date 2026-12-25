@@ -294,6 +294,8 @@ def translate_inline_text(
         lead, sep, rest = m_bl.group(1), m_bl.group(2), m_bl.group(3)
         t_lead = _translate_plain_inline(lead, translate_fn, in_table=in_table)
         t_rest = _translate_plain_inline(rest, translate_fn, in_table=in_table)
+        if "：" in sep and not re.search(r"[\u4e00-\u9fff]", t_lead) and re.search(r"[A-Za-z]", t_rest):
+            sep = ": "
         return f"**{t_lead}**{sep}{t_rest}"
 
     # Pattern 3: `**Entirely Bold**`

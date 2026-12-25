@@ -592,9 +592,7 @@
     "半音（Semitone）与全音（Whole Tone）": "Semitone & Whole Tone",
     "钢琴上紧挨着的两个键（含黑键）相差 1 个半音（钢琴卷帘上下相邻 1 格）；2 个半音等于 1 个全音。": "Two adjacent keys on a piano (including black keys) are 1 semitone apart (1 vertical row in the Piano Roll); 2 semitones equal 1 whole tone.",
     "大调音阶公式（Major Scale）": "Major Scale Formula",
-    "[0]（听感明亮、积极）。": "[0] (bright, uplifting feel).",
     "自然小调音阶公式（Natural Minor Scale）": "Natural Minor Scale Formula",
-    "[0]（A 自然小调同样全为白键：[1]，听感忧郁、冷静或史诗）。": "[0] (A Natural Minor also uses all white keys: [1], giving a melancholic, cool, or dramatic feel).",
     "Bitwig 6 调号辅助（Key Signature）": "Bitwig 6 Key Signature Assist",
     "在 Bitwig 6 顶部走带栏设置工程的 Key Signature（例如 [0] 或 [1]），开启钢琴卷帘音阶高亮与吸附后，画旋律与和弦时可以直观避开调外错音。": "Set the project Key Signature in Bitwig 6's top bar (e.g., [0] or [1]) and enable scale highlighting/snapping in the Piano Roll to avoid out-of-key notes visually.",
     "3. 和弦构建与 5 组万能进行（Chords & Progressions）": "3. Building Chords & 5 Go-To Progressions",
@@ -646,7 +644,6 @@
     "先在左侧 Clip Launcher（片段启动器） 里按列写轨道、按行（Scene）搭段落（第 1 行 Intro、第 2 行 Verse、第 3 行 Chorus），自由点击试听组合效果。": "Sketch tracks vertically and song sections horizontally (Scenes: Intro, Verse, Chorus) in the left Clip Launcher, triggering combinations freely.",
     "确定结构后，把片段直接拖到右侧 Arranger（编排时间轴），或开启录制将实时触发的段落录进时间轴再精修。": "Once the structure works, drag clips into the right-hand Arranger timeline or record live Scene launches into the Arranger for detailed editing.",
     "设备链（Device Chain）信号流": "Device Chain Signal Flow",
-    "每条轨道底部从左到右为：[0]。": "At the bottom of each track, signal flows left to right: [0].",
     "选中任意 Bitwig 原生设备按 [0]，即可调出交互式帮助视图（Interactive Help View）边拧旋钮边学原理。": "Select any native Bitwig device and press [0] to open the Interactive Help View and learn every knob while tweaking it live.",
     "统一调制系统（Unified Modulation System）": "Unified Modulation System",
     "Bitwig 的标志性优势：在任何设备左下角点击 [0] 槽位即可挂载 [1]、[2]、[3]、[4]、[5] 等调制器（Modulator），点击调制箭头再拖动任意参数旋钮就能建立动态联动。": "Bitwig's signature superpower: click the [0] slot at the bottom-left of any device to attach modulators like [1], [2], [3], [4], or [5], then click the modulation arrow and drag any parameter knob to animate it.",
@@ -714,6 +711,10 @@
     "Sampler / Granular Synthesis": "Sampler / Granular Synthesis",
     "读取并重塑音频样本（Bitwig 6.1 新增 Textures/Fragments 颗粒模式）": "Plays and reshapes audio samples (Bitwig 6.1 adds Textures/Fragments granular modes)",
     "第三方插件格式": "Third-Party Plugin Formats (第三方插件格式)",
-    "外部软音源与效果器标准（CLAP 为 Bitwig 深度支持的现代开放标准）": "External instrument and FX standards (CLAP is the modern open standard deeply supported by Bitwig)"
+    "外部软音源与效果器标准（CLAP 为 Bitwig 深度支持的现代开放标准）": "External instrument and FX standards (CLAP is the modern open standard deeply supported by Bitwig)",
+    "120-128 (House) / 140-150": "120–128 (House) / 140–150",
+    "全 - 全 - 半 - 全 - 全 - 全 - 半（[0]，听感明亮、积极）。": "Whole - Whole - Half - Whole - Whole - Whole - Half ([0]; bright, uplifting feel).",
+    "全 - 半 - 全 - 全 - 半 - 全 - 全（[0]；A 自然小调同样全为白键：[1]，听感忧郁、冷静或史诗）。": "Whole - Half - Whole - Whole - Half - Whole - Whole ([0]; A Natural Minor also uses all white keys: [1], giving a melancholic, cool, or dramatic feel).",
+    "每条轨道底部从左到右为：音符效果器（[0]）→ 乐器（[1]）→ 音频效果器（[2]）。": "At the bottom of each track, signal flows left to right: [0] -> [1] -> [2]."
   }
 }
