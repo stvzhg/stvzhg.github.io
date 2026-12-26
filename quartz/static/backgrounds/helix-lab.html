@@ -1,0 +1,698 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Helix Lab - Animated Background</title>
+<!--
+  Helix Lab animated background (original artwork, MIT-licensed with this repository).
+  Clean clinical research-lab HUD: millimetre grid, hex cell lattice, rotating DNA helix,
+  specimen reticle, scan sweep, signal monitor and telemetry readouts.
+
+  - Fully self-contained: no external scripts, fonts, images, or network requests.
+  - Safe for <iframe sandbox="allow-scripts"> (no same-origin access required).
+  - Listens for `ga-theme-update` postMessage events to follow the active dashboard palette.
+  - Respects `prefers-reduced-motion` (renders a single static frame).
+  - Can also be uploaded as a standalone custom HTML background.
+-->
+<style>
+  :root { --bg: #EEF1F4; }
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: var(--bg); }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+</style>
+</head>
+<body>
+<canvas id="lab" aria-hidden="true"></canvas>
+<script>
+(function () {
+  "use strict";
+
+  var CONFIG = /*GA_CONFIG*/{"bg":"#EEF1F4","ink":"#10151B","accent":"#0E9FB5","warn":"#D98A0B","muted":"#7A8794","respectReducedMotion":true}/*END_GA_CONFIG*/;
+
+  var canvas = document.getElementById("lab");
+  var ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  var MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace";
+  var FRAME_MS = 1000 / 30; // cap at 30fps: this runs all day on a dashboard
+  var TAU = Math.PI * 2;
+
+  var colors = {
+    bg: CONFIG.bg,
+    ink: CONFIG.ink,
+    accent: CONFIG.accent,
+    warn: CONFIG.warn,
+    muted: CONFIG.muted
+  };
+  var respectReduced = CONFIG.respectReducedMotion !== false;
+  var reduceQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+
+  // ---------- helpers ----------
+  function hexToRgb(hex) {
+    var h = String(hex || "").replace("#", "");
+    if (h.length === 3 || h.length === 4) {
+      h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+    }
+    var n = parseInt(h.slice(0, 6), 16);
+    if (isNaN(n)) return [128, 128, 128];
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  var rgbCache = {};
+  function rgba(hex, a) {
+    var c = rgbCache[hex] || (rgbCache[hex] = hexToRgb(hex));
+    return "rgba(" + c[0] + "," + c[1] + "," + c[2] + "," + Math.max(0, Math.min(1, a)).toFixed(3) + ")";
+  }
+  function isDark(hex) {
+    var c = hexToRgb(hex);
+    return (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) / 255 < 0.45;
+  }
+  function mulberry32(seed) {
+    return function () {
+      seed |= 0; seed = (seed + 0x6D2B79F5) | 0;
+      var t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function pad(n, len) {
+    var s = String(Math.floor(n));
+    while (s.length < len) s = "0" + s;
+    return s;
+  }
+  function hex4(n) {
+    var s = (Math.floor(n) & 0xffff).toString(16).toUpperCase();
+    while (s.length < 4) s = "0" + s;
+    return s;
+  }
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+  // Dark palettes need slightly stronger linework to read at the same weight.
+  var inkBoost = 1;
+
+  // ---------- scene state ----------
+  var W = 0, H = 0, DPR = 1;
+  var staticLayer = document.createElement("canvas");
+  var sctx = staticLayer.getContext("2d");
+  var hexCells = [];
+  var pulses = [];
+  var particles = [];
+  var bases = ["A", "T", "G", "C"];
+  var rand = mulberry32(20261223);
+  var startTime = performance.now();
+
+  function hexPath(c, x, y, r) {
+    c.beginPath();
+    for (var i = 0; i < 6; i++) {
+      var a = Math.PI / 6 + i * Math.PI / 3; // pointy-top
+      var px = x + r * Math.cos(a), py = y + r * Math.sin(a);
+      if (i === 0) c.moveTo(px, py); else c.lineTo(px, py);
+    }
+    c.closePath();
+  }
+
+  function buildScene() {
+    rand = mulberry32(20261223);
+    // Hex lattice anchored to the upper-right quadrant with a radial falloff.
+    hexCells = [];
+    var r = clamp(Math.min(W, H) * 0.032, 18, 30);
+    var hw = Math.sqrt(3) * r, vh = 1.5 * r;
+    var cx = W * 0.8, cy = H * 0.26, R = Math.max(W, H) * 0.42;
+    for (var row = -2, y = -r; y < H * 0.75; row++, y = row * vh) {
+      for (var col = -1; col * hw < W + hw; col++) {
+        var x = col * hw + (row % 2 ? hw / 2 : 0);
+        var d = Math.sqrt((x - cx) * (x - cx) + (y - cy) * (y - cy));
+        var f = 1 - d / R;
+        if (f <= 0) continue;
+        hexCells.push({ x: x, y: y, r: r, a: Math.pow(f, 1.6) });
+      }
+    }
+    pulses = [];
+
+    // Drifting cell specimens.
+    particles = [];
+    var count = Math.round(clamp((W * H) / 52000, 14, 36));
+    for (var i = 0; i < count; i++) {
+      particles.push({
+        x: rand() * W,
+        y: rand() * H,
+        r: 2.5 + rand() * 6.5,
+        vx: (rand() - 0.5) * 0.18,
+        vy: -0.04 - rand() * 0.12,
+        ph: rand() * TAU,
+        nuc: rand() > 0.35
+      });
+    }
+  }
+
+  // ---------- static layer (redrawn on resize / palette change) ----------
+  function renderStatic() {
+    inkBoost = isDark(colors.bg) ? 1.35 : 1;
+    var c = sctx;
+    c.setTransform(DPR, 0, 0, DPR, 0, 0);
+    c.clearRect(0, 0, W, H);
+
+    // Base wash
+    c.fillStyle = colors.bg;
+    c.fillRect(0, 0, W, H);
+    var shade = c.createLinearGradient(0, 0, W * 0.4, H);
+    shade.addColorStop(0, rgba(colors.ink, 0));
+    shade.addColorStop(1, rgba(colors.ink, 0.045 * inkBoost));
+    c.fillStyle = shade;
+    c.fillRect(0, 0, W, H);
+    var glow = c.createRadialGradient(W * 0.82, H * 0.2, 0, W * 0.82, H * 0.2, Math.max(W, H) * 0.55);
+    glow.addColorStop(0, rgba(colors.accent, 0.09));
+    glow.addColorStop(1, rgba(colors.accent, 0));
+    c.fillStyle = glow;
+    c.fillRect(0, 0, W, H);
+
+    // Millimetre grid
+    c.lineWidth = 1;
+    c.strokeStyle = rgba(colors.ink, 0.028 * inkBoost);
+    c.beginPath();
+    for (var x = 0.5; x < W; x += 24) { c.moveTo(x, 0); c.lineTo(x, H); }
+    for (var y = 0.5; y < H; y += 24) { c.moveTo(0, y); c.lineTo(W, y); }
+    c.stroke();
+    c.strokeStyle = rgba(colors.ink, 0.055 * inkBoost);
+    c.beginPath();
+    for (x = 0.5; x < W; x += 120) { c.moveTo(x, 0); c.lineTo(x, H); }
+    for (y = 0.5; y < H; y += 120) { c.moveTo(0, y); c.lineTo(W, y); }
+    c.stroke();
+    // Registration crosses on major intersections
+    c.strokeStyle = rgba(colors.ink, 0.14 * inkBoost);
+    c.beginPath();
+    for (x = 120.5; x < W; x += 240) {
+      for (y = 120.5; y < H; y += 240) {
+        c.moveTo(x - 4, y); c.lineTo(x + 4, y);
+        c.moveTo(x, y - 4); c.lineTo(x, y + 4);
+      }
+    }
+    c.stroke();
+
+    // Hex lattice
+    for (var i = 0; i < hexCells.length; i++) {
+      var h = hexCells[i];
+      hexPath(c, h.x, h.y, h.r - 2);
+      c.strokeStyle = rgba(colors.ink, 0.16 * h.a * inkBoost);
+      c.stroke();
+    }
+
+    // Viewport corner brackets
+    var m = 18, L = 30;
+    c.strokeStyle = rgba(colors.ink, 0.38 * inkBoost);
+    c.lineWidth = 1.5;
+    c.beginPath();
+    c.moveTo(m, m + L); c.lineTo(m, m); c.lineTo(m + L, m);
+    c.moveTo(W - m - L, m); c.lineTo(W - m, m); c.lineTo(W - m, m + L);
+    c.moveTo(W - m, H - m - L); c.lineTo(W - m, H - m); c.lineTo(W - m - L, H - m);
+    c.moveTo(m + L, H - m); c.lineTo(m, H - m); c.lineTo(m, H - m - L);
+    c.stroke();
+
+    // Edge rulers (right + bottom)
+    c.lineWidth = 1;
+    c.strokeStyle = rgba(colors.ink, 0.2 * inkBoost);
+    c.fillStyle = rgba(colors.ink, 0.3 * inkBoost);
+    c.font = "9px " + MONO;
+    c.textBaseline = "middle";
+    c.beginPath();
+    for (y = 80; y < H - 80; y += 8) {
+      var major = y % 80 === 0;
+      c.moveTo(W - m, y + 0.5); c.lineTo(W - m - (major ? 10 : 4), y + 0.5);
+    }
+    for (x = 80; x < W - 80; x += 8) {
+      var majorX = x % 80 === 0;
+      c.moveTo(x + 0.5, H - m); c.lineTo(x + 0.5, H - m - (majorX ? 10 : 4));
+    }
+    c.stroke();
+    c.textAlign = "right";
+    for (y = 160; y < H - 80; y += 160) c.fillText(pad(y, 4), W - m - 14, y);
+    c.textAlign = "center";
+    for (x = 320; x < W - 80; x += 320) c.fillText(pad(x, 4), x, H - m - 16);
+
+    // Hazard stripe tags
+    hazard(c, m + 40, m - 4, 96, 8);
+    hazard(c, m - 4, H * 0.42, 8, 90);
+    hazard(c, W - m - 150, H - m - 6, 110, 8);
+  }
+
+  function hazard(c, x, y, w, h) {
+    c.save();
+    c.beginPath();
+    c.rect(x, y, w, h);
+    c.clip();
+    c.fillStyle = rgba(colors.warn, 0.6);
+    for (var i = -h; i < w + h; i += 10) {
+      c.beginPath();
+      c.moveTo(x + i, y + h);
+      c.lineTo(x + i + 5, y + h);
+      c.lineTo(x + i + 5 + h, y);
+      c.lineTo(x + i + h, y);
+      c.closePath();
+      c.fill();
+    }
+    c.restore();
+    c.strokeStyle = rgba(colors.ink, 0.35 * inkBoost);
+    c.lineWidth = 1;
+    c.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
+  }
+
+  // Original emblem: hexagon frame holding a two-strand twist and three nodes.
+  function emblem(c, x, y, s) {
+    c.save();
+    c.translate(x, y);
+    c.lineWidth = 1.4;
+    hexPath(c, 0, 0, s);
+    c.strokeStyle = rgba(colors.ink, 0.7 * inkBoost);
+    c.stroke();
+    c.beginPath();
+    c.moveTo(-s * 0.35, -s * 0.6);
+    c.bezierCurveTo(s * 0.55, -s * 0.2, -s * 0.55, s * 0.2, s * 0.35, s * 0.6);
+    c.strokeStyle = colors.accent;
+    c.stroke();
+    c.beginPath();
+    c.moveTo(s * 0.35, -s * 0.6);
+    c.bezierCurveTo(-s * 0.55, -s * 0.2, s * 0.55, s * 0.2, -s * 0.35, s * 0.6);
+    c.strokeStyle = rgba(colors.ink, 0.7 * inkBoost);
+    c.stroke();
+    c.fillStyle = colors.accent;
+    c.beginPath(); c.arc(0, 0, s * 0.13, 0, TAU); c.fill();
+    c.restore();
+  }
+
+  // ---------- dynamic layers ----------
+  function drawPulses(t) {
+    if (!hexCells.length) return;
+    while (pulses.length < 7) {
+      var cell = hexCells[Math.floor(rand() * hexCells.length)];
+      if (!cell || cell.a < 0.12) { if (rand() < 0.5) continue; }
+      if (!cell) break;
+      pulses.push({ cell: cell, start: t + rand() * 2500, dur: 2600 + rand() * 3400 });
+    }
+    for (var i = pulses.length - 1; i >= 0; i--) {
+      var p = pulses[i];
+      var k = (t - p.start) / p.dur;
+      if (k < 0) continue;
+      if (k >= 1) { pulses.splice(i, 1); continue; }
+      var e = Math.sin(k * Math.PI);
+      var a = clamp(p.cell.a * 1.6, 0.25, 1) * e;
+      hexPath(ctx, p.cell.x, p.cell.y, p.cell.r - 2);
+      ctx.fillStyle = rgba(colors.accent, 0.16 * a);
+      ctx.fill();
+      ctx.strokeStyle = rgba(colors.accent, 0.7 * a);
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+    }
+  }
+
+  function drawParticles(t, moving) {
+    ctx.lineWidth = 1;
+    for (var i = 0; i < particles.length; i++) {
+      var p = particles[i];
+      if (moving) {
+        p.x += p.vx + Math.sin(t * 0.0004 + p.ph) * 0.08;
+        p.y += p.vy;
+        if (p.y < -12) { p.y = H + 12; p.x = rand() * W; }
+        if (p.x < -12) p.x = W + 12; else if (p.x > W + 12) p.x = -12;
+      }
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, TAU);
+      ctx.strokeStyle = rgba(colors.ink, 0.12 * inkBoost);
+      ctx.stroke();
+      if (p.nuc) {
+        ctx.beginPath();
+        ctx.arc(p.x + p.r * 0.2, p.y - p.r * 0.15, Math.max(1, p.r * 0.32), 0, TAU);
+        ctx.fillStyle = rgba(colors.accent, 0.28);
+        ctx.fill();
+      }
+    }
+  }
+
+  function drawHelix(t) {
+    var cx = clamp(W * 0.055, 44, 96);
+    var A = clamp(W * 0.018, 18, 30);
+    var step = 13;
+    var k = 0.024;
+    var phase = t * 0.0007;
+    var y, ang, s, z, x1, x2, i = 0;
+
+    // rungs
+    ctx.lineWidth = 1;
+    for (y = -20; y < H + 20; y += step, i++) {
+      ang = y * k + phase;
+      s = Math.sin(ang);
+      ctx.strokeStyle = rgba(colors.ink, (0.05 + Math.abs(Math.cos(ang)) * 0.06) * inkBoost);
+      ctx.beginPath();
+      ctx.moveTo(cx + A * s, y);
+      ctx.lineTo(cx - A * s, y);
+      ctx.stroke();
+    }
+    // strands, back node first then front node
+    for (y = -20; y < H + 20; y += step) {
+      ang = y * k + phase;
+      s = Math.sin(ang);
+      z = Math.cos(ang);
+      x1 = cx + A * s;
+      x2 = cx - A * s;
+      var front1 = z >= 0;
+      node(front1 ? x2 : x1, y, front1 ? -z : z, !front1);
+      node(front1 ? x1 : x2, y, front1 ? z : -z, front1);
+    }
+
+    // Sequencing marker travelling down the helix
+    var span = H + 160;
+    var my = ((t * 0.035) % span) - 80;
+    ctx.strokeStyle = rgba(colors.accent, 0.75);
+    ctx.lineWidth = 1.2;
+    var bx = cx - A - 10, bw = A * 2 + 20, bh = 34;
+    ctx.beginPath();
+    ctx.moveTo(bx + 8, my - bh / 2); ctx.lineTo(bx, my - bh / 2); ctx.lineTo(bx, my + bh / 2); ctx.lineTo(bx + 8, my + bh / 2);
+    ctx.moveTo(bx + bw - 8, my - bh / 2); ctx.lineTo(bx + bw, my - bh / 2); ctx.lineTo(bx + bw, my + bh / 2); ctx.lineTo(bx + bw - 8, my + bh / 2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(bx + bw, my); ctx.lineTo(bx + bw + 18, my);
+    ctx.stroke();
+    var seed = Math.floor(my / step) & 1023;
+    var seq = "";
+    for (var b = 0; b < 6; b++) seq += bases[(seed * 7 + b * 13) % 4];
+    ctx.font = "9px " + MONO;
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = rgba(colors.accent, 0.95);
+    ctx.fillText(seq, bx + bw + 22, my - 6);
+    ctx.fillStyle = rgba(colors.ink, 0.45 * inkBoost);
+    ctx.fillText("LOC 0x" + hex4(seed * 97 + 4096), bx + bw + 22, my + 6);
+  }
+
+  function node(x, y, z, accentStrand) {
+    var depth = (z + 1) / 2; // 0 back .. 1 front
+    ctx.beginPath();
+    ctx.arc(x, y, 1.3 + depth * 2, 0, TAU);
+    ctx.fillStyle = accentStrand
+      ? rgba(colors.accent, 0.25 + depth * 0.6)
+      : rgba(colors.ink, (0.12 + depth * 0.4) * inkBoost);
+    ctx.fill();
+  }
+
+  function drawReticle(t) {
+    var R = clamp(Math.min(W, H) * 0.15, 70, 170);
+    var cx = W - R - Math.max(40, W * 0.05);
+    var cy = H - R - Math.max(56, H * 0.07);
+    ctx.save();
+    ctx.translate(cx, cy);
+
+    // radar sweep wedge
+    var sw = (t * 0.0006) % TAU;
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.arc(0, 0, R * 0.92, sw, sw + 0.55);
+    ctx.closePath();
+    ctx.fillStyle = rgba(colors.accent, 0.08);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(Math.cos(sw + 0.55) * R * 0.92, Math.sin(sw + 0.55) * R * 0.92);
+    ctx.strokeStyle = rgba(colors.accent, 0.45);
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    // dashed outer ring (slow)
+    ctx.save();
+    ctx.rotate(t * 0.00008);
+    ctx.setLineDash([2, 6]);
+    ctx.strokeStyle = rgba(colors.ink, 0.28 * inkBoost);
+    ctx.beginPath(); ctx.arc(0, 0, R, 0, TAU); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.restore();
+
+    // tick ring (counter-rotating)
+    ctx.save();
+    ctx.rotate(-t * 0.00012);
+    ctx.strokeStyle = rgba(colors.ink, 0.3 * inkBoost);
+    ctx.beginPath();
+    for (var i = 0; i < 72; i++) {
+      var a = i * TAU / 72;
+      var inner = R * (i % 6 === 0 ? 0.86 : 0.9);
+      ctx.moveTo(Math.cos(a) * inner, Math.sin(a) * inner);
+      ctx.lineTo(Math.cos(a) * R * 0.94, Math.sin(a) * R * 0.94);
+    }
+    ctx.stroke();
+    ctx.restore();
+
+    // accent arc segments
+    ctx.save();
+    ctx.rotate(t * 0.00035);
+    ctx.lineWidth = 2.2;
+    ctx.strokeStyle = rgba(colors.accent, 0.75);
+    ctx.beginPath(); ctx.arc(0, 0, R * 0.76, 0, 0.9); ctx.stroke();
+    ctx.beginPath(); ctx.arc(0, 0, R * 0.76, 2.2, 2.6); ctx.stroke();
+    ctx.beginPath(); ctx.arc(0, 0, R * 0.76, 3.9, 5.1); ctx.stroke();
+    ctx.restore();
+
+    // inner ring + crosshair
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = rgba(colors.ink, 0.22 * inkBoost);
+    ctx.beginPath(); ctx.arc(0, 0, R * 0.46, 0, TAU); ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(-R * 1.12, 0); ctx.lineTo(-R * 0.14, 0);
+    ctx.moveTo(R * 0.14, 0); ctx.lineTo(R * 1.12, 0);
+    ctx.moveTo(0, -R * 1.12); ctx.lineTo(0, -R * 0.14);
+    ctx.moveTo(0, R * 0.14); ctx.lineTo(0, R * 1.12);
+    ctx.stroke();
+
+    // specimen: a slowly breathing cell in the centre
+    var br = 1 + Math.sin(t * 0.0015) * 0.06;
+    ctx.beginPath();
+    ctx.arc(0, 0, R * 0.2 * br, 0, TAU);
+    ctx.fillStyle = rgba(colors.accent, 0.1);
+    ctx.fill();
+    ctx.strokeStyle = rgba(colors.accent, 0.8);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(R * 0.05, -R * 0.04, R * 0.07 * br, 0, TAU);
+    ctx.fillStyle = rgba(colors.accent, 0.55);
+    ctx.fill();
+
+    // leader line + labels
+    var lx = -R * 0.72, ly = -R * 0.72;
+    ctx.strokeStyle = rgba(colors.ink, 0.4 * inkBoost);
+    ctx.beginPath();
+    ctx.moveTo(-R * 0.15, -R * 0.15);
+    ctx.lineTo(lx, ly);
+    ctx.lineTo(lx - R * 0.5, ly);
+    ctx.stroke();
+    ctx.font = "bold 10px " + MONO;
+    ctx.textAlign = "right";
+    ctx.textBaseline = "bottom";
+    ctx.fillStyle = rgba(colors.ink, 0.65 * inkBoost);
+    ctx.fillText("SPECIMEN 07-A", lx, ly - 4);
+    ctx.font = "9px " + MONO;
+    ctx.textBaseline = "top";
+    var stability = 98.2 + Math.sin(t * 0.0009) * 0.6 + Math.sin(t * 0.0023) * 0.2;
+    ctx.fillStyle = rgba(colors.accent, 0.95);
+    ctx.fillText("STABILITY " + stability.toFixed(1) + "%", lx, ly + 4);
+    ctx.restore();
+  }
+
+  function drawScan(t) {
+    var span = H + 240;
+    var y = ((t * 0.045) % span) - 120;
+    var g = ctx.createLinearGradient(0, y - 90, 0, y);
+    g.addColorStop(0, rgba(colors.accent, 0));
+    g.addColorStop(1, rgba(colors.accent, 0.07));
+    ctx.fillStyle = g;
+    ctx.fillRect(0, y - 90, W, 90);
+    ctx.fillStyle = rgba(colors.accent, 0.3);
+    ctx.fillRect(0, y, W, 1);
+  }
+
+  function heartbeat(p) {
+    // p in [0,1): synthetic signal trace
+    if (p < 0.30) return Math.sin(p / 0.30 * Math.PI) * 0.08;
+    if (p < 0.38) return 0;
+    if (p < 0.41) return -0.18;
+    if (p < 0.45) return 1;
+    if (p < 0.49) return -0.35;
+    if (p < 0.60) return 0;
+    if (p < 0.78) return Math.sin((p - 0.6) / 0.18 * Math.PI) * 0.22;
+    return 0;
+  }
+
+  function drawMonitor(t) {
+    var w = clamp(W * 0.17, 180, 250), h = 54;
+    var x = 30 + clamp(W * 0.055, 44, 96) + 50; // right of the helix column
+    var y = H - h - 44;
+    if (x + w > W * 0.6) x = 30;
+
+    // telemetry block above the monitor
+    var elapsed = (t - startTime) / 1000;
+    var hh = pad(elapsed / 3600, 2), mm = pad((elapsed / 60) % 60, 2), ss = pad(elapsed % 60, 2);
+    var tick = Math.floor(t / 1500);
+    var tx = x, ty = y - 74;
+    emblem(ctx, tx + 9, ty + 7, 9);
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    ctx.font = "bold 11px " + MONO;
+    ctx.fillStyle = rgba(colors.ink, 0.75 * inkBoost);
+    ctx.fillText("HELIX LAB", tx + 24, ty + 4);
+    ctx.font = "8px " + MONO;
+    ctx.fillStyle = rgba(colors.ink, 0.42 * inkBoost);
+    ctx.fillText("AUTOMATION RESEARCH UNIT", tx + 24, ty + 15);
+    ctx.font = "9px " + MONO;
+    var rows = [
+      ["UPTIME", "T+" + hh + ":" + mm + ":" + ss],
+      ["SEQ", "0x" + hex4(tick * 2654435761 >>> 7) + "-" + hex4(tick * 40503 + 911)],
+      ["STATUS", "NOMINAL"]
+    ];
+    for (var r = 0; r < rows.length; r++) {
+      var ry = ty + 31 + r * 12;
+      ctx.fillStyle = rgba(colors.ink, 0.4 * inkBoost);
+      ctx.fillText(rows[r][0], tx, ry);
+      ctx.fillStyle = r === 2 ? rgba(colors.accent, 0.95) : rgba(colors.ink, 0.6 * inkBoost);
+      ctx.fillText(rows[r][1], tx + 58, ry);
+    }
+    if (Math.floor(t / 600) % 2 === 0) {
+      ctx.beginPath();
+      ctx.arc(tx + 112, ty + 55, 2.5, 0, TAU);
+      ctx.fillStyle = colors.accent;
+      ctx.fill();
+    }
+
+    // monitor frame
+    ctx.fillStyle = rgba(colors.bg, 0.55);
+    ctx.fillRect(x, y, w, h);
+    ctx.strokeStyle = rgba(colors.ink, 0.2 * inkBoost);
+    ctx.lineWidth = 1;
+    ctx.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
+    ctx.strokeStyle = rgba(colors.ink, 0.55 * inkBoost);
+    ctx.beginPath();
+    ctx.moveTo(x, y + 8); ctx.lineTo(x, y); ctx.lineTo(x + 8, y);
+    ctx.moveTo(x + w - 8, y + h); ctx.lineTo(x + w, y + h); ctx.lineTo(x + w, y + h - 8);
+    ctx.stroke();
+    ctx.strokeStyle = rgba(colors.ink, 0.07 * inkBoost);
+    ctx.beginPath();
+    for (var gx = x + 12; gx < x + w; gx += 12) { ctx.moveTo(gx + 0.5, y + 2); ctx.lineTo(gx + 0.5, y + h - 2); }
+    ctx.moveTo(x + 2, y + h / 2 + 0.5); ctx.lineTo(x + w - 2, y + h / 2 + 0.5);
+    ctx.stroke();
+
+    // trace
+    var period = 84;
+    var off = t * 0.05;
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(x + 1, y + 1, w - 2, h - 2);
+    ctx.clip();
+    ctx.beginPath();
+    for (var px = 0; px <= w; px += 1.5) {
+      var ph = ((px + off) % period) / period;
+      var vy = y + h * 0.62 - heartbeat(ph) * h * 0.42;
+      if (px === 0) ctx.moveTo(x + px, vy); else ctx.lineTo(x + px, vy);
+    }
+    ctx.strokeStyle = rgba(colors.accent, 0.9);
+    ctx.lineWidth = 1.3;
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.font = "8px " + MONO;
+    ctx.textAlign = "left";
+    ctx.textBaseline = "bottom";
+    ctx.fillStyle = rgba(colors.ink, 0.45 * inkBoost);
+    ctx.fillText("SIGNAL CH-02", x, y - 3);
+    ctx.textAlign = "right";
+    var mv = 0.82 + Math.sin(t * 0.0011) * 0.04;
+    ctx.fillStyle = rgba(colors.accent, 0.95);
+    ctx.fillText(mv.toFixed(2) + " mV", x + w, y - 3);
+  }
+
+  // ---------- frame loop ----------
+  var running = false;
+  var rafId = 0;
+  var lastDraw = 0;
+
+  function drawFrame(t, moving) {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(staticLayer, 0, 0);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    drawPulses(t);
+    drawParticles(t, moving);
+    drawHelix(t);
+    drawReticle(t);
+    if (moving) drawScan(t);
+    drawMonitor(t);
+  }
+
+  function loop(now) {
+    rafId = requestAnimationFrame(loop);
+    if (now - lastDraw < FRAME_MS) return;
+    lastDraw = now;
+    drawFrame(now, true);
+  }
+
+  function motionReduced() {
+    return respectReduced && !!(reduceQuery && reduceQuery.matches);
+  }
+
+  function syncMotion() {
+    if (motionReduced()) {
+      if (running) cancelAnimationFrame(rafId);
+      running = false;
+      // Static composition: seed a few lit cells so the frame is not empty.
+      pulses = [];
+      for (var i = 0; i < 6 && hexCells.length; i++) {
+        pulses.push({ cell: hexCells[Math.floor(rand() * hexCells.length)], start: -1500, dur: 3000 });
+      }
+      drawFrame(0, false);
+    } else if (!running) {
+      running = true;
+      rafId = requestAnimationFrame(loop);
+    }
+  }
+
+  function resize() {
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth || 1;
+    H = window.innerHeight || 1;
+    canvas.width = Math.round(W * DPR);
+    canvas.height = Math.round(H * DPR);
+    staticLayer.width = canvas.width;
+    staticLayer.height = canvas.height;
+    buildScene();
+    renderStatic();
+    if (!running) syncMotion();
+  }
+
+  var resizeTimer = 0;
+  window.addEventListener("resize", function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(resize, 120);
+  });
+
+  if (reduceQuery) {
+    var onChange = function () { syncMotion(); };
+    if (reduceQuery.addEventListener) reduceQuery.addEventListener("change", onChange);
+    else if (reduceQuery.addListener) reduceQuery.addListener(onChange);
+  }
+
+  // Live palette sync from the dashboard (see docs/agents/EXTENDING_DASHBOARD.md).
+  window.addEventListener("message", function (event) {
+    var data = event.data;
+    if (!data || data.type !== "ga-theme-update" || !data.theme || !data.theme.colors) return;
+    var c = data.theme.colors;
+    colors.bg = c.pageBg || colors.bg;
+    colors.ink = c.textPrimary || colors.ink;
+    colors.accent = c.accentPrimary || colors.accent;
+    colors.warn = c.statusPartial || colors.warn;
+    colors.muted = c.textMuted || colors.muted;
+    if (data.theme.background && typeof data.theme.background.respectReducedMotion === "boolean") {
+      respectReduced = data.theme.background.respectReducedMotion;
+    }
+    document.documentElement.style.setProperty("--bg", colors.bg);
+    renderStatic();
+    syncMotion();
+  });
+
+  document.documentElement.style.setProperty("--bg", colors.bg);
+  resize();
+})();
+</script>
+</body>
+</html>

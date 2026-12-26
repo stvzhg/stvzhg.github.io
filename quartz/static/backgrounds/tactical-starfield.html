@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starfield - Animated Background</title>
+<style>
+  :root {
+    --bg: #0D1318;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg);
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<script>
+(function () {
+  "use strict";
+  var CONFIG = /*GA_CONFIG*/{"bg":"#0D1318","ink":"#E2E8F0","accent":"#F59E0B","accent2":"#38BDF8","warn":"#F59E0B","muted":"#64748B","respectReducedMotion":true}/*END_GA_CONFIG*/;
+  var c = document.getElementById("c");
+  var ctx = c.getContext("2d");
+  if (!ctx) return;
+
+  var colors = {
+    bg: CONFIG.bg || "#0D1318",
+    ink: CONFIG.ink || "#E2E8F0",
+    accent: CONFIG.accent || "#F59E0B"
+  };
+  var respectReduced = CONFIG.respectReducedMotion !== false;
+  var reduceQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+  var w = 1, h = 1, dpr = 1;
+  var stars = [];
+  var pointer = { x: 0.5, y: 0.5 };
+  var rafId = 0;
+  var running = false;
+
+  function hexToRgb(hex) {
+    var s = String(hex || "").replace("#", "");
+    if (s.length === 3) s = s[0] + s[0] + s[1] + s[1] + s[2] + s[2];
+    var n = parseInt(s.slice(0, 6), 16);
+    if (isNaN(n)) return [226, 232, 240];
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+
+  function rgba(hex, alpha) {
+    var rgb = hexToRgb(hex);
+    return "rgba(" + rgb[0] + "," + rgb[1] + "," + rgb[2] + "," + alpha.toFixed(3) + ")";
+  }
+
+  function isMotionPaused() {
+    return respectReduced && !!(reduceQuery && reduceQuery.matches);
+  }
+
+  function seedStars() {
+    var count = Math.max(60, Math.min(130, Math.round((w * h) / 14000)));
+    stars = [];
+    for (var i = 0; i < count; i++) {
+      stars.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 1.6 + 0.35,
+        s: Math.random() * 0.35 + 0.08,
+        a: Math.random(),
+        tint: Math.random() > 0.84
+      });
+    }
+  }
+
+  function drawFrame(moving) {
+    ctx.clearRect(0, 0, w, h);
+    var ox = (pointer.x - 0.5) * 14;
+    for (var i = 0; i < stars.length; i++) {
+      var st = stars[i];
+      if (moving) {
+        st.y -= st.s;
+        if (st.y < -2) {
+          st.y = h + 2;
+          st.x = Math.random() * w;
+        }
+      }
+      var alpha = 0.25 + st.a * 0.55;
+      ctx.fillStyle = st.tint ? rgba(colors.accent, alpha) : rgba(colors.ink, alpha);
+      var sx = (st.x + ox * st.s * 2 + w) % w;
+      ctx.beginPath();
+      ctx.arc(sx, st.y, st.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  function loop() {
+    rafId = requestAnimationFrame(loop);
+    drawFrame(true);
+  }
+
+  function syncMotion() {
+    if (isMotionPaused()) {
+      if (running) cancelAnimationFrame(rafId);
+      running = false;
+      drawFrame(false);
+    } else if (!running) {
+      running = true;
+      rafId = requestAnimationFrame(loop);
+    }
+  }
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = Math.max(1, window.innerWidth);
+    h = Math.max(1, window.innerHeight);
+    c.width = Math.round(w * dpr);
+    c.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    seedStars();
+    if (!running) drawFrame(false);
+  }
+
+  if (reduceQuery) {
+    if (reduceQuery.addEventListener) reduceQuery.addEventListener("change", syncMotion);
+    else if (reduceQuery.addListener) reduceQuery.addListener(syncMotion);
+  }
+
+  window.addEventListener("resize", resize);
+  window.addEventListener("message", function (event) {
+    var data = event.data;
+    if (!data) return;
+    if (data.type === "ga-theme-update" && data.theme) {
+      var col = data.theme.colors || {};
+      colors.bg = col.pageBg || colors.bg;
+      colors.ink = col.textPrimary || colors.ink;
+      colors.accent = col.accentPrimary || colors.accent;
+      if (data.theme.background && typeof data.theme.background.respectReducedMotion === "boolean") {
+        respectReduced = data.theme.background.respectReducedMotion;
+      }
+      document.documentElement.style.setProperty("--bg", colors.bg);
+      syncMotion();
+      if (!running) drawFrame(false);
+    } else if (data.type === "pointer" && !isMotionPaused()) {
+      pointer.x = (Number(data.x) || 0) / Math.max(1, w);
+      pointer.y = (Number(data.y) || 0) / Math.max(1, h);
+    }
+  });
+
+  document.documentElement.style.setProperty("--bg", colors.bg);
+  resize();
+  syncMotion();
+})();
+</script>
+</body>
+</html>

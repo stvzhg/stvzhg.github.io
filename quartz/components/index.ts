@@ -6,6 +6,7 @@ import ArticleTitle from "./ArticleTitle"
 import Darkmode from "./Darkmode"
 import LanguageSwitcher from "./LanguageSwitcher"
 import ReaderMode from "./ReaderMode"
+import ThemeStudio from "./ThemeStudio"
 import Head from "./Head"
 import PageTitle from "./PageTitle"
 import ContentMeta from "./ContentMeta"
@@ -33,6 +34,7 @@ export {
   Darkmode,
   LanguageSwitcher,
   ReaderMode,
+  ThemeStudio,
   Head,
   PageTitle,
   ContentMeta,

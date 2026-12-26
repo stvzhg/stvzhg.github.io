@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Constellation - Animated Background</title>
+<style>
+  :root { --bg: #090b16; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg);
+  }
+  canvas { display: block; width: 100%; height: 100%; }
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<script>
+(function () {
+  "use strict";
+  var CONFIG = /*GA_CONFIG*/{"bg":"#090b16","ink":"#f8fafc","accent":"#6366f1","accent2":"#06b6d4","warn":"#f59e0b","muted":"#64748b","respectReducedMotion":true}/*END_GA_CONFIG*/;
+  var canvas = document.getElementById("c");
+  var ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  var colors = {
+    bg: CONFIG.bg || "#090b16",
+    ink: CONFIG.ink || "#f8fafc",
+    accent: CONFIG.accent || "#6366f1",
+    accent2: CONFIG.accent2 || "#06b6d4"
+  };
+  var respectReduced = CONFIG.respectReducedMotion !== false;
+  var reduceQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+  var w = 1, h = 1, dpr = 1;
+  var nodes = [];
+  var pointer = { x: -9999, y: -9999, active: false };
+  var rafId = 0;
+  var running = false;
+
+  function hexToRgb(hex) {
+    var s = String(hex || "").replace("#", "");
+    if (s.length === 3) s = s[0] + s[0] + s[1] + s[1] + s[2] + s[2];
+    var n = parseInt(s.slice(0, 6), 16);
+    if (isNaN(n)) return [99, 102, 241];
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+
+  function rgba(hex, alpha) {
+    var c = hexToRgb(hex);
+    return "rgba(" + c[0] + "," + c[1] + "," + c[2] + "," + Math.max(0, Math.min(1, alpha)).toFixed(3) + ")";
+  }
+
+  function isMotionPaused() {
+    return respectReduced && !!(reduceQuery && reduceQuery.matches);
+  }
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = Math.max(1, window.innerWidth);
+    h = Math.max(1, window.innerHeight);
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var count = Math.min(115, Math.max(40, Math.floor((w * h) / 14500)));
+    nodes = Array.from({ length: count }, function () {
+      return {
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.42,
+        vy: (Math.random() - 0.5) * 0.42,
+        r: 1.2 + Math.random() * 1.9,
+        primary: Math.random() > 0.45
+      };
+    });
+    if (!running) drawFrame(false);
+  }
+
+  function drawFrame(moving) {
+    ctx.clearRect(0, 0, w, h);
+
+    var wash = ctx.createRadialGradient(w * 0.2, h * 0.2, 0, w * 0.2, h * 0.2, Math.max(w, h) * 0.75);
+    wash.addColorStop(0, rgba(colors.accent, 0.14));
+    wash.addColorStop(0.55, rgba(colors.bg, 0));
+    wash.addColorStop(1, rgba(colors.bg, 0));
+    ctx.fillStyle = wash;
+    ctx.fillRect(0, 0, w, h);
+
+    var glow = ctx.createRadialGradient(w * 0.78, h * 0.16, 0, w * 0.78, h * 0.16, Math.max(w, h) * 0.55);
+    glow.addColorStop(0, rgba(colors.accent2, 0.12));
+    glow.addColorStop(0.5, rgba(colors.accent, 0.06));
+    glow.addColorStop(1, "rgba(0, 0, 0, 0)");
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, w, h);
+
+    var maxDist = 148;
+    for (var i = 0; i < nodes.length; i++) {
+      var a = nodes[i];
+      if (moving) {
+        a.x += a.vx;
+        a.y += a.vy;
+        if (a.x < -10) a.x = w + 10;
+        if (a.x > w + 10) a.x = -10;
+        if (a.y < -10) a.y = h + 10;
+        if (a.y > h + 10) a.y = -10;
+
+        if (pointer.active) {
+          var dxp = pointer.x - a.x, dyp = pointer.y - a.y;
+          var dist = Math.hypot(dxp, dyp);
+          if (dist < 200 && dist > 1) {
+            a.x -= (dxp / dist) * 0.18;
+            a.y -= (dyp / dist) * 0.18;
+          }
+        }
+      }
+
+      for (var j = i + 1; j < nodes.length; j++) {
+        var b = nodes[j];
+        var dx = a.x - b.x, dy = a.y - b.y;
+        var d = Math.hypot(dx, dy);
+        if (d < maxDist) {
+          var alpha = (1 - d / maxDist) * 0.28;
+          ctx.strokeStyle = rgba(colors.accent, alpha);
+          ctx.lineWidth = 0.8;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.stroke();
+        }
+      }
+
+      if (pointer.active && moving) {
+        var dp = Math.hypot(pointer.x - a.x, pointer.y - a.y);
+        if (dp < 190) {
+          var pAlpha = (1 - dp / 190) * 0.45;
+          ctx.strokeStyle = rgba(colors.accent2, pAlpha);
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(pointer.x, pointer.y);
+          ctx.stroke();
+        }
+      }
+    }
+
+    for (var k = 0; k < nodes.length; k++) {
+      var n = nodes[k];
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+      ctx.fillStyle = n.primary ? rgba(colors.accent, 0.82) : rgba(colors.accent2, 0.82);
+      ctx.fill();
+    }
+  }
+
+  function loop() {
+    rafId = requestAnimationFrame(loop);
+    drawFrame(true);
+  }
+
+  function syncMotion() {
+    if (isMotionPaused()) {
+      if (running) cancelAnimationFrame(rafId);
+      running = false;
+      drawFrame(false);
+    } else if (!running) {
+      running = true;
+      rafId = requestAnimationFrame(loop);
+    }
+  }
+
+  if (reduceQuery) {
+    if (reduceQuery.addEventListener) reduceQuery.addEventListener("change", syncMotion);
+    else if (reduceQuery.addListener) reduceQuery.addListener(syncMotion);
+  }
+
+  window.addEventListener("resize", resize);
+  window.addEventListener("message", function (e) {
+    var data = e.data;
+    if (!data) return;
+    if (data.type === "pointer") {
+      pointer.x = Number(data.x) || 0;
+      pointer.y = Number(data.y) || 0;
+      pointer.active = true;
+    } else if (data.type === "ga-theme-update" && data.theme) {
+      var c = data.theme.colors || {};
+      colors.bg = c.pageBg || colors.bg;
+      colors.ink = c.textPrimary || colors.ink;
+      colors.accent = c.accentPrimary || colors.accent;
+      colors.accent2 = c.statusRunning || c.accentPrimary || colors.accent2;
+      if (data.theme.background && typeof data.theme.background.respectReducedMotion === "boolean") {
+        respectReduced = data.theme.background.respectReducedMotion;
+      }
+      document.documentElement.style.setProperty("--bg", colors.bg);
+      syncMotion();
+      if (!running) drawFrame(false);
+    }
+  });
+
+  document.documentElement.style.setProperty("--bg", colors.bg);
+  resize();
+  syncMotion();
+})();
+</script>
+</body>
+</html>

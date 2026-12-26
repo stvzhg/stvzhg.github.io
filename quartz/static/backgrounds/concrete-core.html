@@ -1,0 +1,836 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concretecore (砼核) - Animated Background</title>
+<!--
+  Concretecore (砼核) animated background.
+  Brutalist megastructure & liminal space: receding fair-faced concrete portal colonnade,
+  board-formed seams & tie-rod cone holes, ascending side stairwell, volumetric top-slit
+  light shafts, drifting dust motes, distant sodium beacon, and still cistern reflections.
+
+  - Fully self-contained: no external scripts, fonts, images, or network requests.
+  - Safe for <iframe sandbox="allow-scripts" referrerpolicy="no-referrer">.
+  - Supports GA_CONFIG initial palette injection, live `ga-theme-update`, and `pointer` messages.
+  - Respects `prefers-reduced-motion` and tab visibility (renders a complete static frame when paused).
+-->
+<style>
+  :root { --bg: #1A1C1E; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: var(--bg); }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+</style>
+</head>
+<body>
+<canvas id="concrete" aria-hidden="true"></canvas>
+<script>
+(function () {
+  "use strict";
+
+  var CONFIG = /*GA_CONFIG*/{"bg":"#1A1C1E","ink":"#E4E6E5","accent":"#D4843E","accent2":"#7FA1B8","warn":"#C4514A","muted":"#6E7479","respectReducedMotion":true}/*END_GA_CONFIG*/;
+
+  var canvas = document.getElementById("concrete");
+  var ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  var MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace";
+  var FRAME_MS = 1000 / 30;
+  var TAU = Math.PI * 2;
+  var BAY_COUNT = 7;
+  var BAY_RATIO = 0.68;
+
+  var colors = {
+    bg: CONFIG.bg || "#1A1C1E",
+    ink: CONFIG.ink || "#E4E6E5",
+    accent: CONFIG.accent || "#D4843E",
+    accent2: CONFIG.accent2 || "#7FA1B8",
+    warn: CONFIG.warn || "#C4514A",
+    muted: CONFIG.muted || "#6E7479"
+  };
+  var respectReduced = CONFIG.respectReducedMotion !== false;
+  var reduceQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+
+  // ---------- helpers ----------
+  function hexToRgb(hex) {
+    var h = String(hex || "").replace("#", "");
+    if (h.length === 3 || h.length === 4) {
+      h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+    }
+    var n = parseInt(h.slice(0, 6), 16);
+    if (isNaN(n)) return [128, 128, 128];
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+
+  var rgbCache = {};
+  function rgba(hex, a) {
+    var c = rgbCache[hex] || (rgbCache[hex] = hexToRgb(hex));
+    return "rgba(" + c[0] + "," + c[1] + "," + c[2] + "," + clamp(a, 0, 1).toFixed(3) + ")";
+  }
+
+  function mixRgb(hexA, hexB, t) {
+    var a = hexToRgb(hexA);
+    var b = hexToRgb(hexB);
+    var k = clamp(t, 0, 1);
+    return [
+      Math.round(a[0] + (b[0] - a[0]) * k),
+      Math.round(a[1] + (b[1] - a[1]) * k),
+      Math.round(a[2] + (b[2] - a[2]) * k)
+    ];
+  }
+
+  function mixRgba(hexA, hexB, t, alpha) {
+    var m = mixRgb(hexA, hexB, t);
+    return "rgba(" + m[0] + "," + m[1] + "," + m[2] + "," + clamp(alpha, 0, 1).toFixed(3) + ")";
+  }
+
+  function isDark(hex) {
+    var c = hexToRgb(hex);
+    return (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) / 255 < 0.45;
+  }
+
+  function mulberry32(seed) {
+    return function () {
+      seed |= 0;
+      seed = (seed + 0x6D2B79F5) | 0;
+      var t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function clamp(v, lo, hi) {
+    return Math.max(lo, Math.min(hi, v));
+  }
+
+  function lerp(a, b, t) {
+    return a + (b - a) * t;
+  }
+
+  function pointInQuad(px, py, q) {
+    // q = [x0,y0, x1,y1, x2,y2, x3,y3]
+    var inside = false;
+    for (var i = 0, j = 3; i < 4; j = i++) {
+      var xi = q[i * 2], yi = q[i * 2 + 1];
+      var xj = q[j * 2], yj = q[j * 2 + 1];
+      var intersect = ((yi > py) !== (yj > py)) &&
+        (px < ((xj - xi) * (py - yi)) / ((yj - yi) || 0.0001) + xi);
+      if (intersect) inside = !inside;
+    }
+    return inside;
+  }
+
+  // ---------- scene state ----------
+  var W = 1, H = 1, DPR = 1;
+  var vpX = 0.54, vpY = 0.43;
+  var staticLayer = document.createElement("canvas");
+  var sctx = staticLayer.getContext("2d");
+  var darkMode = true;
+  var inkBoost = 1.25;
+  var bays = [];
+  var shafts = [];
+  var motes = [];
+  var ripples = [];
+  var pointerTarget = { x: 0, y: 0 };
+  var pointerCur = { x: 0, y: 0 };
+  var running = false, rafId = 0, lastDraw = 0;
+
+  function bayRect(depthIndex) {
+    var vx = W * vpX;
+    var vy = H * vpY;
+    var s = Math.pow(BAY_RATIO, depthIndex);
+    var halfW = W * 0.54 * s;
+    var topH = H * 0.48 * s;
+    var botH = H * 0.62 * s;
+    return {
+      s: s,
+      x1: vx - halfW,
+      x2: vx + halfW,
+      y1: vy - topH,
+      y2: vy + botH,
+      w: halfW * 2,
+      h: topH + botH
+    };
+  }
+
+  function buildScene() {
+    bays = [];
+    for (var i = 0; i <= BAY_COUNT; i++) {
+      bays.push(bayRect(i));
+    }
+
+    // 3 diagonal volumetric top-slit light shafts pouring from ceiling slots across bays 1, 2, and 4.
+    var shaftSpecs = [
+      { bayIdx: 1, slotA: 0.24, slotB: 0.36, slant: 0.28, cool: true, phase: 0.2 },
+      { bayIdx: 2, slotA: 0.42, slotB: 0.53, slant: 0.24, cool: false, phase: 1.9 },
+      { bayIdx: 4, slotA: 0.36, slotB: 0.52, slant: 0.19, cool: true, phase: 3.6 }
+    ];
+    shafts = [];
+    for (var k = 0; k < shaftSpecs.length; k++) {
+      var sp = shaftSpecs[k];
+      var outer = bays[sp.bayIdx];
+      var inner = bays[sp.bayIdx + 1];
+      if (!outer || !inner) continue;
+      var topX1 = lerp(outer.x1, outer.x2, sp.slotA);
+      var topX2 = lerp(outer.x1, outer.x2, sp.slotB);
+      var topY = lerp(outer.y1, inner.y1, 0.35);
+      var botY = lerp(outer.y2, inner.y2, 0.55);
+      var driftX = (outer.w * sp.slant);
+      var botX1 = topX1 + driftX * 0.55;
+      var botX2 = topX2 + driftX * 1.05;
+      shafts.push({
+        bayIdx: sp.bayIdx,
+        cool: sp.cool,
+        phase: sp.phase,
+        topX1: topX1,
+        topX2: topX2,
+        topY: topY,
+        botX1: botX1,
+        botX2: botX2,
+        botY: botY,
+        quad: [topX1, topY, topX2, topY, botX2, botY, botX1, botY],
+        floorCx: (botX1 + botX2) * 0.5,
+        floorCy: botY,
+        floorRx: (botX2 - botX1) * 0.58,
+        floorRy: Math.max(6, (outer.y2 - inner.y2) * 0.14)
+      });
+    }
+
+    // 42 drifting suspended dust motes.
+    var rand = mulberry32(20261226);
+    motes = [];
+    for (var m = 0; m < 42; m++) {
+      motes.push({
+        x: rand() * W,
+        y: rand() * H,
+        r: 0.9 + rand() * 1.9,
+        vx: (rand() - 0.42) * 0.16,
+        vy: 0.04 + rand() * 0.14,
+        ph: rand() * TAU,
+        sway: 0.05 + rand() * 0.12
+      });
+    }
+
+    // Cistern reflection bands below vanishing point.
+    ripples = [];
+    for (var r = 0; r < 22; r++) {
+      var t = r / 21;
+      ripples.push({
+        t: t,
+        phase: rand() * TAU,
+        widthFactor: 0.45 + rand() * 0.9,
+        speed: 0.0005 + rand() * 0.0006
+      });
+    }
+  }
+
+  // ---------- static brutalist megastructure layer ----------
+  function fillQuad(c, x0, y0, x1, y1, x2, y2, x3, y3, fillStyle) {
+    c.beginPath();
+    c.moveTo(x0, y0);
+    c.lineTo(x1, y1);
+    c.lineTo(x2, y2);
+    c.lineTo(x3, y3);
+    c.closePath();
+    c.fillStyle = fillStyle;
+    c.fill();
+  }
+
+  function drawTieHole(c, x, y, r) {
+    c.beginPath();
+    c.arc(x, y, r, 0, TAU);
+    c.fillStyle = darkMode ? "rgba(6, 8, 10, 0.58)" : "rgba(42, 46, 48, 0.36)";
+    c.fill();
+    c.beginPath();
+    c.arc(x, y + Math.max(0.6, r * 0.25), r, Math.PI * 0.15, Math.PI * 0.85);
+    c.strokeStyle = rgba(colors.ink, (darkMode ? 0.16 : 0.38));
+    c.lineWidth = 0.7;
+    c.stroke();
+  }
+
+  function drawStaircase(c) {
+    // Windowless brutalist stepped concrete staircase rising into the lower-left side bay.
+    var outer = bays[1];
+    var inner = bays[2];
+    if (!outer || !inner) return;
+    var steps = 9;
+    var xBaseStart = lerp(outer.x1, inner.x1, 0.08);
+    var xBaseEnd = lerp(outer.x1, inner.x1, 0.92);
+    var yFloorStart = lerp(outer.y2, inner.y2, 0.14);
+    var yFloorEnd = lerp(outer.y2, inner.y2, 0.92);
+    var riseMax = (outer.h) * 0.21;
+
+    // Back wall shadow alcove behind stairs
+    fillQuad(
+      c,
+      xBaseStart, yFloorStart - riseMax * 1.15,
+      xBaseEnd, yFloorEnd - riseMax * 0.65,
+      xBaseEnd, yFloorEnd,
+      xBaseStart, yFloorStart,
+      darkMode ? "rgba(8, 10, 12, 0.48)" : "rgba(38, 42, 46, 0.16)"
+    );
+
+    for (var i = 0; i < steps; i++) {
+      var t0 = i / steps;
+      var t1 = (i + 1) / steps;
+      var yTread0 = lerp(yFloorStart, yFloorEnd, t0) - riseMax * t0;
+      var yTread1 = lerp(yFloorStart, yFloorEnd, t1) - riseMax * t1;
+      var xL = lerp(xBaseStart, xBaseEnd, t0);
+      var xR = lerp(xBaseStart, xBaseEnd, t1);
+      var stepDepth = lerp(outer.w * 0.068, inner.w * 0.056, t0);
+
+      // Tread top face catching top-slit cool bounce light
+      fillQuad(
+        c,
+        xL, yTread0,
+        xL + stepDepth, yTread0 + 1.5,
+        xR + stepDepth * 0.92, yTread1 + 1.5,
+        xR, yTread1,
+        mixRgba(colors.bg, colors.accent2, darkMode ? 0.16 : 0.12, darkMode ? 0.72 : 0.65)
+      );
+      // Riser face in deep shadow
+      fillQuad(
+        c,
+        xL, yTread0,
+        xL + stepDepth, yTread0 + 1.5,
+        xL + stepDepth, yTread0 + riseMax / steps + 6,
+        xL, yTread0 + riseMax / steps + 5,
+        darkMode ? "rgba(10, 12, 14, 0.68)" : "rgba(44, 48, 52, 0.34)"
+      );
+      // Crisp tread edge highlight
+      c.strokeStyle = rgba(colors.ink, 0.2 * inkBoost * (1 - t0 * 0.45));
+      c.lineWidth = 0.8;
+      c.beginPath();
+      c.moveTo(xL, yTread0);
+      c.lineTo(xL + stepDepth, yTread0 + 1.5);
+      c.stroke();
+    }
+
+    // Thick angled concrete balustrade slab
+    var bx0 = xBaseStart + outer.w * 0.066;
+    var bx1 = xBaseEnd + inner.w * 0.055;
+    fillQuad(
+      c,
+      bx0, yFloorStart - riseMax * 0.12,
+      bx1, yFloorEnd - riseMax * 0.92,
+      bx1, yFloorEnd,
+      bx0, yFloorStart,
+      darkMode ? mixRgba(colors.bg, "#06080A", 0.55, 0.9) : mixRgba(colors.bg, "#22262A", 0.28, 0.82)
+    );
+    c.strokeStyle = rgba(colors.ink, 0.18 * inkBoost);
+    c.lineWidth = 1;
+    c.beginPath();
+    c.moveTo(bx0, yFloorStart - riseMax * 0.12);
+    c.lineTo(bx1, yFloorEnd - riseMax * 0.92);
+    c.stroke();
+  }
+
+  function drawFormworkOnWall(c, outer, inner, side, bayIdx) {
+    var seamColor = rgba(colors.ink, (darkMode ? 0.09 : 0.14) * Math.max(0.28, 1 - bayIdx * 0.18));
+    c.strokeStyle = seamColor;
+    c.lineWidth = 0.8;
+    var x0 = side === "left" ? outer.x1 : outer.x2;
+    var x1 = side === "left" ? inner.x1 : inner.x2;
+    var y0T = outer.y1, y0B = outer.y2;
+    var y1T = inner.y1, y1B = inner.y2;
+
+    // Horizontal formwork seam courses
+    var rows = 4;
+    c.beginPath();
+    for (var r = 1; r < rows; r++) {
+      var vr = r / rows;
+      c.moveTo(x0, lerp(y0T, y0B, vr));
+      c.lineTo(x1, lerp(y1T, y1B, vr));
+    }
+    // Vertical formwork panel joint at mid-bay
+    var midT = 0.5;
+    c.moveTo(lerp(x0, x1, midT), lerp(y0T, y1T, midT));
+    c.lineTo(lerp(x0, x1, midT), lerp(y0B, y1B, midT));
+    c.stroke();
+
+    // Recessed tie-rod cone holes (拉杆孔)
+    var holeR = clamp(outer.s * 2.2, 0.9, 2.4);
+    var uPts = [0.24, 0.76];
+    for (var u = 0; u < uPts.length; u++) {
+      var ut = uPts[u];
+      var hx = lerp(x0, x1, ut);
+      var hTop = lerp(y0T, y1T, ut);
+      var hBot = lerp(y0B, y1B, ut);
+      for (var rv = 1; rv <= rows - 1; rv++) {
+        var hy = lerp(hTop, hBot, rv / rows + 0.09);
+        if (hy < hBot - 8) drawTieHole(c, hx, hy, holeR);
+      }
+    }
+  }
+
+  function renderStatic() {
+    rgbCache = {};
+    darkMode = isDark(colors.bg);
+    inkBoost = darkMode ? 1.25 : 1.0;
+
+    var c = sctx;
+    c.setTransform(DPR, 0, 0, DPR, 0, 0);
+    c.clearRect(0, 0, W, H);
+
+    // Base cast-concrete wash + subterranean depth vignette
+    c.fillStyle = colors.bg;
+    c.fillRect(0, 0, W, H);
+
+    var vignette = c.createRadialGradient(
+      W * vpX, H * vpY, Math.min(W, H) * 0.04,
+      W * vpX, H * vpY, Math.max(W, H) * 0.78
+    );
+    if (darkMode) {
+      vignette.addColorStop(0, mixRgba(colors.bg, colors.accent2, 0.16, 0.95));
+      vignette.addColorStop(0.35, rgba(colors.bg, 0.2));
+      vignette.addColorStop(1, "rgba(6, 8, 10, 0.72)");
+    } else {
+      vignette.addColorStop(0, mixRgba(colors.bg, "#0F1418", 0.36, 0.55));
+      vignette.addColorStop(0.45, rgba(colors.bg, 0.08));
+      vignette.addColorStop(1, "rgba(18, 22, 26, 0.28)");
+    }
+    c.fillStyle = vignette;
+    c.fillRect(0, 0, W, H);
+
+    // Innermost deep subterranean void behind bay N
+    var deepest = bays[BAY_COUNT];
+    var deepGrad = c.createLinearGradient(0, deepest.y1, 0, deepest.y2);
+    if (darkMode) {
+      deepGrad.addColorStop(0, mixRgba(colors.bg, "#050608", 0.85, 1));
+      deepGrad.addColorStop(0.65, mixRgba(colors.bg, "#07090B", 0.92, 1));
+      deepGrad.addColorStop(1, mixRgba(colors.bg, colors.accent2, 0.14, 0.95));
+    } else {
+      deepGrad.addColorStop(0, mixRgba(colors.bg, "#3D4347", 0.72, 1));
+      deepGrad.addColorStop(0.7, mixRgba(colors.bg, "#596065", 0.65, 1));
+      deepGrad.addColorStop(1, mixRgba(colors.bg, "#7E878C", 0.48, 1));
+    }
+    c.fillStyle = deepGrad;
+    c.fillRect(deepest.x1, deepest.y1, deepest.w, deepest.h);
+
+    // Subtle interior light slit far inside the vault
+    var archW = deepest.w * 0.24;
+    c.fillStyle = mixRgba(colors.accent2, colors.ink, 0.4, darkMode ? 0.22 : 0.42);
+    c.fillRect(W * vpX - archW * 0.5, deepest.y1 + deepest.h * 0.18, archW, deepest.h * 0.035);
+
+    // Render perspective bays back-to-front so monolithic column faces overlap properly.
+    for (var i = BAY_COUNT - 1; i >= 0; i--) {
+      var o = bays[i];
+      var n = bays[i + 1];
+      var depthF = i / BAY_COUNT; // 0 front .. ~1 deep
+
+      // Ceiling soffit
+      var ceilTone = darkMode
+        ? mixRgba(colors.bg, "#07090B", 0.5 + depthF * 0.35, 1)
+        : mixRgba(colors.bg, "#2B3034", 0.36 + depthF * 0.22, 1);
+      fillQuad(c, o.x1, o.y1, o.x2, o.y1, n.x2, n.y1, n.x1, n.y1, ceilTone);
+
+      // Transverse ceiling coffer ribs
+      var ribT = 0.48;
+      c.strokeStyle = rgba(colors.ink, (darkMode ? 0.09 : 0.16) * (1 - depthF * 0.65));
+      c.lineWidth = Math.max(0.8, 2.2 * o.s);
+      c.beginPath();
+      c.moveTo(lerp(o.x1, n.x1, ribT), lerp(o.y1, n.y1, ribT));
+      c.lineTo(lerp(o.x2, n.x2, ribT), lerp(o.y1, n.y1, ribT));
+      c.stroke();
+
+      // Ceiling light slot gap on bays 1, 2, 4
+      if (i === 1 || i === 2 || i === 4) {
+        var sa = i === 1 ? 0.24 : i === 2 ? 0.42 : 0.36;
+        var sb = i === 1 ? 0.36 : i === 2 ? 0.53 : 0.52;
+        var st0 = 0.32, st1 = 0.44;
+        fillQuad(
+          c,
+          lerp(lerp(o.x1, o.x2, sa), lerp(n.x1, n.x2, sa), st0), lerp(o.y1, n.y1, st0),
+          lerp(lerp(o.x1, o.x2, sb), lerp(n.x1, n.x2, sb), st0), lerp(o.y1, n.y1, st0),
+          lerp(lerp(o.x1, o.x2, sb), lerp(n.x1, n.x2, sb), st1), lerp(o.y1, n.y1, st1),
+          lerp(lerp(o.x1, o.x2, sa), lerp(n.x1, n.x2, sa), st1), lerp(o.y1, n.y1, st1),
+          mixRgba(i === 2 ? colors.ink : colors.accent2, colors.ink, 0.55, darkMode ? 0.45 : 0.72)
+        );
+      }
+
+      // Left pier wall (catches cool bounce light from upper slit)
+      var leftTone = darkMode
+        ? mixRgba(colors.bg, colors.accent2, 0.14 * (1 - depthF * 0.5), 1)
+        : mixRgba(colors.bg, "#F4F6F4", 0.22 * (1 - depthF * 0.5), 1);
+      fillQuad(c, o.x1, o.y1, n.x1, n.y1, n.x1, n.y2, o.x1, o.y2, leftTone);
+
+      // Right shear wall (deeper shadow)
+      var rightTone = darkMode
+        ? mixRgba(colors.bg, "#060709", 0.48 + depthF * 0.3, 1)
+        : mixRgba(colors.bg, "#2A2E31", 0.26 + depthF * 0.25, 1);
+      fillQuad(c, o.x2, o.y1, n.x2, n.y1, n.x2, n.y2, o.x2, o.y2, rightTone);
+
+      // Damp sunken cistern floor slab
+      var floorTone = darkMode
+        ? mixRgba(colors.bg, "#0B0E11", 0.58 + depthF * 0.25, 1)
+        : mixRgba(colors.bg, "#596063", 0.26 + depthF * 0.22, 1);
+      fillQuad(c, o.x1, o.y2, o.x2, o.y2, n.x2, n.y2, n.x1, n.y2, floorTone);
+
+      // Longitudinal floor drainage joints
+      c.strokeStyle = rgba(colors.ink, (darkMode ? 0.065 : 0.12) * (1 - depthF * 0.6));
+      c.lineWidth = 0.8;
+      c.beginPath();
+      for (var fl = 1; fl <= 3; fl++) {
+        var ft = fl / 4;
+        c.moveTo(lerp(o.x1, o.x2, ft), o.y2);
+        c.lineTo(lerp(n.x1, n.x2, ft), n.y2);
+      }
+      c.stroke();
+
+      // Formwork seams & tie-rod cone holes on foreground bays
+      if (i <= 3) {
+        drawFormworkOnWall(c, o, n, "left", i);
+        drawFormworkOnWall(c, o, n, "right", i);
+      }
+
+      // Monolithic frontal portal frame (thick lintel + twin piers)
+      var pierW = clamp(o.w * 0.044, 3, 46);
+      var lintelH = clamp(o.h * 0.062, 4, 58);
+      var frameColor = darkMode
+        ? mixRgba(colors.bg, "#0C0E10", 0.35 + depthF * 0.42, 1)
+        : mixRgba(colors.bg, "#2F3437", 0.14 + depthF * 0.34, 1);
+
+      // Top lintel slab
+      c.fillStyle = frameColor;
+      c.fillRect(n.x1 - pierW, n.y1 - lintelH, n.w + pierW * 2, lintelH);
+      // Left massive column
+      c.fillRect(n.x1 - pierW, n.y1 - lintelH, pierW, n.h + lintelH);
+      // Right massive column
+      c.fillRect(n.x2, n.y1 - lintelH, pierW, n.h + lintelH);
+
+      // Architectural bevel / hairline edge highlighting
+      c.strokeStyle = rgba(colors.ink, (darkMode ? 0.16 : 0.28) * (1 - depthF * 0.62));
+      c.lineWidth = i === 0 ? 1.2 : 0.85;
+      c.strokeRect(n.x1 + 0.5, n.y1 + 0.5, n.w - 1, n.h - 1);
+
+      // Tie-rod holes on the monolithic frontal column faces
+      if (i <= 3) {
+        var rTie = clamp(n.s * 1.9, 0.8, 2.0);
+        for (var ty = 0.15; ty <= 0.88; ty += 0.24) {
+          drawTieHole(c, n.x1 - pierW * 0.5, lerp(n.y1, n.y2, ty), rTie);
+          drawTieHole(c, n.x2 + pierW * 0.5, lerp(n.y1, n.y2, ty), rTie);
+        }
+        // Subtle hazard stripe band on right column plinth of bay 1
+        if (i === 1) {
+          var hx = n.x2 + 1;
+          var hy = n.y2 - clamp(n.h * 0.11, 14, 34);
+          var hw = Math.max(4, pierW - 2);
+          var hh = 6;
+          c.save();
+          c.beginPath();
+          c.rect(hx, hy, hw, hh);
+          c.clip();
+          c.fillStyle = rgba(colors.accent, darkMode ? 0.55 : 0.72);
+          for (var si = -hh; si < hw + hh; si += 7) {
+            c.beginPath();
+            c.moveTo(hx + si, hy + hh);
+            c.lineTo(hx + si + 3.2, hy + hh);
+            c.lineTo(hx + si + 3.2 + hh, hy);
+            c.lineTo(hx + si + hh, hy);
+            c.closePath();
+            c.fill();
+          }
+          c.restore();
+        }
+      }
+    }
+
+    // Liminal concrete staircase in lower-left alcove
+    drawStaircase(c);
+
+    // Deterministic weathering streaks & fine cast-concrete aggregate grain
+    var rand = mulberry32(20261226);
+    for (var ws = 0; ws < 38; ws++) {
+      var sx = rand() * W;
+      var sy = rand() * H * 0.35;
+      var len = H * (0.08 + rand() * 0.26);
+      var sg = c.createLinearGradient(sx, sy, sx, sy + len);
+      var streakAlpha = (darkMode ? 0.055 : 0.075) * (0.4 + rand() * 0.6);
+      sg.addColorStop(0, "rgba(0, 0, 0, " + streakAlpha.toFixed(3) + ")");
+      sg.addColorStop(1, "rgba(0, 0, 0, 0)");
+      c.fillStyle = sg;
+      c.fillRect(sx, sy, 1 + rand() * 3.5, len);
+    }
+
+    // Aggregate micro-speckles
+    var specks = Math.round(clamp((W * H) / 1100, 420, 1400));
+    for (var sp = 0; sp < specks; sp++) {
+      var px = rand() * W;
+      var py = rand() * H;
+      var light = rand() > 0.5;
+      c.fillStyle = light
+        ? rgba(colors.ink, (darkMode ? 0.04 : 0.06) * rand())
+        : "rgba(0,0,0," + ((darkMode ? 0.14 : 0.09) * rand()).toFixed(3) + ")";
+      c.fillRect(px, py, 1, 1);
+    }
+
+    // Minimal civil engineering elevation datum ticks (left outer edge)
+    var dx = 22;
+    var datums = [
+      { label: "+00.0", y: H * 0.16 },
+      { label: "-12.0", y: H * 0.36 },
+      { label: "-24.0", y: H * 0.56 },
+      { label: "-36.0m", y: H * 0.76 }
+    ];
+    c.strokeStyle = rgba(colors.ink, 0.24 * inkBoost);
+    c.fillStyle = rgba(colors.muted, 0.65 * inkBoost);
+    c.font = "9px " + MONO;
+    c.textAlign = "left";
+    c.textBaseline = "middle";
+    c.lineWidth = 1;
+    c.beginPath();
+    for (var d = 0; d < datums.length; d++) {
+      var dy = Math.round(datums[d].y) + 0.5;
+      c.moveTo(dx, dy);
+      c.lineTo(dx + 10, dy);
+      c.fillText(datums[d].label, dx + 14, dy);
+    }
+    c.stroke();
+
+    // Subtle bay stencil on foreground left pier face
+    c.fillStyle = rgba(colors.ink, 0.28 * inkBoost);
+    c.font = "bold 10px " + MONO;
+    c.fillText("砼 // SECT-04", dx, Math.max(28, H * 0.055));
+    c.fillStyle = rgba(colors.muted, 0.52 * inkBoost);
+    c.font = "8.5px " + MONO;
+    c.fillText("BAY C-19  //  MONOLITH", dx, Math.max(41, H * 0.055 + 13));
+
+    // Hairline architectural corner registration marks
+    var m = 14, L = 18;
+    c.strokeStyle = rgba(colors.ink, 0.26 * inkBoost);
+    c.lineWidth = 1;
+    c.beginPath();
+    c.moveTo(m, m + L); c.lineTo(m, m); c.lineTo(m + L, m);
+    c.moveTo(W - m - L, m); c.lineTo(W - m, m); c.lineTo(W - m, m + L);
+    c.moveTo(W - m, H - m - L); c.lineTo(W - m, H - m); c.lineTo(W - m - L, H - m);
+    c.moveTo(m + L, H - m); c.lineTo(m, H - m); c.lineTo(m, H - m - L);
+    c.stroke();
+  }
+
+  // ---------- dynamic atmospheric layers ----------
+  function drawLightShafts(t, px, py) {
+    for (var i = 0; i < shafts.length; i++) {
+      var s = shafts[i];
+      var breath = 0.78 + 0.22 * Math.sin(t * 0.00032 + s.phase);
+      var ox = px * (10 + (4 - s.bayIdx) * 3);
+      var oy = py * (5 + (4 - s.bayIdx) * 1.5);
+      var baseHex = s.cool ? colors.accent2 : colors.ink;
+      var strength = (darkMode ? 0.115 : 0.16) * breath * (1 - s.bayIdx * 0.12);
+
+      var g = ctx.createLinearGradient(
+        (s.topX1 + s.topX2) * 0.5 + ox, s.topY + oy,
+        s.floorCx + ox, s.floorCy + oy
+      );
+      g.addColorStop(0, rgba(baseHex, strength * 1.3));
+      g.addColorStop(0.55, rgba(baseHex, strength * 0.55));
+      g.addColorStop(1, rgba(baseHex, 0));
+
+      ctx.beginPath();
+      ctx.moveTo(s.topX1 + ox, s.topY + oy);
+      ctx.lineTo(s.topX2 + ox, s.topY + oy);
+      ctx.lineTo(s.botX2 + ox, s.botY + oy);
+      ctx.lineTo(s.botX1 + ox, s.botY + oy);
+      ctx.closePath();
+      ctx.fillStyle = g;
+      ctx.fill();
+
+      // Floor bounce pool ellipse
+      var poolGrad = ctx.createRadialGradient(
+        s.floorCx + ox, s.floorCy + oy, 2,
+        s.floorCx + ox, s.floorCy + oy, s.floorRx
+      );
+      poolGrad.addColorStop(0, rgba(baseHex, strength * 0.72));
+      poolGrad.addColorStop(1, rgba(baseHex, 0));
+      ctx.save();
+      ctx.translate(s.floorCx + ox, s.floorCy + oy);
+      ctx.scale(1, clamp(s.floorRy / Math.max(1, s.floorRx), 0.1, 0.35));
+      ctx.beginPath();
+      ctx.arc(0, 0, s.floorRx, 0, TAU);
+      ctx.fillStyle = poolGrad;
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  function drawBeaconAndReflections(t, px, py) {
+    var deepest = bays[BAY_COUNT];
+    var bx = W * vpX + px * 5;
+    var by = H * vpY + H * 0.04 + py * 3;
+    var pulse = 0.62 + 0.38 * Math.sin(t * (TAU / 4500));
+
+    // Distant warm radial sodium fog halo
+    var haloR = clamp(Math.min(W, H) * 0.22, 90, 240);
+    var halo = ctx.createRadialGradient(bx, by, 1, bx, by, haloR);
+    halo.addColorStop(0, rgba(colors.accent, (darkMode ? 0.36 : 0.28) * pulse));
+    halo.addColorStop(0.28, rgba(colors.accent, (darkMode ? 0.12 : 0.1) * pulse));
+    halo.addColorStop(1, rgba(colors.accent, 0));
+    ctx.fillStyle = halo;
+    ctx.beginPath();
+    ctx.arc(bx, by, haloR, 0, TAU);
+    ctx.fill();
+
+    // Solitary industrial sodium lamp core
+    ctx.beginPath();
+    ctx.arc(bx, by, 2.2 + pulse * 0.9, 0, TAU);
+    ctx.fillStyle = mixRgba(colors.accent, "#FFF6E5", 0.52, 0.85 * pulse + 0.15);
+    ctx.fill();
+
+    // Subterranean still cistern water reflection bands across lower threshold
+    var waterTop = Math.max(by + 16, deepest ? deepest.y2 - 2 : H * 0.52);
+    var waterSpan = Math.max(40, H - waterTop);
+
+    for (var i = 0; i < ripples.length; i++) {
+      var rp = ripples[i];
+      var wy = waterTop + Math.pow(rp.t, 1.45) * waterSpan;
+      var shimmer = 0.55 + 0.45 * Math.sin(t * rp.speed + rp.phase);
+      var rw = (18 + rp.t * 145) * rp.widthFactor;
+      var shift = Math.sin(t * 0.00045 + rp.phase) * (2 + rp.t * 8);
+
+      // Warm beacon reflection streak
+      ctx.fillStyle = rgba(colors.accent, (darkMode ? 0.18 : 0.14) * pulse * shimmer * (1 - rp.t * 0.55));
+      ctx.fillRect(bx - rw * 0.42 + shift, wy, rw * 0.84, 1 + rp.t * 1.1);
+
+      // Cool slit-light water specular line offset slightly left
+      if (i % 2 === 0) {
+        ctx.fillStyle = rgba(colors.accent2, (darkMode ? 0.09 : 0.11) * shimmer * (1 - rp.t * 0.45));
+        ctx.fillRect(bx - rw * 1.15 - shift * 0.6, wy + 1.5, rw * 0.72, 1);
+      }
+    }
+  }
+
+  function drawMotes(t, moving, px, py) {
+    for (var i = 0; i < motes.length; i++) {
+      var m = motes[i];
+      if (moving) {
+        m.x += m.vx + Math.sin(t * 0.0003 + m.ph) * m.sway;
+        m.y += m.vy;
+        if (m.y > H + 8) { m.y = -8; }
+        if (m.x > W + 8) { m.x = -8; }
+        else if (m.x < -8) { m.x = W + 8; }
+      }
+      var mx = m.x + px * 24;
+      var my = m.y + py * 14;
+      var lit = false;
+      for (var s = 0; s < shafts.length; s++) {
+        if (pointInQuad(m.x, m.y, shafts[s].quad)) {
+          lit = true;
+          break;
+        }
+      }
+      var a = lit
+        ? (darkMode ? 0.52 : 0.46) * (0.68 + 0.32 * Math.sin(t * 0.0014 + m.ph))
+        : (darkMode ? 0.065 : 0.055);
+      ctx.beginPath();
+      ctx.arc(mx, my, lit ? m.r * 1.25 : m.r, 0, TAU);
+      ctx.fillStyle = lit ? mixRgba(colors.ink, colors.accent, 0.25, a) : rgba(colors.ink, a);
+      ctx.fill();
+    }
+  }
+
+  // ---------- frame loop ----------
+  function drawFrame(now, moving) {
+    pointerCur.x = lerp(pointerCur.x, pointerTarget.x, moving ? 0.06 : 1);
+    pointerCur.y = lerp(pointerCur.y, pointerTarget.y, moving ? 0.06 : 1);
+    var px = pointerCur.x;
+    var py = pointerCur.y;
+
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.fillStyle = colors.bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle heavy-inertia camera parallax on static concrete structure using slight overscan scale
+    ctx.save();
+    ctx.translate(W * 0.5 - px * 8, H * 0.5 - py * 5);
+    ctx.scale(1.03, 1.03);
+    ctx.drawImage(staticLayer, -W * 0.5, -H * 0.5, W, H);
+    ctx.restore();
+
+    drawLightShafts(now, px, py);
+    drawBeaconAndReflections(now, px, py);
+    drawMotes(now, moving, px, py);
+  }
+
+  function loop(now) {
+    rafId = requestAnimationFrame(loop);
+    if (now - lastDraw < FRAME_MS) return;
+    lastDraw = now;
+    drawFrame(now, true);
+  }
+
+  function isPaused() {
+    return document.hidden || (respectReduced && !!(reduceQuery && reduceQuery.matches));
+  }
+
+  function syncMotion() {
+    if (isPaused()) {
+      if (running) cancelAnimationFrame(rafId);
+      running = false;
+      pointerTarget.x = 0;
+      pointerTarget.y = 0;
+      pointerCur.x = 0;
+      pointerCur.y = 0;
+      if (!document.hidden) drawFrame(0, false);
+    } else if (!running) {
+      running = true;
+      rafId = requestAnimationFrame(loop);
+    }
+  }
+
+  function resize() {
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = Math.max(1, window.innerWidth);
+    H = Math.max(1, window.innerHeight);
+    canvas.width = Math.round(W * DPR);
+    canvas.height = Math.round(H * DPR);
+    staticLayer.width = canvas.width;
+    staticLayer.height = canvas.height;
+    buildScene();
+    renderStatic();
+    if (!running) syncMotion();
+  }
+
+  var resizeTimer = 0;
+  window.addEventListener("resize", function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(resize, 120);
+  });
+  document.addEventListener("visibilitychange", syncMotion);
+
+  if (reduceQuery) {
+    if (reduceQuery.addEventListener) reduceQuery.addEventListener("change", syncMotion);
+    else if (reduceQuery.addListener) reduceQuery.addListener(syncMotion);
+  }
+
+  window.addEventListener("message", function (event) {
+    var data = event.data;
+    if (!data) return;
+    if (data.type === "ga-theme-update" && data.theme) {
+      var c = data.theme.colors || {};
+      colors.bg = c.pageBg || colors.bg;
+      colors.ink = c.textPrimary || colors.ink;
+      colors.accent = c.accentPrimary || colors.accent;
+      colors.accent2 = c.statusRunning || c.accentPrimary || colors.accent2;
+      colors.warn = c.statusPartial || colors.warn;
+      colors.muted = c.textMuted || colors.muted;
+      if (data.theme.background && typeof data.theme.background.respectReducedMotion === "boolean") {
+        respectReduced = data.theme.background.respectReducedMotion;
+      }
+      document.documentElement.style.setProperty("--bg", colors.bg);
+      renderStatic();
+      syncMotion();
+      if (!running && !document.hidden) drawFrame(0, false);
+    } else if (data.type === "pointer" && !isPaused()) {
+      var nx = ((Number(data.x) || 0) / Math.max(1, W) - 0.5) * 2;
+      var ny = ((Number(data.y) || 0) / Math.max(1, H) - 0.5) * 2;
+      pointerTarget.x = clamp(nx, -1, 1);
+      pointerTarget.y = clamp(ny, -1, 1);
+    }
+  });
+
+  document.documentElement.style.setProperty("--bg", colors.bg);
+  resize();
+  syncMotion();
+})();
+</script>
+</body>
+</html>

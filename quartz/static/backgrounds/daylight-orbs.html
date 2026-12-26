@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soft Mesh Orbs - Animated Background</title>
+<style>
+  :root {
+    --bg: #eef2ff;
+    --accent: #3b82f6;
+    --accent2: #8b5cf6;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg);
+  }
+  .stage {
+    position: fixed;
+    inset: 0;
+    will-change: transform;
+    transition: transform 220ms ease-out;
+  }
+  .orb { position: fixed; border-radius: 50%; filter: blur(65px); will-change: transform; }
+  .o1 { width: 46vw; height: 46vw; max-width: 680px; max-height: 680px; top: -12%; left: -8%; background: color-mix(in srgb, var(--accent) 52%, transparent); animation: m1 16s ease-in-out infinite alternate; }
+  .o2 { width: 42vw; height: 42vw; max-width: 620px; max-height: 620px; bottom: -14%; right: -6%; background: color-mix(in srgb, var(--accent2) 48%, transparent); animation: m2 19s ease-in-out infinite alternate; }
+  .o3 { width: 34vw; height: 34vw; max-width: 500px; max-height: 500px; top: 30%; left: 36%; background: color-mix(in srgb, var(--accent) 34%, transparent); animation: m3 22s ease-in-out infinite alternate; }
+  .o4 { width: 28vw; height: 28vw; max-width: 420px; max-height: 420px; top: 8%; right: 16%; background: color-mix(in srgb, var(--accent2) 30%, transparent); animation: m1 24s ease-in-out infinite alternate-reverse; }
+  @keyframes m1 { from { transform: translate(0, 0) scale(1); } to { transform: translate(10vw, 8vh) scale(1.14); } }
+  @keyframes m2 { from { transform: translate(0, 0) scale(1.06); } to { transform: translate(-12vw, -10vh) scale(0.95); } }
+  @keyframes m3 { from { transform: translate(-6vw, -4vh) scale(0.92); } to { transform: translate(8vw, 9vh) scale(1.18); } }
+  html.motion-paused .orb { animation: none !important; }
+  @media (prefers-reduced-motion: reduce) { .orb { animation: none; } }
+</style>
+</head>
+<body>
+<div class="stage" id="stage" aria-hidden="true">
+  <div class="orb o1"></div>
+  <div class="orb o2"></div>
+  <div class="orb o3"></div>
+  <div class="orb o4"></div>
+</div>
+<script>
+(function () {
+  "use strict";
+  var CONFIG = /*GA_CONFIG*/{"bg":"#eef2ff","ink":"#0f172a","accent":"#3b82f6","accent2":"#8b5cf6","warn":"#f59e0b","muted":"#64748b","respectReducedMotion":true}/*END_GA_CONFIG*/;
+  var stage = document.getElementById("stage");
+  var respectReduced = CONFIG.respectReducedMotion !== false;
+  var reduceQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+
+  function applyColors(cfg) {
+    var root = document.documentElement;
+    if (cfg.bg) root.style.setProperty("--bg", cfg.bg);
+    if (cfg.accent) root.style.setProperty("--accent", cfg.accent);
+    if (cfg.accent2 || cfg.accent) root.style.setProperty("--accent2", cfg.accent2 || cfg.accent);
+  }
+
+  function isMotionPaused() {
+    return respectReduced && !!(reduceQuery && reduceQuery.matches);
+  }
+
+  function syncMotion() {
+    var paused = isMotionPaused();
+    document.documentElement.classList.toggle("motion-paused", paused);
+    if (paused && stage) stage.style.transform = "translate(0px,0px)";
+  }
+
+  if (reduceQuery) {
+    if (reduceQuery.addEventListener) reduceQuery.addEventListener("change", syncMotion);
+    else if (reduceQuery.addListener) reduceQuery.addListener(syncMotion);
+  }
+
+  window.addEventListener("message", function (e) {
+    var data = e.data;
+    if (!data) return;
+    if (data.type === "ga-theme-update" && data.theme) {
+      var c = data.theme.colors || {};
+      applyColors({
+        bg: c.pageBg,
+        accent: c.accentPrimary,
+        accent2: c.statusRunning || c.accentPrimary
+      });
+      if (data.theme.background && typeof data.theme.background.respectReducedMotion === "boolean") {
+        respectReduced = data.theme.background.respectReducedMotion;
+      }
+      syncMotion();
+    } else if (data.type === "pointer" && stage && !isMotionPaused()) {
+      var w = Math.max(1, window.innerWidth);
+      var h = Math.max(1, window.innerHeight);
+      var px = ((Number(data.x) || 0) / w - 0.5) * -20;
+      var py = ((Number(data.y) || 0) / h - 0.5) * -16;
+      stage.style.transform = "translate(" + px.toFixed(1) + "px," + py.toFixed(1) + "px)";
+    }
+  });
+
+  applyColors(CONFIG);
+  syncMotion();
+})();
+</script>
+</body>
+</html>

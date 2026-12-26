@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cyber Horizon - Animated Background</title>
+<style>
+  :root { --bg: #090314; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: var(--bg); }
+  canvas { display: block; width: 100%; height: 100%; }
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<script>
+(function () {
+  "use strict";
+  var CONFIG = /*GA_CONFIG*/{"bg":"#090314","ink":"#f8fafc","accent":"#f472b6","accent2":"#22d3ee","warn":"#fbbf24","muted":"#a855f7","respectReducedMotion":true}/*END_GA_CONFIG*/;
+  var c = document.getElementById("c");
+  var ctx = c.getContext("2d");
+  if (!ctx) return;
+
+  var colors = {
+    bg: CONFIG.bg || "#090314",
+    accent: CONFIG.accent || "#f472b6",
+    accent2: CONFIG.accent2 || "#22d3ee",
+    warn: CONFIG.warn || "#fbbf24"
+  };
+  var respectReduced = CONFIG.respectReducedMotion !== false;
+  var reduceQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+  var w = 1, h = 1, dpr = 1;
+  var mx = 0.5, my = 0.48, offset = 0;
+  var rafId = 0, running = false;
+
+  function hexToRgb(hex) {
+    var s = String(hex || "").replace("#", "");
+    if (s.length === 3) s = s[0] + s[0] + s[1] + s[1] + s[2] + s[2];
+    var n = parseInt(s.slice(0, 6), 16);
+    if (isNaN(n)) return [244, 114, 182];
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+
+  function rgba(hex, alpha) {
+    var rgb = hexToRgb(hex);
+    return "rgba(" + rgb[0] + "," + rgb[1] + "," + rgb[2] + "," + Math.max(0, Math.min(1, alpha)).toFixed(3) + ")";
+  }
+
+  function isMotionPaused() {
+    return respectReduced && !!(reduceQuery && reduceQuery.matches);
+  }
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = Math.max(1, window.innerWidth);
+    h = Math.max(1, window.innerHeight);
+    c.width = Math.round(w * dpr);
+    c.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (!running) drawFrame(false);
+  }
+
+  function drawFrame(moving) {
+    var horizon = h * (0.44 + (my - 0.5) * 0.06);
+    ctx.fillStyle = colors.bg;
+    ctx.fillRect(0, 0, w, h);
+
+    var sky = ctx.createLinearGradient(0, 0, 0, horizon);
+    sky.addColorStop(0, rgba(colors.bg, 1));
+    sky.addColorStop(0.62, rgba(colors.accent, 0.16));
+    sky.addColorStop(1, rgba(colors.accent, 0.34));
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, w, horizon);
+
+    var sunX = w * (0.5 + (mx - 0.5) * 0.08);
+    var sunR = Math.min(w, h) * 0.16;
+    var sunGrad = ctx.createLinearGradient(sunX, horizon - sunR * 1.4, sunX, horizon);
+    sunGrad.addColorStop(0, rgba(colors.warn, 0.72));
+    sunGrad.addColorStop(0.5, rgba(colors.accent, 0.65));
+    sunGrad.addColorStop(1, rgba(colors.accent2, 0.28));
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(sunX, horizon - sunR * 0.18, sunR, 0, Math.PI * 2);
+    ctx.fillStyle = sunGrad;
+    ctx.fill();
+    ctx.restore();
+
+    var floor = ctx.createLinearGradient(0, horizon, 0, h);
+    floor.addColorStop(0, rgba(colors.accent, 0.18));
+    floor.addColorStop(1, rgba(colors.bg, 0.98));
+    ctx.fillStyle = floor;
+    ctx.fillRect(0, horizon, w, h - horizon);
+
+    ctx.strokeStyle = rgba(colors.accent, 0.55);
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(0, horizon);
+    ctx.lineTo(w, horizon);
+    ctx.stroke();
+
+    var vpX = w * (0.5 + (mx - 0.5) * 0.12);
+    var cols = 18;
+    for (var i = -cols; i <= cols; i++) {
+      ctx.strokeStyle = rgba(colors.accent, 0.28 - Math.min(0.2, Math.abs(i) * 0.01));
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(vpX + i * 28, horizon);
+      ctx.lineTo(vpX + i * (w * 0.24), h);
+      ctx.stroke();
+    }
+
+    var rows = 14;
+    if (moving) offset = (offset + 0.014) % 1;
+    for (var r = 0; r < rows; r++) {
+      var p = (r + offset) / rows;
+      var y = horizon + Math.pow(p, 2.35) * (h - horizon);
+      ctx.strokeStyle = rgba(colors.accent2, 0.08 + p * 0.36);
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(w, y);
+      ctx.stroke();
+    }
+  }
+
+  function loop() {
+    rafId = requestAnimationFrame(loop);
+    drawFrame(true);
+  }
+
+  function syncMotion() {
+    if (isMotionPaused()) {
+      if (running) cancelAnimationFrame(rafId);
+      running = false;
+      mx = 0.5;
+      my = 0.48;
+      drawFrame(false);
+    } else if (!running) {
+      running = true;
+      rafId = requestAnimationFrame(loop);
+    }
+  }
+
+  if (reduceQuery) {
+    if (reduceQuery.addEventListener) reduceQuery.addEventListener("change", syncMotion);
+    else if (reduceQuery.addListener) reduceQuery.addListener(syncMotion);
+  }
+
+  window.addEventListener("resize", resize);
+  window.addEventListener("message", function (e) {
+    var data = e.data;
+    if (!data) return;
+    if (data.type === "pointer" && !isMotionPaused()) {
+      mx = (Number(data.x) || 0) / Math.max(1, w);
+      my = (Number(data.y) || 0) / Math.max(1, h);
+    } else if (data.type === "ga-theme-update" && data.theme) {
+      var col = data.theme.colors || {};
+      colors.bg = col.pageBg || colors.bg;
+      colors.accent = col.accentPrimary || colors.accent;
+      colors.accent2 = col.statusRunning || colors.accent2;
+      colors.warn = col.statusPartial || colors.warn;
+      if (data.theme.background && typeof data.theme.background.respectReducedMotion === "boolean") {
+        respectReduced = data.theme.background.respectReducedMotion;
+      }
+      document.documentElement.style.setProperty("--bg", colors.bg);
+      syncMotion();
+      if (!running) drawFrame(false);
+    }
+  });
+
+  document.documentElement.style.setProperty("--bg", colors.bg);
+  resize();
+  syncMotion();
+})();
+</script>
+</body>
+</html>
