@@ -5,10 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Concretecore (砼核) - Animated Background</title>
 <!--
-  Concretecore (砼核) animated background.
-  Brutalist megastructure & liminal space: receding fair-faced concrete portal colonnade,
-  board-formed seams & tie-rod cone holes, ascending side stairwell, volumetric top-slit
-  light shafts, drifting dust motes, distant sodium beacon, and still cistern reflections.
+  Concretecore (砼核) animated background — v3 Sculptural Megastructure Edition.
+  Inspired by Tadao Ando's Chichu Art Museum / Koshino House / Church of the Light
+  and monumental subterranean fair-faced concrete (清水混凝土) halls:
+  - True 3D 1-point perspective projection with visible coffered ceiling skylight apertures,
+    thick monolithic piers, soft feathered directional floor shadows, and damp concrete reflections.
+  - Procedural multi-octave béton brut mineral mottling & modular Ando formwork panels
+    with recessed V-groove seams, pour-to-pour tonal shifts, and foreshortened form-tie cone holes.
+  - Unobstructed cast-in-place brutalist stairway rising to a cantilevered mezzanine landing.
+  - High-contrast chiaroscuro: incandescent ceiling slits casting razor-sharp 46° diagonal daylight
+    slashes across concrete shear walls and floor slabs, plus a distant vertical sanctuary light cleft.
 
   - Fully self-contained: no external scripts, fonts, images, or network requests.
   - Safe for <iframe sandbox="allow-scripts" referrerpolicy="no-referrer">.
@@ -16,7 +22,7 @@
   - Respects `prefers-reduced-motion` and tab visibility (renders a complete static frame when paused).
 -->
 <style>
-  :root { --bg: #1A1C1E; }
+  :root { --bg: #141618; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: 100%; height: 100%; overflow: hidden; background: var(--bg); }
   canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
@@ -28,30 +34,35 @@
 (function () {
   "use strict";
 
-  var CONFIG = /*GA_CONFIG*/{"bg":"#1A1C1E","ink":"#E4E6E5","accent":"#D4843E","accent2":"#7FA1B8","warn":"#C4514A","muted":"#6E7479","respectReducedMotion":true}/*END_GA_CONFIG*/;
+  var CONFIG = /*GA_CONFIG*/{"bg":"#141618","ink":"#E6E5E0","accent":"#C98243","accent2":"#87A4B8","warn":"#C4514A","muted":"#707476","respectReducedMotion":true}/*END_GA_CONFIG*/;
 
   var canvas = document.getElementById("concrete");
   var ctx = canvas.getContext("2d");
   if (!ctx) return;
 
-  var MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace";
   var FRAME_MS = 1000 / 30;
   var TAU = Math.PI * 2;
-  var BAY_COUNT = 7;
-  var BAY_RATIO = 0.68;
 
   var colors = {
-    bg: CONFIG.bg || "#1A1C1E",
-    ink: CONFIG.ink || "#E4E6E5",
-    accent: CONFIG.accent || "#D4843E",
-    accent2: CONFIG.accent2 || "#7FA1B8",
+    bg: CONFIG.bg || "#141618",
+    ink: CONFIG.ink || "#E6E5E0",
+    accent: CONFIG.accent || "#C98243",
+    accent2: CONFIG.accent2 || "#87A4B8",
     warn: CONFIG.warn || "#C4514A",
-    muted: CONFIG.muted || "#6E7479"
+    muted: CONFIG.muted || "#707476"
   };
   var respectReduced = CONFIG.respectReducedMotion !== false;
   var reduceQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
 
-  // ---------- helpers ----------
+  // ---------- color & math utilities ----------
+  function clamp(v, lo, hi) {
+    return Math.max(lo, Math.min(hi, v));
+  }
+
+  function lerp(a, b, t) {
+    return a + (b - a) * t;
+  }
+
   function hexToRgb(hex) {
     var h = String(hex || "").replace("#", "");
     if (h.length === 3 || h.length === 4) {
@@ -79,6 +90,11 @@
     ];
   }
 
+  function mixHexStr(hexA, hexB, t) {
+    var m = mixRgb(hexA, hexB, t);
+    return "rgb(" + m[0] + "," + m[1] + "," + m[2] + ")";
+  }
+
   function mixRgba(hexA, hexB, t, alpha) {
     var m = mixRgb(hexA, hexB, t);
     return "rgba(" + m[0] + "," + m[1] + "," + m[2] + "," + clamp(alpha, 0, 1).toFixed(3) + ")";
@@ -86,7 +102,7 @@
 
   function isDark(hex) {
     var c = hexToRgb(hex);
-    return (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) / 255 < 0.45;
+    return (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) / 255 < 0.46;
   }
 
   function mulberry32(seed) {
@@ -99,638 +115,1221 @@
     };
   }
 
-  function clamp(v, lo, hi) {
-    return Math.max(lo, Math.min(hi, v));
-  }
-
-  function lerp(a, b, t) {
-    return a + (b - a) * t;
-  }
-
-  function pointInQuad(px, py, q) {
-    // q = [x0,y0, x1,y1, x2,y2, x3,y3]
+  function pointInPoly(px, py, pts) {
     var inside = false;
-    for (var i = 0, j = 3; i < 4; j = i++) {
-      var xi = q[i * 2], yi = q[i * 2 + 1];
-      var xj = q[j * 2], yj = q[j * 2 + 1];
-      var intersect = ((yi > py) !== (yj > py)) &&
+    for (var i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+      var xi = pts[i][0], yi = pts[i][1];
+      var xj = pts[j][0], yj = pts[j][1];
+      var hit = ((yi > py) !== (yj > py)) &&
         (px < ((xj - xi) * (py - yi)) / ((yj - yi) || 0.0001) + xi);
-      if (intersect) inside = !inside;
+      if (hit) inside = !inside;
     }
     return inside;
   }
 
-  // ---------- scene state ----------
+  // ---------- 3D perspective camera parameters ----------
+  // X in [-1, +1]: main gallery left shear wall to right shear wall
+  // Y in [-1, +1]: coffered ceiling plane (-1) to damp troweled floor (+1)
+  // Z in [0, Z_END]: viewer at Z = 0 looking along +Z
+  var FOCAL = 2.95;
+  var Z_END = 24.0;
+  var VP_X = 0.52;
+  var VP_Y = 0.49;
+  var X_PIER_IN = 0.80;   // piers protrude from +-1.0 inward to +-0.80
+  var Y_BEAM_BOT = -0.86; // coffer beams drop only 14% from ceiling so ceiling skylights stay visible!
+
   var W = 1, H = 1, DPR = 1;
-  var vpX = 0.54, vpY = 0.43;
+  var spanX = 1, spanY = 1, vx = 0, vy = 0;
+  var darkMode = true;
+
   var staticLayer = document.createElement("canvas");
   var sctx = staticLayer.getContext("2d");
-  var darkMode = true;
-  var inkBoost = 1.25;
-  var bays = [];
+  var noiseTile = null;
+
+  var bayZ = [0.18, 1.45, 3.15, 5.3, 8.0, 11.5, 16.3, Z_END];
   var shafts = [];
   var motes = [];
-  var ripples = [];
+  var floorRipples = [];
   var pointerTarget = { x: 0, y: 0 };
   var pointerCur = { x: 0, y: 0 };
   var running = false, rafId = 0, lastDraw = 0;
 
-  function bayRect(depthIndex) {
-    var vx = W * vpX;
-    var vy = H * vpY;
-    var s = Math.pow(BAY_RATIO, depthIndex);
-    var halfW = W * 0.54 * s;
-    var topH = H * 0.48 * s;
-    var botH = H * 0.62 * s;
+  function pScale(z) {
+    return FOCAL / (FOCAL + Math.max(-2.2, z));
+  }
+
+  function proj(x, y, z) {
+    var s = pScale(z);
+    return [vx + x * spanX * s, vy + y * spanY * s, s];
+  }
+
+  // ---------- procedural béton brut concrete grain tile ----------
+  function ensureNoiseTile() {
+    if (noiseTile) return noiseTile;
+    var S = 256;
+    var tc = document.createElement("canvas");
+    tc.width = S;
+    tc.height = S;
+    var tctx = tc.getContext("2d");
+    if (!tctx) return null;
+
+    var img = tctx.createImageData(S, S);
+    var d = img.data;
+
+    function makeGrid(N, seed) {
+      var r = mulberry32(seed);
+      var g = new Float32Array(N * N);
+      for (var i = 0; i < g.length; i++) g[i] = r();
+      return g;
+    }
+
+    function sampleGrid(g, N, u, v) {
+      var fx = u * N;
+      var fy = v * N;
+      var ix0 = Math.floor(fx) % N;
+      var iy0 = Math.floor(fy) % N;
+      if (ix0 < 0) ix0 += N;
+      if (iy0 < 0) iy0 += N;
+      var ix1 = (ix0 + 1) % N;
+      var iy1 = (iy0 + 1) % N;
+      var tx = fx - Math.floor(fx);
+      var ty = fy - Math.floor(fy);
+      tx = tx * tx * (3 - 2 * tx);
+      ty = ty * ty * (3 - 2 * ty);
+      return lerp(
+        lerp(g[iy0 * N + ix0], g[iy0 * N + ix1], tx),
+        lerp(g[iy1 * N + ix0], g[iy1 * N + ix1], tx),
+        ty
+      );
+    }
+
+    var g8 = makeGrid(8, 104729);
+    var g24 = makeGrid(24, 224737);
+    var g64 = makeGrid(64, 350377);
+    var fineRand = mulberry32(49979693);
+
+    var streakX = new Float32Array(S);
+    for (var sx = 0; sx < S; sx++) {
+      streakX[sx] = (fineRand() - 0.5) * 0.14;
+    }
+
+    for (var y = 0; y < S; y++) {
+      var v = y / S;
+      for (var x = 0; x < S; x++) {
+        var u = x / S;
+        var cloud =
+          sampleGrid(g8, 8, u, v) * 0.50 +
+          sampleGrid(g24, 24, u, v) * 0.30 +
+          sampleGrid(g64, 64, u, v) * 0.20;
+        var grain = (fineRand() - 0.5) * 0.24;
+        var pit = fineRand() < 0.008 ? -0.35 : 0;
+        var val = clamp(0.5 + (cloud - 0.5) * 0.88 + grain + streakX[x] * 0.45 + pit, 0, 1);
+        var byteVal = Math.round(val * 255);
+        var idx = (y * S + x) * 4;
+        d[idx] = byteVal;
+        d[idx + 1] = byteVal;
+        d[idx + 2] = Math.min(255, byteVal + 2);
+        d[idx + 3] = 40;
+      }
+    }
+
+    tctx.putImageData(img, 0, 0);
+    noiseTile = tc;
+    return noiseTile;
+  }
+
+  // ---------- 3D polygon drawing helpers ----------
+  function path3D(c, pts3) {
+    c.beginPath();
+    for (var i = 0; i < pts3.length; i++) {
+      var p = proj(pts3[i][0], pts3[i][1], pts3[i][2]);
+      if (i === 0) c.moveTo(p[0], p[1]);
+      else c.lineTo(p[0], p[1]);
+    }
+    c.closePath();
+  }
+
+  function fillPoly3D(c, pts3, style) {
+    path3D(c, pts3);
+    c.fillStyle = style;
+    c.fill();
+  }
+
+  function strokeLine3D(c, a3, b3, style, width) {
+    var a = proj(a3[0], a3[1], a3[2]);
+    var b = proj(b3[0], b3[1], b3[2]);
+    c.beginPath();
+    c.moveTo(a[0], a[1]);
+    c.lineTo(b[0], b[1]);
+    c.strokeStyle = style;
+    c.lineWidth = width;
+    c.stroke();
+  }
+
+  // ---------- skylight ray geometry (46-degree architectural diagonal slash) ----------
+  var RAY_DX = 1.04; // +X travel per unit +Y drop: hits right shear wall AND floor cleanly!
+  var RAY_DZ = 0.12;
+
+  function projectRayToHall(xStart, zStart) {
+    var dyToWall = (1.0 - xStart) / RAY_DX;
+    var yHit = -1.0 + dyToWall;
+    if (yHit <= 1.0) {
+      return {
+        onWall: true,
+        x: 1.0,
+        y: yHit,
+        z: zStart + dyToWall * RAY_DZ
+      };
+    }
     return {
-      s: s,
-      x1: vx - halfW,
-      x2: vx + halfW,
-      y1: vy - topH,
-      y2: vy + botH,
-      w: halfW * 2,
-      h: topH + botH
+      onWall: false,
+      x: xStart + 2.0 * RAY_DX,
+      y: 1.0,
+      z: zStart + 2.0 * RAY_DZ
     };
   }
 
   function buildScene() {
-    bays = [];
-    for (var i = 0; i <= BAY_COUNT; i++) {
-      bays.push(bayRect(i));
-    }
+    vx = W * VP_X;
+    vy = H * VP_Y;
+    // Calibrated so foreground portal frames edges while keeping ceiling skylights inside viewport!
+    spanX = W * 0.62;
+    spanY = H * 0.54;
 
-    // 3 diagonal volumetric top-slit light shafts pouring from ceiling slots across bays 1, 2, and 4.
-    var shaftSpecs = [
-      { bayIdx: 1, slotA: 0.24, slotB: 0.36, slant: 0.28, cool: true, phase: 0.2 },
-      { bayIdx: 2, slotA: 0.42, slotB: 0.53, slant: 0.24, cool: false, phase: 1.9 },
-      { bayIdx: 4, slotA: 0.36, slotB: 0.52, slant: 0.19, cool: true, phase: 3.6 }
+    // 3 bold architectural ceiling skylight slots situated squarely inside bays 0, 1, and 2
+    // so each glowing aperture is directly visible between the coffer ribs (never clipped behind a beam!)
+    var slotDefs = [
+      { bayIdx: 0, z0: 0.62, z1: 1.12, x0: -0.66, x1: -0.08, phase: 0.0 },
+      { bayIdx: 1, z0: 2.05, z1: 2.75, x0: -0.62, x1: 0.02, phase: 1.8 },
+      { bayIdx: 2, z0: 3.95, z1: 4.85, x0: -0.58, x1: 0.10, phase: 3.5 }
     ];
+
     shafts = [];
-    for (var k = 0; k < shaftSpecs.length; k++) {
-      var sp = shaftSpecs[k];
-      var outer = bays[sp.bayIdx];
-      var inner = bays[sp.bayIdx + 1];
-      if (!outer || !inner) continue;
-      var topX1 = lerp(outer.x1, outer.x2, sp.slotA);
-      var topX2 = lerp(outer.x1, outer.x2, sp.slotB);
-      var topY = lerp(outer.y1, inner.y1, 0.35);
-      var botY = lerp(outer.y2, inner.y2, 0.55);
-      var driftX = (outer.w * sp.slant);
-      var botX1 = topX1 + driftX * 0.55;
-      var botX2 = topX2 + driftX * 1.05;
+    for (var i = 0; i < slotDefs.length; i++) {
+      var sd = slotDefs[i];
+      var hitL0 = projectRayToHall(sd.x0, sd.z0);
+      var hitL1 = projectRayToHall(sd.x0, sd.z1);
+      var hitR0 = projectRayToHall(sd.x1, sd.z0);
+      var hitR1 = projectRayToHall(sd.x1, sd.z1);
+
+      var yWallTop0 = hitR0.onWall ? hitR0.y : 1.0;
+      var yWallTop1 = hitR1.onWall ? hitR1.y : 1.0;
+      var yWallBot0 = hitL0.onWall ? hitL0.y : 1.0;
+      var yWallBot1 = hitL1.onWall ? hitL1.y : 1.0;
+
+      // Clip top of dynamic volumetric haze against the nearer front coffer beam bottom (Y_BEAM_BOT at bayZ[bayIdx])
+      // so farther beams NEVER draw translucent polygons on top of nearer concrete lintel beams!
+      var zFrontRib = bayZ[sd.bayIdx] + clamp((bayZ[sd.bayIdx + 1] - bayZ[sd.bayIdx]) * 0.15, 0.15, 0.48) * 0.5;
+      var pBeamClip = proj(0, Y_BEAM_BOT, zFrontRib);
+
+      var pTopL = proj(sd.x0, -1.0, sd.z0);
+      var pTopR = proj(sd.x1, -1.0, sd.z0);
+      var pBotR = proj(hitR1.x, hitR1.y, hitR1.z);
+      var pBotL = proj(hitL0.x, hitL0.y, hitL0.z);
+
       shafts.push({
-        bayIdx: sp.bayIdx,
-        cool: sp.cool,
-        phase: sp.phase,
-        topX1: topX1,
-        topX2: topX2,
-        topY: topY,
-        botX1: botX1,
-        botX2: botX2,
-        botY: botY,
-        quad: [topX1, topY, topX2, topY, botX2, botY, botX1, botY],
-        floorCx: (botX1 + botX2) * 0.5,
-        floorCy: botY,
-        floorRx: (botX2 - botX1) * 0.58,
-        floorRy: Math.max(6, (outer.y2 - inner.y2) * 0.14)
+        bayIdx: sd.bayIdx,
+        z0: sd.z0,
+        z1: sd.z1,
+        x0: sd.x0,
+        x1: sd.x1,
+        phase: sd.phase,
+        clipTopY: pBeamClip[1],
+        hitL0: hitL0,
+        hitL1: hitL1,
+        hitR0: hitR0,
+        hitR1: hitR1,
+        hasWallSlash: hitR0.onWall,
+        wallQuad3D: [
+          [1.0, yWallTop0, sd.z0 + ((1.0 - sd.x1) / RAY_DX) * RAY_DZ],
+          [1.0, yWallTop1, sd.z1 + ((1.0 - sd.x1) / RAY_DX) * RAY_DZ],
+          [1.0, yWallBot1, sd.z1 + (hitL1.onWall ? ((1.0 - sd.x0) / RAY_DX) * RAY_DZ : 2.0 * RAY_DZ)],
+          [1.0, yWallBot0, sd.z0 + (hitL0.onWall ? ((1.0 - sd.x0) / RAY_DX) * RAY_DZ : 2.0 * RAY_DZ)]
+        ],
+        hasFloorSlash: !hitL0.onWall,
+        floorQuad3D: [
+          [hitL0.x, 1.0, hitL0.z],
+          [hitL1.x, 1.0, hitL1.z],
+          [1.0, 1.0, sd.z1 + 2.0 * RAY_DZ],
+          [1.0, 1.0, sd.z0 + 2.0 * RAY_DZ]
+        ],
+        poly2D: [
+          [pTopL[0], Math.max(pTopL[1], pBeamClip[1])],
+          [pTopR[0], Math.max(pTopR[1], pBeamClip[1])],
+          [pBotR[0], pBotR[1]],
+          [pBotL[0], pBotL[1]]
+        ]
       });
     }
 
-    // 42 drifting suspended dust motes.
-    var rand = mulberry32(20261226);
+    var rand = mulberry32(20261227);
     motes = [];
-    for (var m = 0; m < 42; m++) {
+    for (var m = 0; m < 46; m++) {
       motes.push({
         x: rand() * W,
         y: rand() * H,
-        r: 0.9 + rand() * 1.9,
-        vx: (rand() - 0.42) * 0.16,
-        vy: 0.04 + rand() * 0.14,
+        r: 0.75 + rand() * 1.6,
+        vx: 0.03 + rand() * 0.10,
+        vy: 0.03 + rand() * 0.11,
         ph: rand() * TAU,
-        sway: 0.05 + rand() * 0.12
+        sway: 0.04 + rand() * 0.08
       });
     }
 
-    // Cistern reflection bands below vanishing point.
-    ripples = [];
-    for (var r = 0; r < 22; r++) {
-      var t = r / 21;
-      ripples.push({
-        t: t,
+    floorRipples = [];
+    for (var r = 0; r < 18; r++) {
+      floorRipples.push({
+        t: r / 17,
         phase: rand() * TAU,
-        widthFactor: 0.45 + rand() * 0.9,
-        speed: 0.0005 + rand() * 0.0006
+        wScale: 0.65 + rand() * 0.7,
+        speed: 0.00045 + rand() * 0.0005
       });
     }
   }
 
-  // ---------- static brutalist megastructure layer ----------
-  function fillQuad(c, x0, y0, x1, y1, x2, y2, x3, y3, fillStyle) {
+  // ---------- modular Ando formwork panels & foreshortened tie-rod cone holes ----------
+  function drawTieHole3D(c, x, y, z, sideSign, inSunlight) {
+    var p = proj(x, y, z);
+    var s = p[2];
+    var ry = clamp(s * 3.2, 0.75, 3.3);
+    if (ry < 0.75) return;
+    var rx = sideSign === 0 ? ry : Math.max(0.65, ry * 0.58);
+
+    c.save();
+    c.translate(p[0], p[1]);
+
+    // Recessed form-tie cone core
     c.beginPath();
-    c.moveTo(x0, y0);
-    c.lineTo(x1, y1);
-    c.lineTo(x2, y2);
-    c.lineTo(x3, y3);
-    c.closePath();
-    c.fillStyle = fillStyle;
+    c.ellipse(0, 0, rx, ry, 0, 0, TAU);
+    c.fillStyle = darkMode
+      ? "rgba(3, 4, 5, 0.86)"
+      : (inSunlight ? "rgba(26, 28, 30, 0.64)" : "rgba(32, 34, 36, 0.48)");
     c.fill();
+
+    // Lower/inner cone rim highlight (boosted in Dark mode so tie-hole grid stays legible!)
+    c.beginPath();
+    c.ellipse(sideSign * rx * 0.18, ry * 0.24, rx * 0.94, ry * 0.86, 0, Math.PI * 0.08, Math.PI * 0.92);
+    c.strokeStyle = inSunlight
+      ? "rgba(255, 252, 244, " + (darkMode ? "0.52" : "0.72") + ")"
+      : rgba(colors.ink, darkMode ? 0.28 : 0.36);
+    c.lineWidth = Math.max(0.65, ry * 0.34);
+    c.stroke();
+    c.restore();
   }
 
-  function drawTieHole(c, x, y, r) {
-    c.beginPath();
-    c.arc(x, y, r, 0, TAU);
-    c.fillStyle = darkMode ? "rgba(6, 8, 10, 0.58)" : "rgba(42, 46, 48, 0.36)";
-    c.fill();
-    c.beginPath();
-    c.arc(x, y + Math.max(0.6, r * 0.25), r, Math.PI * 0.15, Math.PI * 0.85);
-    c.strokeStyle = rgba(colors.ink, (darkMode ? 0.16 : 0.38));
-    c.lineWidth = 0.7;
-    c.stroke();
-  }
-
-  function drawStaircase(c) {
-    // Windowless brutalist stepped concrete staircase rising into the lower-left side bay.
-    var outer = bays[1];
-    var inner = bays[2];
-    if (!outer || !inner) return;
-    var steps = 9;
-    var xBaseStart = lerp(outer.x1, inner.x1, 0.08);
-    var xBaseEnd = lerp(outer.x1, inner.x1, 0.92);
-    var yFloorStart = lerp(outer.y2, inner.y2, 0.14);
-    var yFloorEnd = lerp(outer.y2, inner.y2, 0.92);
-    var riseMax = (outer.h) * 0.21;
-
-    // Back wall shadow alcove behind stairs
-    fillQuad(
-      c,
-      xBaseStart, yFloorStart - riseMax * 1.15,
-      xBaseEnd, yFloorEnd - riseMax * 0.65,
-      xBaseEnd, yFloorEnd,
-      xBaseStart, yFloorStart,
-      darkMode ? "rgba(8, 10, 12, 0.48)" : "rgba(38, 42, 46, 0.16)"
-    );
-
-    for (var i = 0; i < steps; i++) {
-      var t0 = i / steps;
-      var t1 = (i + 1) / steps;
-      var yTread0 = lerp(yFloorStart, yFloorEnd, t0) - riseMax * t0;
-      var yTread1 = lerp(yFloorStart, yFloorEnd, t1) - riseMax * t1;
-      var xL = lerp(xBaseStart, xBaseEnd, t0);
-      var xR = lerp(xBaseStart, xBaseEnd, t1);
-      var stepDepth = lerp(outer.w * 0.068, inner.w * 0.056, t0);
-
-      // Tread top face catching top-slit cool bounce light
-      fillQuad(
-        c,
-        xL, yTread0,
-        xL + stepDepth, yTread0 + 1.5,
-        xR + stepDepth * 0.92, yTread1 + 1.5,
-        xR, yTread1,
-        mixRgba(colors.bg, colors.accent2, darkMode ? 0.16 : 0.12, darkMode ? 0.72 : 0.65)
-      );
-      // Riser face in deep shadow
-      fillQuad(
-        c,
-        xL, yTread0,
-        xL + stepDepth, yTread0 + 1.5,
-        xL + stepDepth, yTread0 + riseMax / steps + 6,
-        xL, yTread0 + riseMax / steps + 5,
-        darkMode ? "rgba(10, 12, 14, 0.68)" : "rgba(44, 48, 52, 0.34)"
-      );
-      // Crisp tread edge highlight
-      c.strokeStyle = rgba(colors.ink, 0.2 * inkBoost * (1 - t0 * 0.45));
-      c.lineWidth = 0.8;
-      c.beginPath();
-      c.moveTo(xL, yTread0);
-      c.lineTo(xL + stepDepth, yTread0 + 1.5);
-      c.stroke();
-    }
-
-    // Thick angled concrete balustrade slab
-    var bx0 = xBaseStart + outer.w * 0.066;
-    var bx1 = xBaseEnd + inner.w * 0.055;
-    fillQuad(
-      c,
-      bx0, yFloorStart - riseMax * 0.12,
-      bx1, yFloorEnd - riseMax * 0.92,
-      bx1, yFloorEnd,
-      bx0, yFloorStart,
-      darkMode ? mixRgba(colors.bg, "#06080A", 0.55, 0.9) : mixRgba(colors.bg, "#22262A", 0.28, 0.82)
-    );
-    c.strokeStyle = rgba(colors.ink, 0.18 * inkBoost);
-    c.lineWidth = 1;
-    c.beginPath();
-    c.moveTo(bx0, yFloorStart - riseMax * 0.12);
-    c.lineTo(bx1, yFloorEnd - riseMax * 0.92);
-    c.stroke();
-  }
-
-  function drawFormworkOnWall(c, outer, inner, side, bayIdx) {
-    var seamColor = rgba(colors.ink, (darkMode ? 0.09 : 0.14) * Math.max(0.28, 1 - bayIdx * 0.18));
-    c.strokeStyle = seamColor;
-    c.lineWidth = 0.8;
-    var x0 = side === "left" ? outer.x1 : outer.x2;
-    var x1 = side === "left" ? inner.x1 : inner.x2;
-    var y0T = outer.y1, y0B = outer.y2;
-    var y1T = inner.y1, y1B = inner.y2;
-
-    // Horizontal formwork seam courses
-    var rows = 4;
-    c.beginPath();
-    for (var r = 1; r < rows; r++) {
-      var vr = r / rows;
-      c.moveTo(x0, lerp(y0T, y0B, vr));
-      c.lineTo(x1, lerp(y1T, y1B, vr));
-    }
-    // Vertical formwork panel joint at mid-bay
-    var midT = 0.5;
-    c.moveTo(lerp(x0, x1, midT), lerp(y0T, y1T, midT));
-    c.lineTo(lerp(x0, x1, midT), lerp(y0B, y1B, midT));
-    c.stroke();
-
-    // Recessed tie-rod cone holes (拉杆孔)
-    var holeR = clamp(outer.s * 2.2, 0.9, 2.4);
-    var uPts = [0.24, 0.76];
-    for (var u = 0; u < uPts.length; u++) {
-      var ut = uPts[u];
-      var hx = lerp(x0, x1, ut);
-      var hTop = lerp(y0T, y1T, ut);
-      var hBot = lerp(y0B, y1B, ut);
-      for (var rv = 1; rv <= rows - 1; rv++) {
-        var hy = lerp(hTop, hBot, rv / rows + 0.09);
-        if (hy < hBot - 8) drawTieHole(c, hx, hy, holeR);
+  function isWallPointLit(y, z) {
+    for (var i = 0; i < shafts.length; i++) {
+      var sh = shafts[i];
+      if (!sh.hasWallSlash) continue;
+      if (z >= sh.z0 - 0.15 && z <= sh.z1 + 0.5) {
+        var q = sh.wallQuad3D;
+        var yTop = (q[0][1] + q[1][1]) * 0.5;
+        var yBot = (q[2][1] + q[3][1]) * 0.5;
+        if (y >= yTop - 0.04 && y <= yBot + 0.04) return true;
       }
     }
+    return false;
   }
 
+  function drawWallFormworkPanels(c, side, z0, z1, bayIdx, rand) {
+    var xWall = side === "left" ? -1.0 : 1.0;
+    var sideSign = side === "left" ? 1 : -1;
+    var rows = 4;
+    var cols = 2;
+    var fade = clamp(1 - bayIdx * 0.16, 0.22, 1);
+
+    for (var r = 0; r < rows; r++) {
+      var yA = lerp(-1.0, 1.0, r / rows);
+      var yB = lerp(-1.0, 1.0, (r + 1) / rows);
+      for (var col = 0; col < cols; col++) {
+        var zA = lerp(z0, z1, col / cols);
+        var zB = lerp(z0, z1, (col + 1) / cols);
+        var delta = (rand() - 0.5) * 2;
+        if (Math.abs(delta) > 0.12) {
+          var tint = delta > 0
+            ? "rgba(255,253,248," + ((darkMode ? 0.035 : 0.038) * Math.abs(delta) * fade).toFixed(3) + ")"
+            : "rgba(0,0,0," + ((darkMode ? 0.075 : 0.040) * Math.abs(delta) * fade).toFixed(3) + ")";
+          fillPoly3D(
+            c,
+            [
+              [xWall, yA, zA],
+              [xWall, yA, zB],
+              [xWall, yB, zB],
+              [xWall, yB, zA]
+            ],
+            tint
+          );
+        }
+
+        if (bayIdx <= 4) {
+          var uList = [0.24, 0.76];
+          var vList = [0.26, 0.74];
+          for (var ui = 0; ui < 2; ui++) {
+            var hz = lerp(zA, zB, uList[ui]);
+            for (var vi = 0; vi < 2; vi++) {
+              var hy = lerp(yA, yB, vList[vi]);
+              var lit = side === "right" && isWallPointLit(hy, hz);
+              drawTieHole3D(c, xWall, hy, hz, sideSign, lit);
+            }
+          }
+        }
+      }
+    }
+
+    // Recessed V-groove seams (crisp dark groove + grazing catchlight so Dark mode panels read clearly!)
+    var shadowSeam = "rgba(0, 0, 0, " + ((darkMode ? 0.58 : 0.25) * fade).toFixed(3) + ")";
+    var highlightSeam = "rgba(245, 247, 250, " + ((darkMode ? 0.14 : 0.24) * fade).toFixed(3) + ")";
+    for (var hr = 1; hr < rows; hr++) {
+      var ySeam = lerp(-1.0, 1.0, hr / rows);
+      strokeLine3D(c, [xWall, ySeam, z0], [xWall, ySeam, z1], shadowSeam, 1.05);
+      strokeLine3D(c, [xWall, ySeam + 0.008, z0], [xWall, ySeam + 0.008, z1], highlightSeam, 0.75);
+    }
+
+    var zMid = (z0 + z1) * 0.5;
+    strokeLine3D(c, [xWall, -1.0, zMid], [xWall, 1.0, zMid], shadowSeam, 1.0);
+    strokeLine3D(c, [xWall, -1.0, zMid + 0.02], [xWall, 1.0, zMid + 0.02], highlightSeam, 0.7);
+  }
+
+  // ---------- unobstructed cast-concrete stairway inside left colonnade ----------
+  function drawMonolithicStairway(c) {
+    // Positioned at X = [-0.80 .. -0.48] inside the main gallery beside the left colonnade
+    // so foreground pier 0 (-1.0 .. -0.80) NEVER occludes the stair treads!
+    var xLeft = -X_PIER_IN; // -0.80 (flush against inner face of left piers)
+    var xOuter = -0.47;
+    var xTreadR = -0.52;
+    var zStart = 1.62;
+    var zEnd = 4.25;
+    var zLandEnd = 5.05;
+    var yStart = 1.0;
+    var yEnd = 0.34;
+    var stepCount = 12;
+
+    var treadTone = darkMode
+      ? mixHexStr(colors.bg, "#9AA8B4", 0.36)
+      : mixHexStr(colors.bg, "#FFFDF8", 0.62);
+    var riserTone = darkMode
+      ? mixHexStr(colors.bg, "#06080A", 0.68)
+      : mixHexStr(colors.bg, "#2B2F33", 0.54);
+    var massSideTone = darkMode
+      ? mixHexStr(colors.bg, "#2E343B", 0.52)
+      : mixHexStr(colors.bg, "#5C6064", 0.28);
+
+    // Soft directional cast shadow to the right (+X) on the concrete floor from the stair mass
+    var pShL0 = proj(xOuter, 1.0, zStart);
+    var pShR0 = proj(xOuter + 0.26, 1.0, zStart + 0.15);
+    var shGrad = c.createLinearGradient(pShL0[0], pShL0[1], pShR0[0], pShR0[1]);
+    shGrad.addColorStop(0, darkMode ? "rgba(0, 0, 0, 0.48)" : "rgba(18, 20, 22, 0.24)");
+    shGrad.addColorStop(1, "rgba(0, 0, 0, 0)");
+    fillPoly3D(
+      c,
+      [
+        [xOuter, 1.0, zStart],
+        [xOuter + 0.26, 1.0, zStart + 0.15],
+        [xOuter + 0.28, 1.0, zLandEnd + 0.15],
+        [xOuter, 1.0, zLandEnd]
+      ],
+      shGrad
+    );
+
+    // Upper mezzanine landing monolith at Z = zEnd..zLandEnd (flush with xLeft..xOuter, solid down to floor!)
+    fillPoly3D(
+      c,
+      [
+        [xLeft, yEnd, zEnd],
+        [xOuter, yEnd, zEnd],
+        [xOuter, yEnd, zLandEnd],
+        [xLeft, yEnd, zLandEnd]
+      ],
+      treadTone
+    );
+    // Solid support block under upper landing
+    fillPoly3D(
+      c,
+      [
+        [xLeft, yEnd, zLandEnd],
+        [xOuter, yEnd, zLandEnd],
+        [xOuter, 1.0, zLandEnd],
+        [xLeft, 1.0, zLandEnd]
+      ],
+      riserTone
+    );
+
+    // Solid under-stair support mass
+    fillPoly3D(
+      c,
+      [
+        [xLeft, yStart, zStart],
+        [xTreadR, yStart, zStart],
+        [xTreadR, 1.0, zEnd],
+        [xTreadR, yEnd, zEnd],
+        [xLeft, yEnd, zEnd]
+      ],
+      riserTone
+    );
+
+    // Steps rendered back-to-front
+    for (var i = stepCount - 1; i >= 0; i--) {
+      var t0 = i / stepCount;
+      var t1 = (i + 1) / stepCount;
+      var z0 = lerp(zStart, zEnd, t0);
+      var z1 = lerp(zStart, zEnd, t1);
+      var yTop = lerp(yStart, yEnd, t1);
+      var yBot = lerp(yStart, yEnd, t0);
+
+      // Sun-bounced horizontal concrete tread
+      fillPoly3D(
+        c,
+        [
+          [xLeft, yTop, z0],
+          [xTreadR, yTop, z0],
+          [xTreadR, yTop, z1],
+          [xLeft, yTop, z1]
+        ],
+        treadTone
+      );
+
+      // Deep shadowed vertical riser
+      fillPoly3D(
+        c,
+        [
+          [xLeft, yTop, z0],
+          [xTreadR, yTop, z0],
+          [xTreadR, yBot, z0],
+          [xLeft, yBot, z0]
+        ],
+        riserTone
+      );
+
+      // Sharp nosing catchlight
+      strokeLine3D(
+        c,
+        [xLeft, yTop, z0],
+        [xTreadR, yTop, z0],
+        darkMode ? "rgba(236, 240, 244, 0.36)" : "rgba(255, 255, 252, 0.78)",
+        1.0
+      );
+    }
+
+    // Thick cast-in-place sloped concrete parapet cheek (X = xTreadR .. xOuter)
+    var pTop0 = yStart - 0.14;
+    var pTop1 = yEnd - 0.18;
+    var parapetTopTone = darkMode
+      ? mixHexStr(colors.bg, "#A8B6C2", 0.40)
+      : mixHexStr(colors.bg, "#FFFFFF", 0.64);
+    var parapetFrontTone = darkMode
+      ? mixHexStr(colors.bg, "#080A0C", 0.60)
+      : mixHexStr(colors.bg, "#363A3E", 0.48);
+
+    // Hall-facing vertical concrete parapet wall (extended across landing)
+    fillPoly3D(
+      c,
+      [
+        [xOuter, pTop0, zStart],
+        [xOuter, pTop1, zEnd],
+        [xOuter, pTop1, zLandEnd],
+        [xOuter, 1.0, zLandEnd],
+        [xOuter, 1.0, zStart]
+      ],
+      massSideTone
+    );
+
+    // Top inclined coping of parapet catching skylight
+    fillPoly3D(
+      c,
+      [
+        [xTreadR, pTop0, zStart],
+        [xOuter, pTop0, zStart],
+        [xOuter, pTop1, zEnd],
+        [xTreadR, pTop1, zEnd]
+      ],
+      parapetTopTone
+    );
+    fillPoly3D(
+      c,
+      [
+        [xTreadR, pTop1, zEnd],
+        [xOuter, pTop1, zEnd],
+        [xOuter, pTop1, zLandEnd],
+        [xTreadR, pTop1, zLandEnd]
+      ],
+      parapetTopTone
+    );
+
+    // Frontal end face of parapet at zStart
+    fillPoly3D(
+      c,
+      [
+        [xTreadR, pTop0, zStart],
+        [xOuter, pTop0, zStart],
+        [xOuter, 1.0, zStart],
+        [xTreadR, 1.0, zStart]
+      ],
+      parapetFrontTone
+    );
+
+    // Tie-holes on the hall-facing concrete parapet cheek
+    drawTieHole3D(c, xOuter, lerp(pTop0, 1.0, 0.52), lerp(zStart, zEnd, 0.22), 1, false);
+    drawTieHole3D(c, xOuter, lerp(pTop1, 1.0, 0.50), lerp(zStart, zEnd, 0.56), 1, false);
+    drawTieHole3D(c, xOuter, lerp(pTop1, 1.0, 0.48), lerp(zStart, zEnd, 0.88), 1, false);
+
+    // Crisp coping arris highlight
+    strokeLine3D(
+      c,
+      [xOuter, pTop0, zStart],
+      [xOuter, pTop1, zEnd],
+      darkMode ? "rgba(242, 246, 250, 0.36)" : "rgba(255, 255, 252, 0.80)",
+      1.15
+    );
+  }
+
+  // ---------- 3D monolithic portal rib with soft feathered AO & floor reflections ----------
+  function drawPortalRib3D(c, zFront, depthThick, bayIdx) {
+    var zBack = zFront + depthThick;
+    var xInL = -X_PIER_IN;
+    var xInR = X_PIER_IN;
+    var yBeamBot = Y_BEAM_BOT;
+    var depthT = bayIdx / (bayZ.length - 1);
+
+    // Calibrated so Dark mode preserves rich sculptural value separation between front face, left jamb, and sunlit right jamb!
+    var frontCol = darkMode
+      ? mixHexStr(colors.bg, "#07090B", 0.42 + depthT * 0.22)
+      : mixHexStr(colors.bg, "#303438", 0.40 + depthT * 0.18);
+    var leftJambCol = darkMode
+      ? mixHexStr(colors.bg, "#5D6B78", 0.24 * (1 - depthT * 0.45))
+      : mixHexStr(colors.bg, "#F5F3EE", 0.26 * (1 - depthT * 0.40));
+    var rightJambCol = darkMode
+      ? mixHexStr(colors.bg, "#B4C2CE", 0.34 * (1 - depthT * 0.40))
+      : mixHexStr(colors.bg, "#FFFDF8", 0.62 * (1 - depthT * 0.32));
+    var beamSoffitCol = darkMode
+      ? mixHexStr(colors.bg, "#323A42", 0.24 * (1 - depthT * 0.4))
+      : mixHexStr(colors.bg, "#464B50", 0.32 + depthT * 0.18);
+
+    // 1. Soft Feathered Directional Floor Shadow & Damp Floor Reflection (NO hard dark rectangles!)
+    var pBaseL = proj(xInL, 1.0, zFront + depthThick * 0.5);
+    var pShadowEndL = proj(xInL + 0.32, 1.0, zFront + depthThick * 0.5 + 0.18);
+    var aoLeft = c.createLinearGradient(pBaseL[0], pBaseL[1], pShadowEndL[0], pShadowEndL[1]);
+    aoLeft.addColorStop(0, darkMode ? "rgba(0, 0, 0, 0.46)" : "rgba(20, 22, 24, 0.22)");
+    aoLeft.addColorStop(1, "rgba(0, 0, 0, 0)");
+    fillPoly3D(
+      c,
+      [
+        [xInL, 1.0, zFront],
+        [xInL + 0.32, 1.0, zFront + 0.16],
+        [xInL + 0.32, 1.0, zBack + 0.18],
+        [xInL, 1.0, zBack]
+      ],
+      aoLeft
+    );
+
+    // Soft contact shadow + damp concrete floor specular bounce beside sunlit right pier jamb
+    var pBaseR = proj(xInR, 1.0, zFront + depthThick * 0.5);
+    var pBounceEndR = proj(xInR - 0.18, 1.0, zFront + depthThick * 0.5);
+    var aoRight = c.createLinearGradient(pBaseR[0], pBaseR[1], pBounceEndR[0], pBounceEndR[1]);
+    aoRight.addColorStop(0, darkMode ? "rgba(0, 0, 0, 0.34)" : "rgba(22, 24, 26, 0.16)");
+    aoRight.addColorStop(0.35, darkMode ? "rgba(180, 194, 206, 0.05)" : "rgba(255, 253, 248, 0.14)");
+    aoRight.addColorStop(1, "rgba(0, 0, 0, 0)");
+    fillPoly3D(
+      c,
+      [
+        [xInR, 1.0, zFront],
+        [xInR - 0.18, 1.0, zFront],
+        [xInR - 0.18, 1.0, zBack],
+        [xInR, 1.0, zBack]
+      ],
+      aoRight
+    );
+
+    // 2. Inner 3D Reveals (Jambs & Coffer Beam Soffit)
+    fillPoly3D(
+      c,
+      [
+        [xInL, yBeamBot, zFront],
+        [xInL, yBeamBot, zBack],
+        [xInL, 1.0, zBack],
+        [xInL, 1.0, zFront]
+      ],
+      leftJambCol
+    );
+
+    fillPoly3D(
+      c,
+      [
+        [xInR, yBeamBot, zFront],
+        [xInR, yBeamBot, zBack],
+        [xInR, 1.0, zBack],
+        [xInR, 1.0, zFront]
+      ],
+      rightJambCol
+    );
+
+    fillPoly3D(
+      c,
+      [
+        [xInL, yBeamBot, zFront],
+        [xInR, yBeamBot, zFront],
+        [xInR, yBeamBot, zBack],
+        [xInL, yBeamBot, zBack]
+      ],
+      beamSoffitCol
+    );
+
+    // 3. Grounded Frontal Monolithic Faces at Z = zFront
+    fillPoly3D(
+      c,
+      [
+        [-1.0, -1.0, zFront],
+        [1.0, -1.0, zFront],
+        [1.0, yBeamBot, zFront],
+        [-1.0, yBeamBot, zFront]
+      ],
+      frontCol
+    );
+    fillPoly3D(
+      c,
+      [
+        [-1.0, yBeamBot, zFront],
+        [xInL, yBeamBot, zFront],
+        [xInL, 1.0, zFront],
+        [-1.0, 1.0, zFront]
+      ],
+      frontCol
+    );
+    fillPoly3D(
+      c,
+      [
+        [xInR, yBeamBot, zFront],
+        [1.0, yBeamBot, zFront],
+        [1.0, 1.0, zFront],
+        [xInR, 1.0, zFront]
+      ],
+      frontCol
+    );
+
+    // Formwork horizontal seams & tie-holes on frontal pier faces AND sunlit right jambs!
+    if (bayIdx <= 4) {
+      var fade = clamp(1 - bayIdx * 0.18, 0.24, 1);
+      var fSeam = "rgba(0,0,0," + ((darkMode ? 0.50 : 0.22) * fade).toFixed(3) + ")";
+      var fHi = "rgba(245,248,252," + ((darkMode ? 0.10 : 0.18) * fade).toFixed(3) + ")";
+      for (var s = 1; s <= 3; s++) {
+        var ys = lerp(-1.0, 1.0, s / 4);
+        if (ys > yBeamBot) {
+          strokeLine3D(c, [-1.0, ys, zFront], [xInL, ys, zFront], fSeam, 0.9);
+          strokeLine3D(c, [-1.0, ys + 0.007, zFront], [xInL, ys + 0.007, zFront], fHi, 0.65);
+          strokeLine3D(c, [xInR, ys, zFront], [1.0, ys, zFront], fSeam, 0.9);
+          strokeLine3D(c, [xInR, ys + 0.007, zFront], [1.0, ys + 0.007, zFront], fHi, 0.65);
+          // Continuation of horizontal formwork joint across inner jambs!
+          strokeLine3D(c, [xInL, ys, zFront], [xInL, ys, zBack], fSeam, 0.8);
+          strokeLine3D(c, [xInR, ys, zFront], [xInR, ys, zBack], fSeam, 0.8);
+        }
+      }
+      var xMidL = (-1.0 + xInL) * 0.5;
+      var xMidR = (1.0 + xInR) * 0.5;
+      for (var ty = -0.56; ty <= 0.86; ty += 0.44) {
+        drawTieHole3D(c, xMidL, ty, zFront, 0, false);
+        drawTieHole3D(c, xMidR, ty, zFront, 0, false);
+      }
+    }
+
+    // Crisp architectural arris catchlights on both left & right inner pier corners
+    var arrisR = (darkMode ? 0.34 : 0.58) * clamp(1 - depthT * 0.65, 0.22, 1);
+    var arrisL = (darkMode ? 0.16 : 0.26) * clamp(1 - depthT * 0.65, 0.22, 1);
+    strokeLine3D(
+      c,
+      [xInR, yBeamBot, zFront],
+      [xInR, 1.0, zFront],
+      "rgba(255, 253, 248, " + arrisR.toFixed(3) + ")",
+      bayIdx <= 1 ? 1.25 : 0.9
+    );
+    strokeLine3D(
+      c,
+      [xInL, yBeamBot, zFront],
+      [xInL, 1.0, zFront],
+      "rgba(235, 242, 248, " + arrisL.toFixed(3) + ")",
+      bayIdx <= 1 ? 1.05 : 0.8
+    );
+    strokeLine3D(
+      c,
+      [xInL, yBeamBot, zFront],
+      [xInR, yBeamBot, zFront],
+      "rgba(248, 250, 252, " + (arrisR * 0.52).toFixed(3) + ")",
+      0.9
+    );
+
+    // Razor-thin grounded base contact crease at floor intersection
+    var baseCrease = darkMode ? "rgba(0, 0, 0, 0.72)" : "rgba(16, 18, 20, 0.38)";
+    strokeLine3D(c, [-1.0, 1.0, zFront], [xInL, 1.0, zFront], baseCrease, 1.3);
+    strokeLine3D(c, [xInL, 1.0, zFront], [xInL, 1.0, zBack], baseCrease, 1.2);
+    strokeLine3D(c, [xInR, 1.0, zFront], [1.0, 1.0, zFront], baseCrease, 1.3);
+    strokeLine3D(c, [xInR, 1.0, zFront], [xInR, 1.0, zBack], baseCrease, 1.2);
+  }
+
+  // ---------- static megastructure pass ----------
   function renderStatic() {
     rgbCache = {};
     darkMode = isDark(colors.bg);
-    inkBoost = darkMode ? 1.25 : 1.0;
 
     var c = sctx;
     c.setTransform(DPR, 0, 0, DPR, 0, 0);
     c.clearRect(0, 0, W, H);
 
-    // Base cast-concrete wash + subterranean depth vignette
-    c.fillStyle = colors.bg;
+    // Outer framing concrete tone around bay 0
+    c.fillStyle = darkMode ? mixHexStr(colors.bg, "#090B0D", 0.35) : mixHexStr(colors.bg, "#383C40", 0.32);
     c.fillRect(0, 0, W, H);
 
-    var vignette = c.createRadialGradient(
-      W * vpX, H * vpY, Math.min(W, H) * 0.04,
-      W * vpX, H * vpY, Math.max(W, H) * 0.78
-    );
-    if (darkMode) {
-      vignette.addColorStop(0, mixRgba(colors.bg, colors.accent2, 0.16, 0.95));
-      vignette.addColorStop(0.35, rgba(colors.bg, 0.2));
-      vignette.addColorStop(1, "rgba(6, 8, 10, 0.72)");
-    } else {
-      vignette.addColorStop(0, mixRgba(colors.bg, "#0F1418", 0.36, 0.55));
-      vignette.addColorStop(0.45, rgba(colors.bg, 0.08));
-      vignette.addColorStop(1, "rgba(18, 22, 26, 0.28)");
-    }
-    c.fillStyle = vignette;
-    c.fillRect(0, 0, W, H);
-
-    // Innermost deep subterranean void behind bay N
-    var deepest = bays[BAY_COUNT];
-    var deepGrad = c.createLinearGradient(0, deepest.y1, 0, deepest.y2);
-    if (darkMode) {
-      deepGrad.addColorStop(0, mixRgba(colors.bg, "#050608", 0.85, 1));
-      deepGrad.addColorStop(0.65, mixRgba(colors.bg, "#07090B", 0.92, 1));
-      deepGrad.addColorStop(1, mixRgba(colors.bg, colors.accent2, 0.14, 0.95));
-    } else {
-      deepGrad.addColorStop(0, mixRgba(colors.bg, "#3D4347", 0.72, 1));
-      deepGrad.addColorStop(0.7, mixRgba(colors.bg, "#596065", 0.65, 1));
-      deepGrad.addColorStop(1, mixRgba(colors.bg, "#7E878C", 0.48, 1));
-    }
-    c.fillStyle = deepGrad;
-    c.fillRect(deepest.x1, deepest.y1, deepest.w, deepest.h);
-
-    // Subtle interior light slit far inside the vault
-    var archW = deepest.w * 0.24;
-    c.fillStyle = mixRgba(colors.accent2, colors.ink, 0.4, darkMode ? 0.22 : 0.42);
-    c.fillRect(W * vpX - archW * 0.5, deepest.y1 + deepest.h * 0.18, archW, deepest.h * 0.035);
-
-    // Render perspective bays back-to-front so monolithic column faces overlap properly.
-    for (var i = BAY_COUNT - 1; i >= 0; i--) {
-      var o = bays[i];
-      var n = bays[i + 1];
-      var depthF = i / BAY_COUNT; // 0 front .. ~1 deep
-
-      // Ceiling soffit
-      var ceilTone = darkMode
-        ? mixRgba(colors.bg, "#07090B", 0.5 + depthF * 0.35, 1)
-        : mixRgba(colors.bg, "#2B3034", 0.36 + depthF * 0.22, 1);
-      fillQuad(c, o.x1, o.y1, o.x2, o.y1, n.x2, n.y1, n.x1, n.y1, ceilTone);
-
-      // Transverse ceiling coffer ribs
-      var ribT = 0.48;
-      c.strokeStyle = rgba(colors.ink, (darkMode ? 0.09 : 0.16) * (1 - depthF * 0.65));
-      c.lineWidth = Math.max(0.8, 2.2 * o.s);
-      c.beginPath();
-      c.moveTo(lerp(o.x1, n.x1, ribT), lerp(o.y1, n.y1, ribT));
-      c.lineTo(lerp(o.x2, n.x2, ribT), lerp(o.y1, n.y1, ribT));
-      c.stroke();
-
-      // Ceiling light slot gap on bays 1, 2, 4
-      if (i === 1 || i === 2 || i === 4) {
-        var sa = i === 1 ? 0.24 : i === 2 ? 0.42 : 0.36;
-        var sb = i === 1 ? 0.36 : i === 2 ? 0.53 : 0.52;
-        var st0 = 0.32, st1 = 0.44;
-        fillQuad(
-          c,
-          lerp(lerp(o.x1, o.x2, sa), lerp(n.x1, n.x2, sa), st0), lerp(o.y1, n.y1, st0),
-          lerp(lerp(o.x1, o.x2, sb), lerp(n.x1, n.x2, sb), st0), lerp(o.y1, n.y1, st0),
-          lerp(lerp(o.x1, o.x2, sb), lerp(n.x1, n.x2, sb), st1), lerp(o.y1, n.y1, st1),
-          lerp(lerp(o.x1, o.x2, sa), lerp(n.x1, n.x2, sa), st1), lerp(o.y1, n.y1, st1),
-          mixRgba(i === 2 ? colors.ink : colors.accent2, colors.ink, 0.55, darkMode ? 0.45 : 0.72)
-        );
-      }
-
-      // Left pier wall (catches cool bounce light from upper slit)
-      var leftTone = darkMode
-        ? mixRgba(colors.bg, colors.accent2, 0.14 * (1 - depthF * 0.5), 1)
-        : mixRgba(colors.bg, "#F4F6F4", 0.22 * (1 - depthF * 0.5), 1);
-      fillQuad(c, o.x1, o.y1, n.x1, n.y1, n.x1, n.y2, o.x1, o.y2, leftTone);
-
-      // Right shear wall (deeper shadow)
-      var rightTone = darkMode
-        ? mixRgba(colors.bg, "#060709", 0.48 + depthF * 0.3, 1)
-        : mixRgba(colors.bg, "#2A2E31", 0.26 + depthF * 0.25, 1);
-      fillQuad(c, o.x2, o.y1, n.x2, n.y1, n.x2, n.y2, o.x2, o.y2, rightTone);
-
-      // Damp sunken cistern floor slab
-      var floorTone = darkMode
-        ? mixRgba(colors.bg, "#0B0E11", 0.58 + depthF * 0.25, 1)
-        : mixRgba(colors.bg, "#596063", 0.26 + depthF * 0.22, 1);
-      fillQuad(c, o.x1, o.y2, o.x2, o.y2, n.x2, n.y2, n.x1, n.y2, floorTone);
-
-      // Longitudinal floor drainage joints
-      c.strokeStyle = rgba(colors.ink, (darkMode ? 0.065 : 0.12) * (1 - depthF * 0.6));
-      c.lineWidth = 0.8;
-      c.beginPath();
-      for (var fl = 1; fl <= 3; fl++) {
-        var ft = fl / 4;
-        c.moveTo(lerp(o.x1, o.x2, ft), o.y2);
-        c.lineTo(lerp(n.x1, n.x2, ft), n.y2);
-      }
-      c.stroke();
-
-      // Formwork seams & tie-rod cone holes on foreground bays
-      if (i <= 3) {
-        drawFormworkOnWall(c, o, n, "left", i);
-        drawFormworkOnWall(c, o, n, "right", i);
-      }
-
-      // Monolithic frontal portal frame (thick lintel + twin piers)
-      var pierW = clamp(o.w * 0.044, 3, 46);
-      var lintelH = clamp(o.h * 0.062, 4, 58);
-      var frameColor = darkMode
-        ? mixRgba(colors.bg, "#0C0E10", 0.35 + depthF * 0.42, 1)
-        : mixRgba(colors.bg, "#2F3437", 0.14 + depthF * 0.34, 1);
-
-      // Top lintel slab
-      c.fillStyle = frameColor;
-      c.fillRect(n.x1 - pierW, n.y1 - lintelH, n.w + pierW * 2, lintelH);
-      // Left massive column
-      c.fillRect(n.x1 - pierW, n.y1 - lintelH, pierW, n.h + lintelH);
-      // Right massive column
-      c.fillRect(n.x2, n.y1 - lintelH, pierW, n.h + lintelH);
-
-      // Architectural bevel / hairline edge highlighting
-      c.strokeStyle = rgba(colors.ink, (darkMode ? 0.16 : 0.28) * (1 - depthF * 0.62));
-      c.lineWidth = i === 0 ? 1.2 : 0.85;
-      c.strokeRect(n.x1 + 0.5, n.y1 + 0.5, n.w - 1, n.h - 1);
-
-      // Tie-rod holes on the monolithic frontal column faces
-      if (i <= 3) {
-        var rTie = clamp(n.s * 1.9, 0.8, 2.0);
-        for (var ty = 0.15; ty <= 0.88; ty += 0.24) {
-          drawTieHole(c, n.x1 - pierW * 0.5, lerp(n.y1, n.y2, ty), rTie);
-          drawTieHole(c, n.x2 + pierW * 0.5, lerp(n.y1, n.y2, ty), rTie);
-        }
-        // Subtle hazard stripe band on right column plinth of bay 1
-        if (i === 1) {
-          var hx = n.x2 + 1;
-          var hy = n.y2 - clamp(n.h * 0.11, 14, 34);
-          var hw = Math.max(4, pierW - 2);
-          var hh = 6;
-          c.save();
-          c.beginPath();
-          c.rect(hx, hy, hw, hh);
-          c.clip();
-          c.fillStyle = rgba(colors.accent, darkMode ? 0.55 : 0.72);
-          for (var si = -hh; si < hw + hh; si += 7) {
-            c.beginPath();
-            c.moveTo(hx + si, hy + hh);
-            c.lineTo(hx + si + 3.2, hy + hh);
-            c.lineTo(hx + si + 3.2 + hh, hy);
-            c.lineTo(hx + si + hh, hy);
-            c.closePath();
-            c.fill();
-          }
-          c.restore();
-        }
-      }
-    }
-
-    // Liminal concrete staircase in lower-left alcove
-    drawStaircase(c);
-
-    // Deterministic weathering streaks & fine cast-concrete aggregate grain
     var rand = mulberry32(20261226);
-    for (var ws = 0; ws < 38; ws++) {
+
+    // 1. Far Sanctuary End-Wall at Z = Z_END (monumental monolith + tall razor-sharp light cleft)
+    var endTopL = proj(-1.0, -1.0, Z_END);
+    var endBotR = proj(1.0, 1.0, Z_END);
+    var endW = endBotR[0] - endTopL[0];
+    var endH = endBotR[1] - endTopL[1];
+
+    var endGrad = c.createLinearGradient(0, endTopL[1], 0, endBotR[1]);
+    if (darkMode) {
+      endGrad.addColorStop(0, mixHexStr(colors.bg, "#1A1F24", 0.45));
+      endGrad.addColorStop(1, mixHexStr(colors.bg, "#0C0E11", 0.55));
+    } else {
+      endGrad.addColorStop(0, mixHexStr(colors.bg, "#383C40", 0.64));
+      endGrad.addColorStop(1, mixHexStr(colors.bg, "#4D5256", 0.54));
+    }
+    c.fillStyle = endGrad;
+    c.fillRect(endTopL[0] - 2, endTopL[1] - 2, endW + 4, endH + 4);
+
+    // Warm mineral grazing glow around the vertical sanctuary light cleft
+    var cleftP0 = proj(0.0, -0.80, Z_END);
+    var cleftP1 = proj(0.0, 0.98, Z_END);
+    var sanctGlow = c.createRadialGradient(
+      cleftP0[0], lerp(cleftP0[1], cleftP1[1], 0.55), 1,
+      cleftP0[0], lerp(cleftP0[1], cleftP1[1], 0.55), Math.max(30, endW * 0.66)
+    );
+    sanctGlow.addColorStop(0, mixRgba("#FFF9EE", colors.accent, 0.34, darkMode ? 0.48 : 0.54));
+    sanctGlow.addColorStop(0.40, rgba(colors.accent, darkMode ? 0.16 : 0.17));
+    sanctGlow.addColorStop(1, rgba(colors.accent, 0));
+    c.fillStyle = sanctGlow;
+    c.fillRect(endTopL[0], endTopL[1], endW, endH);
+
+    // Razor-sharp vertical light cleft
+    var cleftW = Math.max(2.2, endW * 0.034);
+    c.fillStyle = "#FFFDF9";
+    c.fillRect(cleftP0[0] - cleftW * 0.5, cleftP0[1], cleftW, cleftP1[1] - cleftP0[1]);
+
+    // Monolithic concrete bench silhouette near the far threshold for human-scale grandeur
+    fillPoly3D(
+      c,
+      [
+        [-0.34, 0.84, 15.2],
+        [0.18, 0.84, 15.2],
+        [0.18, 0.91, 15.2],
+        [-0.34, 0.91, 15.2]
+      ],
+      darkMode ? "#090B0D" : "#2D3033"
+    );
+    fillPoly3D(
+      c,
+      [
+        [-0.30, 0.91, 15.2],
+        [-0.22, 0.91, 15.2],
+        [-0.22, 1.0, 15.2],
+        [-0.30, 1.0, 15.2]
+      ],
+      darkMode ? "#050608" : "#222528"
+    );
+    fillPoly3D(
+      c,
+      [
+        [0.06, 0.91, 15.2],
+        [0.14, 0.91, 15.2],
+        [0.14, 1.0, 15.2],
+        [0.06, 1.0, 15.2]
+      ],
+      darkMode ? "#050608" : "#222528"
+    );
+
+    // 2. Render Bays Back-to-Front
+    for (var b = bayZ.length - 2; b >= 0; b--) {
+      var z0 = bayZ[b];
+      var z1 = bayZ[b + 1];
+      var depthF = b / (bayZ.length - 1);
+
+      // --- Coffered Ceiling Soffit (visible between every transverse beam!) ---
+      var ceilCol = darkMode
+        ? mixHexStr(colors.bg, "#222830", 0.38 * (1 - depthF * 0.55))
+        : mixHexStr(colors.bg, "#44494E", 0.44 + depthF * 0.20);
+      fillPoly3D(
+        c,
+        [
+          [-1.0, -1.0, z0],
+          [1.0, -1.0, z0],
+          [1.0, -1.0, z1],
+          [-1.0, -1.0, z1]
+        ],
+        ceilCol
+      );
+
+      // --- Directly Visible Glowing Ceiling Skylight Apertures & Deep Concrete Shaft Reveals ---
+      for (var si = 0; si < shafts.length; si++) {
+        var sh = shafts[si];
+        if (sh.bayIdx === b) {
+          // Sun-struck right concrete thickness reveal inside the ceiling skylight opening
+          fillPoly3D(
+            c,
+            [
+              [sh.x1, -1.0, sh.z0],
+              [sh.x1 + 0.065, -1.0, sh.z0],
+              [sh.x1 + 0.065, -1.0, sh.z1],
+              [sh.x1, -1.0, sh.z1]
+            ],
+            darkMode ? "rgba(195, 210, 224, 0.55)" : "rgba(255, 252, 244, 0.90)"
+          );
+          // Far transverse reveal inside ceiling cutout
+          fillPoly3D(
+            c,
+            [
+              [sh.x0, -1.0, sh.z1],
+              [sh.x1 + 0.065, -1.0, sh.z1],
+              [sh.x1 + 0.065, -1.0, sh.z1 + 0.12],
+              [sh.x0, -1.0, sh.z1 + 0.12]
+            ],
+            darkMode ? "rgba(150, 168, 184, 0.36)" : "rgba(232, 228, 218, 0.72)"
+          );
+          // Blown-out luminous sky slit aperture (#FFFFFF)
+          fillPoly3D(
+            c,
+            [
+              [sh.x0, -1.0, sh.z0],
+              [sh.x1, -1.0, sh.z0],
+              [sh.x1, -1.0, sh.z1],
+              [sh.x0, -1.0, sh.z1]
+            ],
+            darkMode ? "#F2F7FC" : "#FFFFFF"
+          );
+        }
+      }
+
+      // --- Left Shear Wall (lifted ambient bounce in Dark mode so formwork & tie-holes read clearly!) ---
+      var leftWallCol = darkMode
+        ? mixHexStr(colors.bg, "#2D353E", 0.48 * (1 - depthF * 0.48))
+        : mixHexStr(colors.bg, "#565B60", 0.28 + depthF * 0.24);
+      fillPoly3D(
+        c,
+        [
+          [-1.0, -1.0, z0],
+          [-1.0, -1.0, z1],
+          [-1.0, 1.0, z1],
+          [-1.0, 1.0, z0]
+        ],
+        leftWallCol
+      );
+
+      // --- Right Shear Wall Base ---
+      var rightWallCol = darkMode
+        ? mixHexStr(colors.bg, "#353E47", 0.54 * (1 - depthF * 0.45))
+        : mixHexStr(colors.bg, "#64686C", 0.24 + depthF * 0.26);
+      fillPoly3D(
+        c,
+        [
+          [1.0, -1.0, z0],
+          [1.0, -1.0, z1],
+          [1.0, 1.0, z1],
+          [1.0, 1.0, z0]
+        ],
+        rightWallCol
+      );
+
+      // --- Bold 46-Degree Diagonal Sunlight Slashes Across Right Concrete Shear Wall ---
+      for (var wi = 0; wi < shafts.length; wi++) {
+        var wsh = shafts[wi];
+        if (!wsh.hasWallSlash) continue;
+        if (wsh.bayIdx === b) {
+          var wq = wsh.wallQuad3D;
+          var pWTop = proj(1.0, wq[0][1], wq[0][2]);
+          var pWBot = proj(1.0, wq[3][1], wq[3][2]);
+          var wallSlashGrad = c.createLinearGradient(pWTop[0], pWTop[1], pWBot[0], pWBot[1]);
+          if (darkMode) {
+            wallSlashGrad.addColorStop(0, "rgba(225, 234, 242, 0.46)");
+            wallSlashGrad.addColorStop(0.55, "rgba(204, 212, 218, 0.30)");
+            wallSlashGrad.addColorStop(1, "rgba(192, 184, 172, 0.16)");
+          } else {
+            wallSlashGrad.addColorStop(0, "rgba(255, 253, 246, 0.86)");
+            wallSlashGrad.addColorStop(0.60, "rgba(250, 245, 235, 0.66)");
+            wallSlashGrad.addColorStop(1, "rgba(242, 236, 224, 0.44)");
+          }
+          fillPoly3D(c, wq, wallSlashGrad);
+
+          // Crisp shadow-cut edge highlight along diagonal top boundary
+          strokeLine3D(
+            c,
+            wq[0],
+            wq[1],
+            darkMode ? "rgba(242, 248, 255, 0.30)" : "rgba(255, 254, 248, 0.72)",
+            1.15
+          );
+        }
+      }
+
+      // --- Damp Troweled Concrete Floor ---
+      var floorCol = darkMode
+        ? mixHexStr(colors.bg, "#262D34", 0.44 * (1 - depthF * 0.45))
+        : mixHexStr(colors.bg, "#505458", 0.34 + depthF * 0.20);
+      fillPoly3D(
+        c,
+        [
+          [-1.0, 1.0, z0],
+          [1.0, 1.0, z0],
+          [1.0, 1.0, z1],
+          [-1.0, 1.0, z1]
+        ],
+        floorCol
+      );
+
+      // --- Projected Daylight Blades Across the Concrete Floor ---
+      for (var fi = 0; fi < shafts.length; fi++) {
+        var fsh = shafts[fi];
+        if (!fsh.hasFloorSlash) continue;
+        if (fsh.bayIdx === b) {
+          var fq = fsh.floorQuad3D;
+          var pFL = proj(fq[0][0], 1.0, fq[0][2]);
+          var pFR = proj(fq[3][0], 1.0, fq[3][2]);
+          var flGrad = c.createLinearGradient(pFL[0], pFL[1], pFR[0], pFR[1]);
+          if (darkMode) {
+            flGrad.addColorStop(0, "rgba(222, 232, 240, 0.32)");
+            flGrad.addColorStop(1, "rgba(198, 206, 212, 0.16)");
+          } else {
+            flGrad.addColorStop(0, "rgba(255, 253, 246, 0.72)");
+            flGrad.addColorStop(1, "rgba(248, 243, 232, 0.48)");
+          }
+          fillPoly3D(c, fq, flGrad);
+        }
+      }
+
+      // Saw-cut concrete floor joints
+      var floorJoint = darkMode
+        ? "rgba(0, 0, 0, " + (0.52 * (1 - depthF * 0.45)).toFixed(3) + ")"
+        : "rgba(24, 26, 28, " + (0.22 * (1 - depthF * 0.45)).toFixed(3) + ")";
+      for (var fj = -0.5; fj <= 0.5; fj += 0.5) {
+        strokeLine3D(c, [fj, 1.0, z0], [fj, 1.0, z1], floorJoint, 0.9);
+      }
+      strokeLine3D(c, [-1.0, 1.0, z1], [1.0, 1.0, z1], floorJoint, 0.95);
+
+      // Ambient occlusion corner creases
+      var creaseCol = darkMode ? "rgba(0, 0, 0, 0.55)" : "rgba(15, 17, 19, 0.22)";
+      strokeLine3D(c, [-1.0, -1.0, z0], [-1.0, -1.0, z1], creaseCol, 2.2);
+      strokeLine3D(c, [1.0, -1.0, z0], [1.0, -1.0, z1], creaseCol, 2.2);
+      strokeLine3D(c, [-1.0, 1.0, z0], [-1.0, 1.0, z1], creaseCol, 2.4);
+      strokeLine3D(c, [1.0, 1.0, z0], [1.0, 1.0, z1], creaseCol, 2.4);
+
+      // --- Formwork Panels & Foreshortened Tie-Holes ---
+      drawWallFormworkPanels(c, "left", z0, z1, b, rand);
+      drawWallFormworkPanels(c, "right", z0, z1, b, rand);
+
+      // --- 3D Monolithic Portal Rib at z1 (drawn before nearer bay elements) ---
+      if (b < bayZ.length - 2) {
+        var ribThick = clamp((z1 - z0) * 0.15, 0.15, 0.48);
+        drawPortalRib3D(c, z1 - ribThick * 0.5, ribThick, b + 1);
+      }
+
+      // --- Unobstructed Monolithic Stairway inside Bays 1..2 (drawn in front of rib 2, behind rib 1 & 0!) ---
+      if (b === 1) {
+        drawMonolithicStairway(c);
+      }
+    }
+
+    // Foreground framing portal at bayZ[0] = 0.18
+    drawPortalRib3D(c, bayZ[0], 0.20, 0);
+
+    // 3. Composite Pre-Baked Procedural Béton Brut Mineral Mottling & Aggregate Texture
+    var tile = ensureNoiseTile();
+    if (tile) {
+      var pat = c.createPattern(tile, "repeat");
+      if (pat) {
+        c.save();
+        c.globalCompositeOperation = darkMode ? "overlay" : "multiply";
+        c.globalAlpha = darkMode ? 0.90 : 0.48;
+        c.fillStyle = pat;
+        c.fillRect(0, 0, W, H);
+
+        c.translate(73, 41);
+        c.scale(1.85, 1.85);
+        c.globalCompositeOperation = "soft-light";
+        c.globalAlpha = darkMode ? 0.72 : 0.55;
+        c.fillStyle = pat;
+        c.fillRect(-50, -30, W, H);
+        c.restore();
+      }
+    }
+
+    // Subtle rain-cure / damp weathering streaks
+    for (var ws = 0; ws < 32; ws++) {
       var sx = rand() * W;
-      var sy = rand() * H * 0.35;
-      var len = H * (0.08 + rand() * 0.26);
-      var sg = c.createLinearGradient(sx, sy, sx, sy + len);
-      var streakAlpha = (darkMode ? 0.055 : 0.075) * (0.4 + rand() * 0.6);
-      sg.addColorStop(0, "rgba(0, 0, 0, " + streakAlpha.toFixed(3) + ")");
+      var sy = rand() * H * 0.40;
+      var slen = H * (0.07 + rand() * 0.20);
+      var sg = c.createLinearGradient(sx, sy, sx, sy + slen);
+      var sa = (darkMode ? 0.065 : 0.052) * (0.4 + rand() * 0.6);
+      sg.addColorStop(0, "rgba(0, 0, 0, " + sa.toFixed(3) + ")");
       sg.addColorStop(1, "rgba(0, 0, 0, 0)");
       c.fillStyle = sg;
-      c.fillRect(sx, sy, 1 + rand() * 3.5, len);
+      c.fillRect(sx, sy, 1 + rand() * 3.0, slen);
     }
 
-    // Aggregate micro-speckles
-    var specks = Math.round(clamp((W * H) / 1100, 420, 1400));
-    for (var sp = 0; sp < specks; sp++) {
-      var px = rand() * W;
-      var py = rand() * H;
-      var light = rand() > 0.5;
-      c.fillStyle = light
-        ? rgba(colors.ink, (darkMode ? 0.04 : 0.06) * rand())
-        : "rgba(0,0,0," + ((darkMode ? 0.14 : 0.09) * rand()).toFixed(3) + ")";
-      c.fillRect(px, py, 1, 1);
-    }
-
-    // Minimal civil engineering elevation datum ticks (left outer edge)
-    var dx = 22;
-    var datums = [
-      { label: "+00.0", y: H * 0.16 },
-      { label: "-12.0", y: H * 0.36 },
-      { label: "-24.0", y: H * 0.56 },
-      { label: "-36.0m", y: H * 0.76 }
-    ];
-    c.strokeStyle = rgba(colors.ink, 0.24 * inkBoost);
-    c.fillStyle = rgba(colors.muted, 0.65 * inkBoost);
-    c.font = "9px " + MONO;
-    c.textAlign = "left";
-    c.textBaseline = "middle";
-    c.lineWidth = 1;
-    c.beginPath();
-    for (var d = 0; d < datums.length; d++) {
-      var dy = Math.round(datums[d].y) + 0.5;
-      c.moveTo(dx, dy);
-      c.lineTo(dx + 10, dy);
-      c.fillText(datums[d].label, dx + 14, dy);
-    }
-    c.stroke();
-
-    // Subtle bay stencil on foreground left pier face
-    c.fillStyle = rgba(colors.ink, 0.28 * inkBoost);
-    c.font = "bold 10px " + MONO;
-    c.fillText("砼 // SECT-04", dx, Math.max(28, H * 0.055));
-    c.fillStyle = rgba(colors.muted, 0.52 * inkBoost);
-    c.font = "8.5px " + MONO;
-    c.fillText("BAY C-19  //  MONOLITH", dx, Math.max(41, H * 0.055 + 13));
-
-    // Hairline architectural corner registration marks
-    var m = 14, L = 18;
-    c.strokeStyle = rgba(colors.ink, 0.26 * inkBoost);
-    c.lineWidth = 1;
-    c.beginPath();
-    c.moveTo(m, m + L); c.lineTo(m, m); c.lineTo(m + L, m);
-    c.moveTo(W - m - L, m); c.lineTo(W - m, m); c.lineTo(W - m, m + L);
-    c.moveTo(W - m, H - m - L); c.lineTo(W - m, H - m); c.lineTo(W - m - L, H - m);
-    c.moveTo(m + L, H - m); c.lineTo(m, H - m); c.lineTo(m, H - m - L);
-    c.stroke();
+    // Gentle edge depth vignette
+    var vig = c.createRadialGradient(
+      vx, vy, Math.min(W, H) * 0.22,
+      vx, vy, Math.max(W, H) * 0.85
+    );
+    vig.addColorStop(0, "rgba(0, 0, 0, 0)");
+    vig.addColorStop(1, darkMode ? "rgba(3, 4, 6, 0.46)" : "rgba(22, 24, 26, 0.22)");
+    c.fillStyle = vig;
+    c.fillRect(0, 0, W, H);
   }
 
-  // ---------- dynamic atmospheric layers ----------
-  function drawLightShafts(t, px, py) {
+  // ---------- dynamic volumetric shafts (clipped below nearer lintel beams & soft-feathered!) ----------
+  function drawVolumetricAtmosphere(t, px, py) {
     for (var i = 0; i < shafts.length; i++) {
-      var s = shafts[i];
-      var breath = 0.78 + 0.22 * Math.sin(t * 0.00032 + s.phase);
-      var ox = px * (10 + (4 - s.bayIdx) * 3);
-      var oy = py * (5 + (4 - s.bayIdx) * 1.5);
-      var baseHex = s.cool ? colors.accent2 : colors.ink;
-      var strength = (darkMode ? 0.115 : 0.16) * breath * (1 - s.bayIdx * 0.12);
+      var sh = shafts[i];
+      var breath = 0.85 + 0.15 * Math.sin(t * 0.00028 + sh.phase);
+      var ox = px * (8.5 - i * 1.6);
+      var oy = py * (4.0 - i * 0.7);
 
-      var g = ctx.createLinearGradient(
-        (s.topX1 + s.topX2) * 0.5 + ox, s.topY + oy,
-        s.floorCx + ox, s.floorCy + oy
-      );
-      g.addColorStop(0, rgba(baseHex, strength * 1.3));
-      g.addColorStop(0.55, rgba(baseHex, strength * 0.55));
-      g.addColorStop(1, rgba(baseHex, 0));
+      var pTL = proj(sh.x0, -1.0, (sh.z0 + sh.z1) * 0.5);
+      var pTR = proj(sh.x1, -1.0, (sh.z0 + sh.z1) * 0.5);
+      var pBR = proj(sh.hitR1.x, sh.hitR1.y, sh.hitR1.z);
+      var pBL = proj(sh.hitL0.x, sh.hitL0.y, sh.hitL0.z);
 
-      ctx.beginPath();
-      ctx.moveTo(s.topX1 + ox, s.topY + oy);
-      ctx.lineTo(s.topX2 + ox, s.topY + oy);
-      ctx.lineTo(s.botX2 + ox, s.botY + oy);
-      ctx.lineTo(s.botX1 + ox, s.botY + oy);
-      ctx.closePath();
-      ctx.fillStyle = g;
-      ctx.fill();
+      var topCx = (pTL[0] + pTR[0]) * 0.5 + ox;
+      var topCy = (pTL[1] + pTR[1]) * 0.5 + oy;
+      var botCx = (pBL[0] + pBR[0]) * 0.5 + ox;
+      var botCy = (pBL[1] + pBR[1]) * 0.5 + oy;
 
-      // Floor bounce pool ellipse
-      var poolGrad = ctx.createRadialGradient(
-        s.floorCx + ox, s.floorCy + oy, 2,
-        s.floorCx + ox, s.floorCy + oy, s.floorRx
-      );
-      poolGrad.addColorStop(0, rgba(baseHex, strength * 0.72));
-      poolGrad.addColorStop(1, rgba(baseHex, 0));
       ctx.save();
-      ctx.translate(s.floorCx + ox, s.floorCy + oy);
-      ctx.scale(1, clamp(s.floorRy / Math.max(1, s.floorRx), 0.1, 0.35));
+      // Clip strictly below the nearer concrete lintel beam so farther light shafts NEVER overlap nearer beams!
+      var clipY = sh.clipTopY - py * 4.5;
       ctx.beginPath();
-      ctx.arc(0, 0, s.floorRx, 0, TAU);
-      ctx.fillStyle = poolGrad;
+      ctx.rect(0, Math.max(0, clipY), W, H);
+      ctx.clip();
+
+      if (darkMode) {
+        ctx.globalCompositeOperation = "screen";
+      }
+
+      // 1. Soft aperture halation bloom right around the visible ceiling skylight slit
+      var bloomR = clamp(Math.abs(pTR[0] - pTL[0]) * 0.82, 32, 185);
+      var bloom = ctx.createRadialGradient(topCx, topCy, 1, topCx, topCy, bloomR);
+      var bloomAlpha = (darkMode ? 0.30 : 0.34) * breath * (1 - i * 0.16);
+      bloom.addColorStop(0, "rgba(255, 254, 250, " + bloomAlpha.toFixed(3) + ")");
+      bloom.addColorStop(0.45, mixRgba("#FFFFFF", colors.accent2, 0.30, bloomAlpha * 0.38));
+      bloom.addColorStop(1, "rgba(255, 255, 255, 0)");
+      ctx.fillStyle = bloom;
+      ctx.beginPath();
+      ctx.arc(topCx, topCy, bloomR, 0, TAU);
       ctx.fill();
+
+      // 2. Soft-edged volumetric Tyndall haze (outer wide soft pass + narrower core pass = zero hard polygon stepping!)
+      var beamAlpha = (darkMode ? 0.085 : 0.115) * breath * (1 - i * 0.15);
+      var beamGrad = ctx.createLinearGradient(topCx, topCy, botCx, botCy);
+      beamGrad.addColorStop(0, "rgba(255, 253, 248, " + (beamAlpha * 1.35).toFixed(3) + ")");
+      beamGrad.addColorStop(0.55, mixRgba("#FFFFFF", colors.accent2, 0.25, beamAlpha * 0.62));
+      beamGrad.addColorStop(1, "rgba(255, 253, 248, 0)");
+
+      // Outer wide beam
+      ctx.beginPath();
+      ctx.moveTo(pTL[0] + ox, pTL[1] + oy);
+      ctx.lineTo(pTR[0] + ox, pTR[1] + oy);
+      ctx.lineTo(pBR[0] + ox, pBR[1] + oy);
+      ctx.lineTo(pBL[0] + ox, pBL[1] + oy);
+      ctx.closePath();
+      ctx.fillStyle = beamGrad;
+      ctx.fill();
+
+      // Inner feathered core beam (inset 22% from left & right edges for smooth transverse falloff)
+      ctx.beginPath();
+      ctx.moveTo(lerp(pTL[0], pTR[0], 0.22) + ox, lerp(pTL[1], pTR[1], 0.22) + oy);
+      ctx.lineTo(lerp(pTL[0], pTR[0], 0.78) + ox, lerp(pTL[1], pTR[1], 0.78) + oy);
+      ctx.lineTo(lerp(pBL[0], pBR[0], 0.78) + ox, lerp(pBL[1], pBR[1], 0.78) + oy);
+      ctx.lineTo(lerp(pBL[0], pBR[0], 0.22) + ox, lerp(pBL[1], pBR[1], 0.22) + oy);
+      ctx.closePath();
+      ctx.fillStyle = beamGrad;
+      ctx.fill();
+
       ctx.restore();
     }
   }
 
-  function drawBeaconAndReflections(t, px, py) {
-    var deepest = bays[BAY_COUNT];
-    var bx = W * vpX + px * 5;
-    var by = H * vpY + H * 0.04 + py * 3;
-    var pulse = 0.62 + 0.38 * Math.sin(t * (TAU / 4500));
+  function drawSanctuaryReflection(t, px, py) {
+    var cleftBase = proj(0.0, 1.0, Z_END);
+    var bx = cleftBase[0] + px * 5;
+    var by = cleftBase[1] + py * 3;
+    var breath = 0.84 + 0.16 * Math.sin(t * (TAU / 5600));
 
-    // Distant warm radial sodium fog halo
-    var haloR = clamp(Math.min(W, H) * 0.22, 90, 240);
-    var halo = ctx.createRadialGradient(bx, by, 1, bx, by, haloR);
-    halo.addColorStop(0, rgba(colors.accent, (darkMode ? 0.36 : 0.28) * pulse));
-    halo.addColorStop(0.28, rgba(colors.accent, (darkMode ? 0.12 : 0.1) * pulse));
-    halo.addColorStop(1, rgba(colors.accent, 0));
-    ctx.fillStyle = halo;
+    var mistR = clamp(Math.min(W, H) * 0.16, 60, 165);
+    var mist = ctx.createRadialGradient(bx, by - mistR * 0.18, 1, bx, by - mistR * 0.18, mistR);
+    mist.addColorStop(0, mixRgba("#FFFDF8", colors.accent, 0.28, (darkMode ? 0.28 : 0.24) * breath));
+    mist.addColorStop(0.45, rgba(colors.accent, (darkMode ? 0.09 : 0.07) * breath));
+    mist.addColorStop(1, rgba(colors.accent, 0));
+    ctx.fillStyle = mist;
     ctx.beginPath();
-    ctx.arc(bx, by, haloR, 0, TAU);
+    ctx.arc(bx, by - mistR * 0.18, mistR, 0, TAU);
     ctx.fill();
 
-    // Solitary industrial sodium lamp core
+    var floorSpan = Math.max(40, H - by);
+    var bladeGrad = ctx.createLinearGradient(bx, by, bx, by + floorSpan * 0.78);
+    bladeGrad.addColorStop(0, "rgba(255, 252, 244, " + ((darkMode ? 0.40 : 0.44) * breath).toFixed(3) + ")");
+    bladeGrad.addColorStop(0.35, mixRgba("#FFF9EE", colors.accent, 0.42, (darkMode ? 0.15 : 0.16) * breath));
+    bladeGrad.addColorStop(1, "rgba(255, 252, 244, 0)");
+    ctx.fillStyle = bladeGrad;
     ctx.beginPath();
-    ctx.arc(bx, by, 2.2 + pulse * 0.9, 0, TAU);
-    ctx.fillStyle = mixRgba(colors.accent, "#FFF6E5", 0.52, 0.85 * pulse + 0.15);
+    ctx.moveTo(bx - 2.2, by);
+    ctx.lineTo(bx + 2.2, by);
+    ctx.lineTo(bx + 14, by + floorSpan * 0.78);
+    ctx.lineTo(bx - 14, by + floorSpan * 0.78);
+    ctx.closePath();
     ctx.fill();
 
-    // Subterranean still cistern water reflection bands across lower threshold
-    var waterTop = Math.max(by + 16, deepest ? deepest.y2 - 2 : H * 0.52);
-    var waterSpan = Math.max(40, H - waterTop);
-
-    for (var i = 0; i < ripples.length; i++) {
-      var rp = ripples[i];
-      var wy = waterTop + Math.pow(rp.t, 1.45) * waterSpan;
+    for (var i = 0; i < floorRipples.length; i++) {
+      var rp = floorRipples[i];
+      var wy = by + 4 + Math.pow(rp.t, 1.55) * floorSpan * 0.74;
       var shimmer = 0.55 + 0.45 * Math.sin(t * rp.speed + rp.phase);
-      var rw = (18 + rp.t * 145) * rp.widthFactor;
-      var shift = Math.sin(t * 0.00045 + rp.phase) * (2 + rp.t * 8);
-
-      // Warm beacon reflection streak
-      ctx.fillStyle = rgba(colors.accent, (darkMode ? 0.18 : 0.14) * pulse * shimmer * (1 - rp.t * 0.55));
-      ctx.fillRect(bx - rw * 0.42 + shift, wy, rw * 0.84, 1 + rp.t * 1.1);
-
-      // Cool slit-light water specular line offset slightly left
-      if (i % 2 === 0) {
-        ctx.fillStyle = rgba(colors.accent2, (darkMode ? 0.09 : 0.11) * shimmer * (1 - rp.t * 0.45));
-        ctx.fillRect(bx - rw * 1.15 - shift * 0.6, wy + 1.5, rw * 0.72, 1);
-      }
+      var rw = (5 + rp.t * 36) * rp.wScale;
+      var alpha = (darkMode ? 0.17 : 0.18) * breath * shimmer * (1 - rp.t * 0.72);
+      ctx.fillStyle = mixRgba("#FFFDF8", colors.accent, 0.35, alpha);
+      ctx.fillRect(bx - rw * 0.5, wy, rw, 1);
     }
   }
 
-  function drawMotes(t, moving, px, py) {
+  function drawDustMotes(t, moving, px, py) {
     for (var i = 0; i < motes.length; i++) {
       var m = motes[i];
       if (moving) {
-        m.x += m.vx + Math.sin(t * 0.0003 + m.ph) * m.sway;
+        m.x += m.vx + Math.sin(t * 0.00028 + m.ph) * m.sway;
         m.y += m.vy;
-        if (m.y > H + 8) { m.y = -8; }
-        if (m.x > W + 8) { m.x = -8; }
-        else if (m.x < -8) { m.x = W + 8; }
+        if (m.y > H + 6) m.y = -6;
+        if (m.x > W + 6) m.x = -6;
+        else if (m.x < -6) m.x = W + 6;
       }
-      var mx = m.x + px * 24;
-      var my = m.y + py * 14;
-      var lit = false;
+      var mx = m.x + px * 18;
+      var my = m.y + py * 10;
+
+      var inBeam = false;
       for (var s = 0; s < shafts.length; s++) {
-        if (pointInQuad(m.x, m.y, shafts[s].quad)) {
-          lit = true;
+        if (pointInPoly(m.x, m.y, shafts[s].poly2D)) {
+          inBeam = true;
           break;
         }
       }
-      var a = lit
-        ? (darkMode ? 0.52 : 0.46) * (0.68 + 0.32 * Math.sin(t * 0.0014 + m.ph))
-        : (darkMode ? 0.065 : 0.055);
+
+      var a = inBeam
+        ? (darkMode ? 0.56 : 0.52) * (0.65 + 0.35 * Math.sin(t * 0.0015 + m.ph))
+        : (darkMode ? 0.032 : 0.024);
       ctx.beginPath();
-      ctx.arc(mx, my, lit ? m.r * 1.25 : m.r, 0, TAU);
-      ctx.fillStyle = lit ? mixRgba(colors.ink, colors.accent, 0.25, a) : rgba(colors.ink, a);
+      ctx.arc(mx, my, inBeam ? m.r * 1.2 : m.r * 0.85, 0, TAU);
+      ctx.fillStyle = inBeam ? "rgba(255, 252, 244, " + a.toFixed(3) + ")" : rgba(colors.ink, a);
       ctx.fill();
     }
   }
 
   // ---------- frame loop ----------
   function drawFrame(now, moving) {
-    pointerCur.x = lerp(pointerCur.x, pointerTarget.x, moving ? 0.06 : 1);
-    pointerCur.y = lerp(pointerCur.y, pointerTarget.y, moving ? 0.06 : 1);
+    pointerCur.x = lerp(pointerCur.x, pointerTarget.x, moving ? 0.055 : 1);
+    pointerCur.y = lerp(pointerCur.y, pointerTarget.y, moving ? 0.055 : 1);
     var px = pointerCur.x;
     var py = pointerCur.y;
 
@@ -738,16 +1337,15 @@
     ctx.fillStyle = colors.bg;
     ctx.fillRect(0, 0, W, H);
 
-    // Subtle heavy-inertia camera parallax on static concrete structure using slight overscan scale
     ctx.save();
-    ctx.translate(W * 0.5 - px * 8, H * 0.5 - py * 5);
-    ctx.scale(1.03, 1.03);
+    ctx.translate(W * 0.5 - px * 7, H * 0.5 - py * 4.5);
+    ctx.scale(1.028, 1.028);
     ctx.drawImage(staticLayer, -W * 0.5, -H * 0.5, W, H);
     ctx.restore();
 
-    drawLightShafts(now, px, py);
-    drawBeaconAndReflections(now, px, py);
-    drawMotes(now, moving, px, py);
+    drawVolumetricAtmosphere(now, px, py);
+    drawSanctuaryReflection(now, px, py);
+    drawDustMotes(now, moving, px, py);
   }
 
   function loop(now) {
@@ -818,18 +1416,15 @@
       document.documentElement.style.setProperty("--bg", colors.bg);
       renderStatic();
       syncMotion();
-      if (!running && !document.hidden) drawFrame(0, false);
+      if (!running) drawFrame(0, false);
     } else if (data.type === "pointer" && !isPaused()) {
-      var nx = ((Number(data.x) || 0) / Math.max(1, W) - 0.5) * 2;
-      var ny = ((Number(data.y) || 0) / Math.max(1, H) - 0.5) * 2;
-      pointerTarget.x = clamp(nx, -1, 1);
-      pointerTarget.y = clamp(ny, -1, 1);
+      pointerTarget.x = clamp(((Number(data.x) || 0) / Math.max(1, W) - 0.5) * 2, -1, 1);
+      pointerTarget.y = clamp(((Number(data.y) || 0) / Math.max(1, H) - 0.5) * 2, -1, 1);
     }
   });
 
   document.documentElement.style.setProperty("--bg", colors.bg);
   resize();
-  syncMotion();
 })();
 </script>
 </body>
