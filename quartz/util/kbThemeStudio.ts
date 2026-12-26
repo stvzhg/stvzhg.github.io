@@ -1166,15 +1166,18 @@ export function initKbThemeStudio(): void {
     }
     for (const btn of document.getElementsByClassName("themestudio")) {
       btn.addEventListener("click", onToggle)
-      window.addCleanup(() => btn.removeEventListener("click", onToggle))
+      if (typeof window.addCleanup === "function") {
+        window.addCleanup(() => btn.removeEventListener("click", onToggle))
+      }
     }
     if (drawerOpen) renderDrawer()
   }
 
   document.addEventListener("nav", bindToolbarButtons)
 
-  // Initial sync on boot
+  // Initial sync on boot (toolbar listeners are attached on the initial "nav" event
+  // dispatched by spa.inline.ts after window.addCleanup is initialized)
   applyKbThemeCssVars(state, mode)
   syncBackgroundIframe()
-  bindToolbarButtons()
+  updateToolbarIndicators()
 }
