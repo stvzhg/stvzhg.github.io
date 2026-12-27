@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Pixel Harbor Background</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #0d1324;
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+  }
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<script>
+(() => {
+  const cfg = /*GA_CONFIG*/{"bg":"#0d1324","ink":"#f0e7d8","accent":"#ffbe55","accent2":"#47c7d6","warn":"#ff785a","muted":"#6c7d9b","respectReducedMotion":true}/*END_GA_CONFIG*/;
+
+  const canvas = document.getElementById("c");
+  const ctx = canvas.getContext("2d", { alpha: false });
+  const W = 320;
+  const H = 180;
+  const buf = document.createElement("canvas");
+  buf.width = W;
+  buf.height = H;
+  const b = buf.getContext("2d", { alpha: false });
+  b.imageSmoothingEnabled = false;
+
+  const staticBuf = document.createElement("canvas");
+  staticBuf.width = W;
+  staticBuf.height = H;
+  const sb = staticBuf.getContext("2d", { alpha: false });
+  sb.imageSmoothingEnabled = false;
+
+  let vw = 0, vh = 0, dpr = 1;
+  let px = 0.5, py = 0.5, tpx = 0.5, tpy = 0.5;
+  let paused = false;
+  let lastFrame = 0;
+  const FRAME_MS = 1000 / 30;
+  const mq = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  function hexToRgb(h) {
+    let s = String(h || "#0d1324").replace("#", "").trim();
+    if (s.length === 3) s = s[0]+s[0]+s[1]+s[1]+s[2]+s[2];
+    const n = parseInt(s.slice(0, 6), 16) || 0;
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  function rgbStr(c, a) {
+    return a === undefined ? `rgb(${c[0]|0},${c[1]|0},${c[2]|0})` : `rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a})`;
+  }
+  function mix(a, c2, t) {
+    return [a[0] + (c2[0] - a[0]) * t, a[1] + (c2[1] - a[1]) * t, a[2] + (c2[2] - a[2]) * t];
+  }
+  function isLightMode() {
+    const [r, g, bl] = hexToRgb(cfg.bg);
+    return (0.299 * r + 0.587 * g + 0.114 * bl) > 135;
+  }
+
+  let palette = {};
+  function computePalette() {
+    const light = isLightMode();
+    const bg = hexToRgb(cfg.bg);
+    const acc = hexToRgb(cfg.accent);
+    const acc2 = hexToRgb(cfg.accent2);
+    const warn = hexToRgb(cfg.warn);
+    if (light) {
+      palette = {
+        light: true,
+        sky: ["#82b4d9", "#9cc5e0", "#c8d5dc", "#f3cfa6", "#f9c58e", "#ffda9e"],
+        seaTop: "#497ea6",
+        seaMid: "#39678d",
+        seaDeep: "#2c5273",
+        cloud: "#fff4e4",
+        cloudShade: "#e3c5af",
+        hillFar: "#6c7f99",
+        cliffDark: "#384354",
+        cliffMid: "#4d596b",
+        cliffTop: "#5a7c58",
+        towerBody: "#f5eee3",
+        towerStripe: "#c94c3c",
+        towerShade: "#d4c8ba",
+        roof: "#8f3730",
+        cottageWall: "#ebd8c0",
+        cottageRoof: "#7a3e38",
+        windowGlow: "#fff3a6",
+        beam: "rgba(255, 241, 178, 0.24)",
+        beamCore: "rgba(255, 250, 214, 0.42)",
+        star: "#fffaf0",
+        sun: "#fff7cc",
+        sunHalo: "rgba(255, 220, 148, 0.4)",
+        shimmer: "#ffe6a8",
+        shimmer2: "#b4e6f2"
+      };
+    } else {
+      palette = {
+        light: false,
+        sky: [
+          rgbStr(mix(bg, [10, 15, 32], 0.4)),
+          rgbStr(mix(bg, [18, 28, 56], 0.5)),
+          rgbStr(mix(bg, [28, 44, 78], 0.55)),
+          rgbStr(mix(bg, acc2, 0.18)),
+          rgbStr(mix(bg, acc, 0.14)),
+          rgbStr(mix(bg, warn, 0.12))
+        ],
+        seaTop: "#142a46",
+        seaMid: "#0e2038",
+        seaDeep: "#091529",
+        cloud: "#293c5e",
+        cloudShade: "#1b2a46",
+        hillFar: "#17243d",
+        cliffDark: "#0b111f",
+        cliffMid: "#182236",
+        cliffTop: "#1f3538",
+        towerBody: "#d8dce6",
+        towerStripe: "#c2443c",
+        towerShade: "#99a4bd",
+        roof: "#6e2a2c",
+        cottageWall: "#706878",
+        cottageRoof: "#3b2c3b",
+        windowGlow: "#ffd46b",
+        beam: "rgba(255, 214, 118, 0.20)",
+        beamCore: "rgba(255, 236, 170, 0.38)",
+        star: "#e8f4ff",
+        sun: "#fff6cf",
+        sunHalo: "rgba(255, 224, 150, 0.22)",
+        shimmer: "#ffcf70",
+        shimmer2: "#5fd6e4"
+      };
+    }
+  }
+
+  // Deterministic pixel stars & clouds
+  const stars = [];
+  for (let i = 0; i < 65; i++) {
+    stars.push({
+      x: (i * 53 + 17) % W,
+      y: (i * 29 + 7) % 88,
+      p: (i * 1.37) % 6.28,
+      big: i % 9 === 0
+    });
+  }
+  const clouds = [
+    { x: 26, y: 24, w: 46, h: 10, sp: 1.4 },
+    { x: 138, y: 16, w: 62, h: 12, sp: 1.0 },
+    { x: 246, y: 34, w: 42, h: 9, sp: 1.7 },
+    { x: 84, y: 48, w: 34, h: 7, sp: 0.8 }
+  ];
+  const gulls = [
+    { x: 70, y: 52, sp: 7, ph: 0 },
+    { x: 92, y: 45, sp: 6.2, ph: 1.5 },
+    { x: 190, y: 60, sp: 8, ph: 3.1 }
+  ];
+
+  function drawStaticLayer() {
+    const p = palette;
+    const horizon = 112;
+    const bands = p.sky.length;
+    const bandH = Math.ceil(horizon / bands);
+    for (let i = 0; i < bands; i++) {
+      sb.fillStyle = p.sky[i];
+      sb.fillRect(0, i * bandH, W, bandH + 1);
+      // 1px pixel dither transition
+      if (i < bands - 1) {
+        sb.fillStyle = p.sky[i + 1];
+        const dy = (i + 1) * bandH - 2;
+        for (let x = 0; x < W; x += 2) {
+          sb.fillRect(x, dy, 1, 1);
+          sb.fillRect(x + 1, dy + 1, 1, 1);
+        }
+      }
+    }
+
+    // Far coastal headland silhouette
+    sb.fillStyle = p.hillFar;
+    for (let x = 0; x < 145; x++) {
+      const h = Math.max(0, Math.floor(Math.sin(x / 46) * 14 + Math.cos(x / 19) * 4 + 6));
+      sb.fillRect(x, horizon - h, 1, h);
+    }
+
+    // Sea base gradient bands
+    sb.fillStyle = p.seaTop;
+    sb.fillRect(0, horizon, W, 20);
+    sb.fillStyle = p.seaMid;
+    sb.fillRect(0, horizon + 20, W, 24);
+    sb.fillStyle = p.seaDeep;
+    sb.fillRect(0, horizon + 44, W, H - (horizon + 44));
+    // Sea dither lines
+    sb.fillStyle = p.seaMid;
+    for (let x = 0; x < W; x += 2) sb.fillRect(x, horizon + 19, 1, 1);
+    sb.fillStyle = p.seaDeep;
+    for (let x = 0; x < W; x += 2) sb.fillRect(x + 1, horizon + 43, 1, 1);
+  }
+
+  function drawPixelCloud(x, y, w, h) {
+    const p = palette;
+    const ix = Math.floor(x);
+    const iy = Math.floor(y);
+    b.fillStyle = p.cloudShade;
+    b.fillRect(ix + 2, iy + 2, w - 4, h - 1);
+    b.fillRect(ix, iy + 4, w, h - 3);
+    b.fillStyle = p.cloud;
+    b.fillRect(ix + 4, iy, w - 10, h - 2);
+    b.fillRect(ix + 1, iy + 2, w - 3, h - 3);
+    b.fillRect(ix + Math.floor(w * 0.25), iy - 3, Math.floor(w * 0.36), 4);
+  }
+
+  function drawHarborPeninsula(ox, oy, t) {
+    const p = palette;
+    const hx = 198 + ox;
+    const hy = 112 + oy;
+
+    // Rocky headland
+    b.fillStyle = p.cliffDark;
+    b.fillRect(hx - 18, hy - 8, 150, 32);
+    b.fillRect(hx - 26, hy - 2, 160, 26);
+    b.fillRect(hx - 34, hy + 5, 170, 20);
+    b.fillStyle = p.cliffMid;
+    b.fillRect(hx - 14, hy - 10, 140, 14);
+    b.fillRect(hx - 22, hy - 4, 150, 8);
+    // Grass cap
+    b.fillStyle = p.cliffTop;
+    b.fillRect(hx - 12, hy - 12, 132, 4);
+    b.fillRect(hx - 4, hy - 14, 110, 3);
+
+    // Wooden pier jutting left into harbor
+    b.fillStyle = p.cliffDark;
+    b.fillRect(hx - 62, hy + 4, 42, 3);
+    for (let px0 = hx - 60; px0 <= hx - 24; px0 += 9) {
+      b.fillRect(px0, hy + 7, 2, 11);
+    }
+    // Pier lantern post
+    b.fillStyle = p.cliffDark;
+    b.fillRect(hx - 58, hy - 6, 2, 10);
+    b.fillRect(hx - 59, hy - 7, 4, 2);
+    b.fillStyle = p.windowGlow;
+    b.fillRect(hx - 58, hy - 5, 2, 2);
+
+    // Bobbing harbor rowboat
+    const bob = Math.round(Math.sin(t * 2.2) * 1);
+    const bx = hx - 92;
+    const by = hy + 13 + bob;
+    b.fillStyle = p.cliffDark;
+    b.fillRect(bx, by, 20, 3);
+    b.fillRect(bx + 2, by + 3, 16, 2);
+    b.fillStyle = p.towerStripe;
+    b.fillRect(bx + 2, by + 1, 16, 1);
+    // Mast & tiny lantern
+    b.fillStyle = p.cliffMid;
+    b.fillRect(bx + 9, by - 11, 1, 11);
+    b.fillStyle = p.windowGlow;
+    b.fillRect(bx + 10, by - 8, 2, 2);
+
+    // Keeper's cottage
+    const cx = hx + 46;
+    const cy = hy - 28;
+    b.fillStyle = p.cottageWall;
+    b.fillRect(cx, cy + 7, 28, 12);
+    b.fillStyle = p.cottageRoof;
+    b.fillRect(cx - 2, cy + 5, 32, 3);
+    b.fillRect(cx + 1, cy + 2, 26, 3);
+    b.fillRect(cx + 4, cy, 20, 2);
+    // Chimney + gentle pixel smoke
+    b.fillStyle = p.cliffMid;
+    b.fillRect(cx + 21, cy - 4, 4, 7);
+    const smk = Math.floor(t * 4) % 12;
+    b.fillStyle = p.light ? "rgba(255,250,242,0.55)" : "rgba(180,200,228,0.35)";
+    b.fillRect(cx + 22 + Math.floor(smk / 4), cy - 7 - smk, 3, 2);
+    b.fillRect(cx + 24 + Math.floor(((smk + 6) % 12) / 3), cy - 8 - ((smk + 6) % 12), 2, 2);
+    // Warm cottage windows
+    b.fillStyle = p.windowGlow;
+    b.fillRect(cx + 4, cy + 10, 5, 5);
+    b.fillRect(cx + 18, cy + 10, 5, 5);
+    b.fillStyle = p.cottageRoof;
+    b.fillRect(cx + 6, cy + 10, 1, 5);
+    b.fillRect(cx + 20, cy + 10, 1, 5);
+
+    // Lighthouse tower
+    const lx = hx + 16;
+    const ly = hy - 56;
+    b.fillStyle = p.towerBody;
+    b.fillRect(lx + 1, ly + 10, 14, 34);
+    b.fillRect(lx, ly + 28, 16, 16);
+    // Right shade
+    b.fillStyle = p.towerShade;
+    b.fillRect(lx + 11, ly + 10, 4, 34);
+    b.fillRect(lx + 12, ly + 28, 4, 16);
+    // Red stripes
+    b.fillStyle = p.towerStripe;
+    b.fillRect(lx + 1, ly + 16, 14, 6);
+    b.fillRect(lx, ly + 30, 16, 6);
+    // Gallery deck & lantern room
+    b.fillStyle = p.cliffDark;
+    b.fillRect(lx - 2, ly + 9, 20, 2);
+    b.fillStyle = p.windowGlow;
+    b.fillRect(lx + 3, ly + 2, 10, 7);
+    // Lantern roof cap
+    b.fillStyle = p.roof;
+    b.fillRect(lx + 1, ly, 14, 2);
+    b.fillRect(lx + 4, ly - 3, 8, 3);
+    b.fillRect(lx + 7, ly - 6, 2, 3);
+    // Tower window
+    b.fillStyle = p.windowGlow;
+    b.fillRect(lx + 7, ly + 24, 2, 3);
+
+    return { lampX: lx + 8, lampY: ly + 5, pierX: hx - 57, boatX: bx + 11 };
+  }
+
+  function render(t) {
+    const p = palette;
+    b.drawImage(staticBuf, 0, 0);
+
+    const ox = Math.round((px - 0.5) * -10);
+    const oy = Math.round((py - 0.5) * -4);
+
+    // Stars (night) or warm sun (light)
+    if (!p.light) {
+      for (let i = 0; i < stars.length; i++) {
+        const s = stars[i];
+        const tw = Math.sin(t * 2.4 + s.p);
+        if (tw > -0.35) {
+          b.fillStyle = tw > 0.65 ? "#ffffff" : p.star;
+          const sx = (s.x + Math.round(ox * 0.25) + W) % W;
+          b.fillRect(sx, s.y, s.big && tw > 0.4 ? 2 : 1, 1);
+          if (s.big && tw > 0.7) b.fillRect(sx, s.y - 1, 1, 3);
+        }
+      }
+      // Crescent moon
+      const mx = 68 + Math.round(ox * 0.35);
+      const my = 32 + Math.round(oy * 0.35);
+      b.fillStyle = p.sunHalo;
+      b.fillRect(mx - 10, my - 10, 20, 20);
+      b.fillStyle = p.sun;
+      b.fillRect(mx - 6, my - 6, 12, 12);
+      b.fillRect(mx - 7, my - 4, 14, 8);
+      b.fillRect(mx - 4, my - 7, 8, 14);
+      // Crescent cutout
+      b.fillStyle = p.sky[1];
+      b.fillRect(mx - 2, my - 6, 9, 10);
+      b.fillRect(mx, my - 7, 7, 9);
+    } else {
+      // Warm coastal sunset sun
+      const mx = 74 + Math.round(ox * 0.35);
+      const my = 76 + Math.round(oy * 0.35);
+      b.fillStyle = p.sunHalo;
+      b.fillRect(mx - 17, my - 17, 34, 34);
+      b.fillStyle = p.sun;
+      b.fillRect(mx - 11, my - 11, 22, 22);
+      b.fillRect(mx - 13, my - 8, 26, 16);
+      b.fillRect(mx - 8, my - 13, 16, 26);
+    }
+
+    // Drifting pixel clouds
+    for (let i = 0; i < clouds.length; i++) {
+      const c = clouds[i];
+      const cx = ((c.x + t * c.sp + ox * 0.4) % (W + 80)) - 40;
+      drawPixelCloud(cx, c.y + Math.round(oy * 0.25), c.w, c.h);
+    }
+
+    // Animated water shimmer & reflections
+    const horizon = 112;
+    const moonX = (p.light ? 74 : 68) + Math.round(ox * 0.35);
+    for (let y = horizon + 2; y < H; y += 3) {
+      const row = (y - horizon);
+      const sway = Math.sin(t * 2.5 + row * 0.42) * (2 + row * 0.08);
+      const span = Math.max(4, Math.floor(24 - row * 0.22 + Math.sin(t * 3 + row) * 3));
+      b.fillStyle = p.shimmer;
+      b.fillRect(Math.round(moonX - span / 2 + sway), y, span, 1);
+
+      // Ambient ocean wave crests
+      const wx = Math.floor((row * 37 + t * (9 + (row % 5) * 2)) % W);
+      b.fillStyle = p.shimmer2;
+      b.fillRect(wx, y + 1, 6 + (row % 7), 1);
+      b.fillRect((wx + 152) % W, y + 1, 4 + (row % 5), 1);
+    }
+
+    // Lighthouse & harbor foreground
+    const pts = drawHarborPeninsula(ox, oy, t);
+
+    // Sweeping lighthouse beam (pixelated cone)
+    const sweep = Math.sin(t * 0.85);
+    const angle = -2.85 + sweep * 0.32;
+    const beamLen = 220;
+    const dx = Math.cos(angle);
+    const dy = Math.sin(angle);
+    const nx = -dy;
+    const ny = dx;
+
+    b.fillStyle = p.beam;
+    b.beginPath();
+    b.moveTo(pts.lampX, pts.lampY);
+    b.lineTo(pts.lampX + dx * beamLen + nx * 24, pts.lampY + dy * beamLen + ny * 24);
+    b.lineTo(pts.lampX + dx * beamLen - nx * 24, pts.lampY + dy * beamLen - ny * 24);
+    b.closePath();
+    b.fill();
+
+    b.fillStyle = p.beamCore;
+    b.beginPath();
+    b.moveTo(pts.lampX, pts.lampY);
+    b.lineTo(pts.lampX + dx * (beamLen * 0.72) + nx * 8, pts.lampY + dy * (beamLen * 0.72) + ny * 8);
+    b.lineTo(pts.lampX + dx * (beamLen * 0.72) - nx * 8, pts.lampY + dy * (beamLen * 0.72) - ny * 8);
+    b.closePath();
+    b.fill();
+
+    // Pier & boat lantern water sparkles
+    b.fillStyle = p.shimmer;
+    for (let k = 0; k < 5; k++) {
+      const sy = horizon + 12 + k * 4;
+      const sx = pts.pierX + Math.round(Math.sin(t * 4 + k) * 2);
+      b.fillRect(sx - 2, sy, 4, 1);
+      b.fillRect(pts.boatX - 2 + Math.round(Math.cos(t * 3.5 + k) * 2), sy + 9, 4, 1);
+    }
+
+    // Pixel seagulls
+    b.fillStyle = p.light ? "#2a394e" : "#7e95b8";
+    for (let i = 0; i < gulls.length; i++) {
+      const g = gulls[i];
+      const gx = Math.floor((g.x + t * g.sp) % (W + 20)) - 10;
+      const flap = Math.sin(t * 6 + g.ph) > 0 ? 1 : -1;
+      const gy = Math.floor(g.y + Math.sin(t * 1.4 + g.ph) * 2);
+      b.fillRect(gx, gy, 2, 1);
+      b.fillRect(gx - 2, gy + flap, 2, 1);
+      b.fillRect(gx + 2, gy + flap, 2, 1);
+    }
+
+    // Blit crisp nearest-neighbor to display canvas
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(buf, 0, 0, W, H, 0, 0, vw, vh);
+  }
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    vw = Math.max(1, Math.floor(window.innerWidth * dpr));
+    vh = Math.max(1, Math.floor(window.innerHeight * dpr));
+    canvas.width = vw;
+    canvas.height = vh;
+    render(performance.now() * 0.001);
+  }
+
+  function isReducedMotion() {
+    return Boolean(cfg.respectReducedMotion && mq && mq.matches);
+  }
+
+  function loop(now) {
+    requestAnimationFrame(loop);
+    if (paused) return;
+    if (isReducedMotion()) return;
+    if (now - lastFrame < FRAME_MS) return;
+    lastFrame = now;
+    px += (tpx - px) * 0.08;
+    py += (tpy - py) * 0.08;
+    render(now * 0.001);
+  }
+
+  window.addEventListener("resize", resize);
+  document.addEventListener("visibilitychange", () => { paused = document.hidden; });
+  window.addEventListener("message", (ev) => {
+    const d = ev && ev.data;
+    if (!d || typeof d !== "object") return;
+    if (d.type === "ga-theme-update" && d.theme) {
+      Object.assign(cfg, d.theme);
+      computePalette();
+      drawStaticLayer();
+      render(performance.now() * 0.001);
+    } else if (d.type === "pointer" && typeof d.x === "number" && typeof d.y === "number") {
+      tpx = Math.max(0, Math.min(1, d.x));
+      tpy = Math.max(0, Math.min(1, d.y));
+    }
+  });
+
+  computePalette();
+  drawStaticLayer();
+  resize();
+  if (!isReducedMotion()) requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

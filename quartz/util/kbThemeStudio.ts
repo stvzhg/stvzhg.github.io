@@ -82,6 +82,7 @@ export function initKbThemeStudio(): void {
   let customBgs: KbCustomBackground[] = loadKbCustomBackgrounds()
   let mode: KbColorMode = getActiveColorMode()
   let activeTab: StudioTab = "presets"
+  let filterQuery = ""
   let drawerOpen = false
   let editorOpen = false
   let editingId: string | null = null
@@ -585,61 +586,92 @@ export function initKbThemeStudio(): void {
     modeSection.appendChild(modeToggle)
     container.appendChild(modeSection)
 
-    // Preset Grid
+    // Preset Grid with quick search
     const presetSection = el("div", "kb-ts-section")
-    presetSection.appendChild(el("div", "kb-ts-section-title", zh ? "主题预设" : "Theme Presets"))
+    presetSection.appendChild(
+      el(
+        "div",
+        "kb-ts-section-title",
+        zh
+          ? `主题预设（${KB_THEME_PRESETS.length}）`
+          : `Theme Presets (${KB_THEME_PRESETS.length})`,
+      ),
+    )
+    const searchInput = document.createElement("input")
+    searchInput.type = "search"
+    searchInput.className = "kb-ts-text-input"
+    searchInput.value = filterQuery
+    searchInput.placeholder = zh ? "搜索主题名称..." : "Filter themes..."
+    presetSection.appendChild(searchInput)
+
     const grid = el("div", "kb-ts-preset-grid")
+    const renderPresetCards = () => {
+      grid.textContent = ""
+      const q = filterQuery.trim().toLowerCase()
+      const list = q
+        ? KB_THEME_PRESETS.filter(
+            (p) =>
+              p.name.toLowerCase().includes(q) ||
+              p.nameZh.toLowerCase().includes(q) ||
+              p.id.toLowerCase().includes(q),
+          )
+        : KB_THEME_PRESETS
+      for (const preset of list) {
+        const isSelected = preset.id === state.presetId
+        const pv = preset.variants[preset.defaultMode]
+        const card = el("button", `kb-ts-preset-card${isSelected ? " is-active" : ""}`)
+        card.type = "button"
 
-    for (const preset of KB_THEME_PRESETS) {
-      const isSelected = preset.id === state.presetId
-      const pv = preset.variants[preset.defaultMode]
-      const card = el("button", `kb-ts-preset-card${isSelected ? " is-active" : ""}`)
-      card.type = "button"
-
-      const swatches = el("div", "kb-ts-swatches")
-      for (const hex of [pv.colors.pageBg, pv.colors.light, pv.colors.accentPrimary]) {
-        const dot = el("span", "kb-ts-swatch")
-        dot.style.backgroundColor = hex
-        swatches.appendChild(dot)
-      }
-      card.appendChild(swatches)
-
-      const meta = el("div", "kb-ts-preset-meta")
-      meta.appendChild(
-        el(
-          "div",
-          "kb-ts-preset-name",
-          zh ? preset.nameZh : `${preset.name}${preset.nameZh ? ` · ${preset.nameZh}` : ""}`,
-        ),
-      )
-      meta.appendChild(el("div", "kb-ts-preset-desc", zh ? preset.taglineZh : preset.tagline))
-      card.appendChild(meta)
-
-      card.addEventListener("click", () => {
-        const v = preset.variants[preset.defaultMode]
-        state = {
-          ...state,
-          presetId: preset.id,
-          customAccent: "",
-          backgroundType: preset.defaultBackgroundId ? "builtin" : "none",
-          backgroundId: preset.defaultBackgroundId,
-          cardOpacity: v.surface.cardOpacity,
-          cardBlurPx: v.surface.cardBlurPx,
-          cardRadiusPx: v.surface.cardRadiusPx,
-          iframeOpacity: v.background.iframeOpacity,
-          overlayOpacity: v.background.overlayOpacity,
+        const swatches = el("div", "kb-ts-swatches")
+        for (const hex of [pv.colors.pageBg, pv.colors.light, pv.colors.accentPrimary]) {
+          const dot = el("span", "kb-ts-swatch")
+          dot.style.backgroundColor = hex
+          swatches.appendChild(dot)
         }
-        setStatus(
-          zh
-            ? `已切换至「${preset.nameZh}」。`
-            : `Switched to ${preset.name} (${preset.defaultMode}).`,
-        )
-        applyState({ modeOverride: preset.defaultMode, emitThemeChange: true })
-        renderDrawer()
-      })
+        card.appendChild(swatches)
 
-      grid.appendChild(card)
+        const meta = el("div", "kb-ts-preset-meta")
+        meta.appendChild(
+          el(
+            "div",
+            "kb-ts-preset-name",
+            zh ? preset.nameZh : `${preset.name}${preset.nameZh ? ` · ${preset.nameZh}` : ""}`,
+          ),
+        )
+        meta.appendChild(el("div", "kb-ts-preset-desc", zh ? preset.taglineZh : preset.tagline))
+        card.appendChild(meta)
+
+        card.addEventListener("click", () => {
+          const v = preset.variants[preset.defaultMode]
+          state = {
+            ...state,
+            presetId: preset.id,
+            customAccent: "",
+            backgroundType: preset.defaultBackgroundId ? "builtin" : "none",
+            backgroundId: preset.defaultBackgroundId,
+            cardOpacity: v.surface.cardOpacity,
+            cardBlurPx: v.surface.cardBlurPx,
+            cardRadiusPx: v.surface.cardRadiusPx,
+            iframeOpacity: v.background.iframeOpacity,
+            overlayOpacity: v.background.overlayOpacity,
+          }
+          setStatus(
+            zh
+              ? `已切换至「${preset.nameZh}」。`
+              : `Switched to ${preset.name} (${preset.defaultMode}).`,
+          )
+          applyState({ modeOverride: preset.defaultMode, emitThemeChange: true })
+          renderDrawer()
+        })
+
+        grid.appendChild(card)
+      }
     }
+    searchInput.addEventListener("input", () => {
+      filterQuery = searchInput.value
+      renderPresetCards()
+    })
+    renderPresetCards()
     presetSection.appendChild(grid)
     container.appendChild(presetSection)
 

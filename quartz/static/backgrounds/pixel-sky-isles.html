@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Pixel Sky Isles Background</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #13112a;
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+  }
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<script>
+(() => {
+  const cfg = /*GA_CONFIG*/{"bg":"#13112a","ink":"#f1f4ff","accent":"#7ef2b6","accent2":"#b388ff","warn":"#ffd166","muted":"#7f89b8","respectReducedMotion":true}/*END_GA_CONFIG*/;
+
+  const canvas = document.getElementById("c");
+  const ctx = canvas.getContext("2d", { alpha: false });
+  const W = 320;
+  const H = 180;
+  const buf = document.createElement("canvas");
+  buf.width = W;
+  buf.height = H;
+  const b = buf.getContext("2d", { alpha: false });
+  b.imageSmoothingEnabled = false;
+
+  const staticBuf = document.createElement("canvas");
+  staticBuf.width = W;
+  staticBuf.height = H;
+  const sb = staticBuf.getContext("2d", { alpha: false });
+  sb.imageSmoothingEnabled = false;
+
+  let vw = 0, vh = 0, dpr = 1;
+  let px = 0.5, py = 0.5, tpx = 0.5, tpy = 0.5;
+  let paused = false;
+  let lastFrame = 0;
+  const FRAME_MS = 1000 / 30;
+  const mq = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  function hexToRgb(h) {
+    let s = String(h || "#13112a").replace("#", "").trim();
+    if (s.length === 3) s = s[0]+s[0]+s[1]+s[1]+s[2]+s[2];
+    const n = parseInt(s.slice(0, 6), 16) || 0;
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  function isLightMode() {
+    const [r, g, bl] = hexToRgb(cfg.bg);
+    return (0.299 * r + 0.587 * g + 0.114 * bl) > 135;
+  }
+
+  let pal = {};
+  function computePalette() {
+    if (isLightMode()) {
+      pal = {
+        light: true,
+        sky: ["#3d92e3", "#56aaf0", "#76c2f7", "#9dd8fc", "#c8ecff", "#e8f8ff"],
+        cloudTop: "#ffffff",
+        cloudMid: "#e2f1ff",
+        cloudShade: "#b4d2ec",
+        grassTop: "#5cd16b",
+        grassMid: "#3aa655",
+        dirtLight: "#a97349",
+        dirtDark: "#76492d",
+        rockDeep: "#523326",
+        water: "#5ce1ff",
+        waterFoam: "#eefcff",
+        treeLeaf: "#2f8f4e",
+        treeHi: "#6de384",
+        trunk: "#6a4229",
+        crystal: "#6bf7ff",
+        crystalHi: "#e8ffff",
+        shrine: "#eae3d2",
+        bird: "#ffffff"
+      };
+    } else {
+      pal = {
+        light: false,
+        sky: ["#0c0a1f", "#141133", "#1e1a4a", "#2b2460", "#382f73", "#493e86"],
+        cloudTop: "#544c8c",
+        cloudMid: "#3c356e",
+        cloudShade: "#26214d",
+        grassTop: "#36b88e",
+        grassMid: "#22806b",
+        dirtLight: "#55415e",
+        dirtDark: "#382942",
+        rockDeep: "#24192e",
+        water: "#5fe8ff",
+        waterFoam: "#d4fbff",
+        treeLeaf: "#1f6b63",
+        treeHi: "#56e6b8",
+        trunk: "#3c2838",
+        crystal: "#c78cff",
+        crystalHi: "#f4e6ff",
+        shrine: "#9b97b8",
+        bird: "#b5f8e2"
+      };
+    }
+  }
+
+  const stars = [];
+  for (let i = 0; i < 60; i++) {
+    stars.push({ x: (i * 67 + 13) % W, y: (i * 31 + 5) % 130, p: i * 0.9 });
+  }
+  const clouds = [
+    { x: 10, y: 124, w: 72, h: 16, sp: 2.2 },
+    { x: 112, y: 142, w: 94, h: 18, sp: 1.6 },
+    { x: 224, y: 130, w: 80, h: 15, sp: 2.6 },
+    { x: 48, y: 26, w: 46, h: 10, sp: 1.3 },
+    { x: 218, y: 18, w: 54, h: 11, sp: 1.1 }
+  ];
+  const birds = [
+    { x: 30, y: 42, sp: 10, ph: 0 },
+    { x: 42, y: 46, sp: 10, ph: 1.2 },
+    { x: 180, y: 34, sp: 8.5, ph: 2.4 }
+  ];
+
+  function drawStaticLayer() {
+    const bands = pal.sky.length;
+    const bh = Math.ceil(H / bands);
+    for (let i = 0; i < bands; i++) {
+      sb.fillStyle = pal.sky[i];
+      sb.fillRect(0, i * bh, W, bh + 1);
+      if (i < bands - 1) {
+        sb.fillStyle = pal.sky[i + 1];
+        const dy = (i + 1) * bh - 2;
+        for (let x = 0; x < W; x += 2) {
+          sb.fillRect(x, dy, 1, 1);
+          sb.fillRect(x + 1, dy + 1, 1, 1);
+        }
+      }
+    }
+  }
+
+  function drawCloud(x, y, w, h) {
+    const ix = Math.floor(x), iy = Math.floor(y);
+    b.fillStyle = pal.cloudShade;
+    b.fillRect(ix + 2, iy + 5, w - 4, h - 4);
+    b.fillStyle = pal.cloudMid;
+    b.fillRect(ix, iy + 3, w, h - 4);
+    b.fillStyle = pal.cloudTop;
+    b.fillRect(ix + 5, iy, w - 10, h - 5);
+    b.fillRect(ix + Math.floor(w * 0.22), iy - 4, Math.floor(w * 0.34), 6);
+    b.fillRect(ix + Math.floor(w * 0.56), iy - 2, Math.floor(w * 0.22), 4);
+  }
+
+  function drawTree(x, y, scale) {
+    b.fillStyle = pal.trunk;
+    b.fillRect(x, y - 6 * scale, 2 * scale, 7 * scale);
+    b.fillStyle = pal.treeLeaf;
+    b.fillRect(x - 4 * scale, y - 13 * scale, 10 * scale, 8 * scale);
+    b.fillRect(x - 2 * scale, y - 16 * scale, 6 * scale, 4 * scale);
+    b.fillStyle = pal.treeHi;
+    b.fillRect(x - 3 * scale, y - 14 * scale, 5 * scale, 3 * scale);
+    b.fillRect(x - 1 * scale, y - 16 * scale, 3 * scale, 2 * scale);
+  }
+
+  function drawCrystal(x, y, t) {
+    const pulse = Math.sin(t * 3 + x * 0.1) > 0;
+    b.fillStyle = pal.crystal;
+    b.fillRect(x, y - 9, 4, 9);
+    b.fillRect(x + 1, y - 12, 2, 3);
+    b.fillStyle = pal.crystalHi;
+    b.fillRect(x + 1, y - 10, 1, 6);
+    if (pulse) {
+      b.fillRect(x - 1, y - 6, 1, 1);
+      b.fillRect(x + 4, y - 9, 1, 1);
+    }
+  }
+
+  function drawIsland(cx, cy, w, depth, hasWaterfall, hasShrine, t) {
+    const x0 = Math.round(cx - w / 2);
+    const y0 = Math.round(cy);
+
+    // Tapered rocky underside
+    for (let dy = 0; dy < depth; dy++) {
+      const frac = dy / depth;
+      const inset = Math.floor(frac * frac * (w * 0.44) + Math.sin(dy * 0.9 + cx) * 1.5);
+      const rw = Math.max(4, w - inset * 2);
+      b.fillStyle = dy > depth * 0.62 ? pal.rockDeep : (dy % 3 === 0 ? pal.dirtDark : pal.dirtLight);
+      b.fillRect(x0 + inset, y0 + 5 + dy, rw, 1);
+      // Shaded right edge
+      b.fillStyle = pal.rockDeep;
+      b.fillRect(x0 + inset + Math.floor(rw * 0.72), y0 + 5 + dy, Math.ceil(rw * 0.28), 1);
+    }
+
+    // Hanging pixel vines
+    b.fillStyle = pal.grassMid;
+    b.fillRect(x0 + 6, y0 + 5, 1, 12);
+    b.fillRect(x0 + w - 9, y0 + 5, 1, 15);
+    b.fillRect(x0 + Math.floor(w * 0.35), y0 + 5, 1, 9);
+
+    // Lush grass top
+    b.fillStyle = pal.grassMid;
+    b.fillRect(x0 - 1, y0 + 2, w + 2, 4);
+    b.fillStyle = pal.grassTop;
+    b.fillRect(x0, y0, w, 3);
+    // Overhanging grass tufts
+    for (let gx = x0 + 2; gx < x0 + w - 2; gx += 6) {
+      b.fillRect(gx, y0 + 4, 2, 2);
+    }
+
+    // Waterfall cascading into the cloud sea
+    if (hasWaterfall) {
+      const wx = x0 + Math.floor(w * 0.54);
+      const wfLen = H - y0 + 6;
+      b.fillStyle = pal.water;
+      b.fillRect(wx, y0 + 2, 7, wfLen);
+      // Animated pixel foam streaks
+      b.fillStyle = pal.waterFoam;
+      const off = Math.floor(t * 28) % 10;
+      for (let fy = y0 + 2 + off; fy < H; fy += 10) {
+        b.fillRect(wx + 1, fy, 2, 4);
+        b.fillRect(wx + 4, fy + 4, 2, 3);
+      }
+      // Lip splash
+      b.fillRect(wx - 1, y0 + 1, 9, 2);
+    }
+
+    // Stone shrine or trees + crystals
+    if (hasShrine) {
+      b.fillStyle = pal.shrine;
+      b.fillRect(cx - 10, y0 - 14, 3, 14);
+      b.fillRect(cx + 7, y0 - 14, 3, 14);
+      b.fillRect(cx - 13, y0 - 17, 26, 3);
+      b.fillRect(cx - 9, y0 - 19, 18, 2);
+      drawCrystal(cx - 2, y0, t);
+      drawTree(x0 + 14, y0, 1);
+      drawTree(x0 + w - 16, y0, 1);
+    } else {
+      drawTree(cx - 6, y0, 1);
+      drawCrystal(cx + 7, y0, t);
+    }
+  }
+
+  function render(t) {
+    b.drawImage(staticBuf, 0, 0);
+    const ox = Math.round((px - 0.5) * -12);
+    const oy = Math.round((py - 0.5) * -6);
+
+    // Stars or glowing sky motes
+    if (!pal.light) {
+      for (let i = 0; i < stars.length; i++) {
+        const s = stars[i];
+        const tw = Math.sin(t * 2.2 + s.p);
+        if (tw > -0.2) {
+          b.fillStyle = tw > 0.65 ? "#ffffff" : "#b9c4ff";
+          b.fillRect((s.x + Math.round(ox * 0.2) + W) % W, s.y, 1, 1);
+        }
+      }
+      // Soft twin moons
+      b.fillStyle = "rgba(195, 170, 255, 0.24)";
+      b.fillRect(246 + Math.round(ox * 0.25), 18, 22, 22);
+      b.fillStyle = "#efe8ff";
+      b.fillRect(250 + Math.round(ox * 0.25), 22, 14, 14);
+      b.fillStyle = "#d5c7ff";
+      b.fillRect(256 + Math.round(ox * 0.25), 25, 4, 4);
+    } else {
+      // Bright sun high right
+      const sx = 258 + Math.round(ox * 0.25);
+      b.fillStyle = "rgba(255, 252, 214, 0.35)";
+      b.fillRect(sx - 12, 14, 24, 24);
+      b.fillStyle = "#fffde0";
+      b.fillRect(sx - 7, 19, 14, 14);
+    }
+
+    // Back clouds
+    for (let i = 3; i < clouds.length; i++) {
+      const c = clouds[i];
+      const cx = ((c.x + t * c.sp + ox * 0.3) % (W + 90)) - 45;
+      drawCloud(cx, c.y, c.w, c.h);
+    }
+
+    // Floating Islands (3 depths with gentle vertical bob)
+    const bob1 = Math.sin(t * 1.1) * 2.5;
+    const bob2 = Math.sin(t * 1.3 + 2.1) * 2.0;
+    const bob3 = Math.sin(t * 0.9 + 4.0) * 3.0;
+
+    drawIsland(64 + Math.round(ox * 0.55), 88 + Math.round(oy * 0.45 + bob2), 54, 24, true, false, t);
+    drawIsland(254 + Math.round(ox * 0.65), 76 + Math.round(oy * 0.5 + bob3), 50, 22, false, false, t);
+    drawIsland(160 + ox, 98 + oy + bob1, 98, 38, true, true, t);
+
+    // Floating tiny companion rocks
+    b.fillStyle = pal.dirtLight;
+    b.fillRect(102 + ox, Math.round(112 + bob2), 8, 5);
+    b.fillStyle = pal.grassTop;
+    b.fillRect(102 + ox, Math.round(111 + bob2), 8, 2);
+
+    b.fillStyle = pal.dirtLight;
+    b.fillRect(216 + ox, Math.round(104 + bob3), 7, 5);
+    b.fillStyle = pal.grassTop;
+    b.fillRect(216 + ox, Math.round(103 + bob3), 7, 2);
+
+    // Rising luminous firefly/aether motes
+    for (let i = 0; i < 16; i++) {
+      const mx = Math.floor((i * 23 + Math.sin(t + i) * 8 + ox * 0.8 + W) % W);
+      const my = Math.floor((170 - ((t * (7 + (i % 4) * 2) + i * 19) % 155)));
+      b.fillStyle = i % 2 === 0 ? pal.crystalHi : pal.waterFoam;
+      b.fillRect(mx, my, 1, 1);
+    }
+
+    // Foreground cloud sea
+    for (let i = 0; i < 3; i++) {
+      const c = clouds[i];
+      const cx = ((c.x + t * c.sp + ox * 0.8) % (W + 110)) - 55;
+      drawCloud(cx, c.y + Math.round(oy * 0.5), c.w, c.h);
+    }
+
+    // Flying pixel birds
+    b.fillStyle = pal.bird;
+    for (let i = 0; i < birds.length; i++) {
+      const bd = birds[i];
+      const bx = Math.floor((bd.x + t * bd.sp) % (W + 24)) - 12;
+      const by = Math.floor(bd.y + Math.sin(t * 2 + bd.ph) * 2);
+      const wing = Math.sin(t * 8 + bd.ph) > 0 ? -1 : 1;
+      b.fillRect(bx, by, 2, 1);
+      b.fillRect(bx - 1, by + wing, 1, 1);
+      b.fillRect(bx + 2, by + wing, 1, 1);
+    }
+
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(buf, 0, 0, W, H, 0, 0, vw, vh);
+  }
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    vw = Math.max(1, Math.floor(window.innerWidth * dpr));
+    vh = Math.max(1, Math.floor(window.innerHeight * dpr));
+    canvas.width = vw;
+    canvas.height = vh;
+    render(performance.now() * 0.001);
+  }
+
+  function isReducedMotion() {
+    return Boolean(cfg.respectReducedMotion && mq && mq.matches);
+  }
+
+  function loop(now) {
+    requestAnimationFrame(loop);
+    if (paused) return;
+    if (isReducedMotion()) return;
+    if (now - lastFrame < FRAME_MS) return;
+    lastFrame = now;
+    px += (tpx - px) * 0.08;
+    py += (tpy - py) * 0.08;
+    render(now * 0.001);
+  }
+
+  window.addEventListener("resize", resize);
+  document.addEventListener("visibilitychange", () => { paused = document.hidden; });
+  window.addEventListener("message", (ev) => {
+    const d = ev && ev.data;
+    if (!d || typeof d !== "object") return;
+    if (d.type === "ga-theme-update" && d.theme) {
+      Object.assign(cfg, d.theme);
+      computePalette();
+      drawStaticLayer();
+      render(performance.now() * 0.001);
+    } else if (d.type === "pointer" && typeof d.x === "number" && typeof d.y === "number") {
+      tpx = Math.max(0, Math.min(1, d.x));
+      tpy = Math.max(0, Math.min(1, d.y));
+    }
+  });
+
+  computePalette();
+  drawStaticLayer();
+  resize();
+  if (!isReducedMotion()) requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

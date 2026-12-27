@@ -1,3 +1,5 @@
+import vaultThemesJson from "./kbVaultThemes.json"
+
 export type KbColorMode = "light" | "dark"
 export type KbBackgroundSourceType = "none" | "builtin" | "custom"
 
@@ -210,6 +212,25 @@ function mapVaultVariant(raw: RawVaultVariant): KbThemeVariant {
   }
 }
 
+interface RawVaultThemeEntry {
+  id: string
+  name: string
+  nameZh: string
+  tagline: string
+  defaultMode: KbColorMode
+  fonts: {
+    header: string
+    body: string
+    code: string
+  }
+  variants: {
+    dark: RawVaultVariant
+    light: RawVaultVariant
+  }
+}
+
+const IMPORTED_VAULT_THEMES = vaultThemesJson as RawVaultThemeEntry[]
+
 export const KB_BUILTIN_BACKGROUNDS: KbBuiltinBackgroundMeta[] = [
   {
     id: "concrete-core",
@@ -268,6 +289,13 @@ export const KB_BUILTIN_BACKGROUNDS: KbBuiltinBackgroundMeta[] = [
     summary: "Calm drifting pastel & azure orbs with gentle pointer parallax.",
     summaryZh: "柔和漂浮的蔚蓝光球与轻量指针视差。",
   },
+  ...IMPORTED_VAULT_THEMES.map((t) => ({
+    id: t.id,
+    name: t.name,
+    nameZh: t.nameZh,
+    summary: t.tagline,
+    summaryZh: t.tagline,
+  })),
 ]
 
 export const KB_THEME_PRESETS: KbThemePreset[] = [
@@ -897,6 +925,20 @@ export const KB_THEME_PRESETS: KbThemePreset[] = [
       }),
     },
   },
+  ...IMPORTED_VAULT_THEMES.map((t) => ({
+    id: t.id,
+    name: t.name,
+    nameZh: t.nameZh,
+    tagline: t.tagline,
+    taglineZh: t.tagline,
+    defaultMode: t.defaultMode,
+    defaultBackgroundId: t.id,
+    fonts: t.fonts,
+    variants: {
+      dark: mapVaultVariant(t.variants.dark),
+      light: mapVaultVariant(t.variants.light),
+    },
+  })),
 ]
 
 export const DEFAULT_KB_THEME_STATE: KbUserThemeState = {

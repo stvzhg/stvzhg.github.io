@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Pixel Alley Background</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #141020;
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+  }
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<script>
+(() => {
+  const cfg = /*GA_CONFIG*/{"bg":"#141020","ink":"#f5e9ea","accent":"#ff6b8b","accent2":"#4ce2d2","warn":"#ffb85c","muted":"#857898","respectReducedMotion":true}/*END_GA_CONFIG*/;
+
+  const canvas = document.getElementById("c");
+  const ctx = canvas.getContext("2d", { alpha: false });
+  const W = 320;
+  const H = 180;
+  const buf = document.createElement("canvas");
+  buf.width = W;
+  buf.height = H;
+  const b = buf.getContext("2d", { alpha: false });
+  b.imageSmoothingEnabled = false;
+
+  const staticBuf = document.createElement("canvas");
+  staticBuf.width = W;
+  staticBuf.height = H;
+  const sb = staticBuf.getContext("2d", { alpha: false });
+  sb.imageSmoothingEnabled = false;
+
+  let vw = 0, vh = 0, dpr = 1;
+  let px = 0.5, py = 0.5, tpx = 0.5, tpy = 0.5;
+  let paused = false;
+  let lastFrame = 0;
+  const FRAME_MS = 1000 / 30;
+  const mq = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  function hexToRgb(h) {
+    let s = String(h || "#141020").replace("#", "").trim();
+    if (s.length === 3) s = s[0]+s[0]+s[1]+s[1]+s[2]+s[2];
+    const n = parseInt(s.slice(0, 6), 16) || 0;
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  function isLightMode() {
+    const [r, g, bl] = hexToRgb(cfg.bg);
+    return (0.299 * r + 0.587 * g + 0.114 * bl) > 135;
+  }
+
+  let pal = {};
+  function computePalette() {
+    if (isLightMode()) {
+      pal = {
+        light: true,
+        sky: ["#8ea7c4", "#a9bdd4", "#c9d4df", "#e6d8d2"],
+        wallDark: "#4e4452",
+        wallMid: "#6c5d6b",
+        wallLight: "#8a7882",
+        roof: "#342e3b",
+        wood: "#593e36",
+        torii: "#d44b45",
+        toriiShade: "#9e312f",
+        road: "#575264",
+        roadWet: "#75728a",
+        puddle: "#9cb5cf",
+        lantern1: "#ff8c6b",
+        lantern2: "#ffd670",
+        lantern3: "#75f0e2",
+        lanternCore: "#fffbe6",
+        wisteria1: "#b884e6",
+        wisteria2: "#d8b4f8",
+        rain: "rgba(230, 244, 255, 0.55)",
+        windowGlow: "#ffe8a6",
+        signCyan: "#5ee8dc"
+      };
+    } else {
+      pal = {
+        light: false,
+        sky: ["#0c0917", "#141026", "#1e1838", "#2a204a"],
+        wallDark: "#120f1e",
+        wallMid: "#1e1a2e",
+        wallLight: "#2c2640",
+        roof: "#0d0a16",
+        wood: "#2a1c24",
+        torii: "#b8363c",
+        toriiShade: "#751e28",
+        road: "#151324",
+        roadWet: "#222038",
+        puddle: "#2e2d4f",
+        lantern1: "#ff5c7c",
+        lantern2: "#ffbe55",
+        lantern3: "#48e5d5",
+        lanternCore: "#fff7db",
+        wisteria1: "#8b52c7",
+        wisteria2: "#c28cf5",
+        rain: "rgba(166, 210, 255, 0.42)",
+        windowGlow: "#ffcf73",
+        signCyan: "#48e5d5"
+      };
+    }
+  }
+
+  const rain = [];
+  for (let i = 0; i < 84; i++) {
+    rain.push({
+      x: (i * 41 + 11) % W,
+      y: (i * 23 + 7) % H,
+      len: 5 + (i % 5),
+      sp: 70 + (i % 5) * 14
+    });
+  }
+  const lanterns = [
+    { x: 64, y: 58, col: 1, ph: 0.2 },
+    { x: 96, y: 66, col: 2, ph: 1.4 },
+    { x: 126, y: 74, col: 1, ph: 2.5 },
+    { x: 194, y: 74, col: 2, ph: 0.8 },
+    { x: 224, y: 66, col: 3, ph: 1.9 },
+    { x: 256, y: 58, col: 1, ph: 3.1 }
+  ];
+
+  function drawStaticLayer() {
+    const horizon = 122;
+    const bh = Math.ceil(horizon / pal.sky.length);
+    for (let i = 0; i < pal.sky.length; i++) {
+      sb.fillStyle = pal.sky[i];
+      sb.fillRect(0, i * bh, W, bh + 1);
+    }
+
+    // Wet cobblestone alley floor
+    sb.fillStyle = pal.road;
+    sb.fillRect(0, horizon, W, H - horizon);
+    sb.fillStyle = pal.roadWet;
+    for (let y = horizon + 4; y < H; y += 6) {
+      for (let x = ((y % 12) * 3); x < W; x += 18) {
+        sb.fillRect(x, y, 10, 2);
+      }
+    }
+    // Center puddle corridor
+    sb.fillStyle = pal.puddle;
+    sb.fillRect(118, horizon + 6, 84, H - horizon - 6);
+    sb.fillRect(102, horizon + 20, 116, H - horizon - 20);
+  }
+
+  function drawAlleyArchitecture(ox, oy, t) {
+    const horizon = 122;
+
+    // Distant Torii gate at alley vanishing point
+    const tx = 160 + Math.round(ox * 0.45);
+    const ty = 78 + Math.round(oy * 0.35);
+    b.fillStyle = pal.toriiShade;
+    b.fillRect(tx - 24, ty, 4, 44);
+    b.fillRect(tx + 20, ty, 4, 44);
+    b.fillStyle = pal.torii;
+    b.fillRect(tx - 23, ty, 3, 44);
+    b.fillRect(tx + 20, ty, 3, 44);
+    b.fillRect(tx - 32, ty - 4, 64, 5);
+    b.fillRect(tx - 26, ty + 6, 52, 3);
+    b.fillStyle = pal.roof;
+    b.fillRect(tx - 34, ty - 6, 68, 2);
+
+    // Left machiya townhouses
+    const lx = ox;
+    b.fillStyle = pal.wallDark;
+    b.fillRect(lx - 10, 18, 92, 128);
+    b.fillStyle = pal.wallMid;
+    b.fillRect(lx + 72, 34, 40, 102);
+    b.fillStyle = pal.wallLight;
+    b.fillRect(lx + 108, 52, 22, 76);
+
+    // Left eaves & tiled roofs
+    b.fillStyle = pal.roof;
+    b.fillRect(lx - 10, 48, 98, 6);
+    b.fillRect(lx + 72, 66, 44, 5);
+    b.fillRect(lx - 10, 96, 94, 5);
+
+    // Left glowing shoji windows & shop awning
+    b.fillStyle = pal.windowGlow;
+    b.fillRect(lx + 16, 62, 26, 20);
+    b.fillRect(lx + 50, 62, 18, 20);
+    b.fillRect(lx + 82, 76, 18, 16);
+    // Shoji lattice bars
+    b.fillStyle = pal.wood;
+    for (let x = lx + 16; x <= lx + 42; x += 6) b.fillRect(x, 62, 1, 20);
+    for (let y = 62; y <= 82; y += 5) b.fillRect(lx + 16, y, 26, 1);
+    // Ground floor warm ramen stall doorway
+    b.fillStyle = pal.windowGlow;
+    b.fillRect(lx + 24, 106, 36, 26);
+    b.fillStyle = pal.torii;
+    b.fillRect(lx + 24, 106, 11, 10);
+    b.fillRect(lx + 37, 106, 11, 10);
+    b.fillRect(lx + 50, 106, 10, 10);
+
+    // Right machiya townhouses
+    const rx = ox;
+    b.fillStyle = pal.wallDark;
+    b.fillRect(rx + 238, 18, 92, 128);
+    b.fillStyle = pal.wallMid;
+    b.fillRect(rx + 208, 34, 34, 102);
+    b.fillStyle = pal.wallLight;
+    b.fillRect(rx + 190, 52, 20, 76);
+
+    // Right eaves
+    b.fillStyle = pal.roof;
+    b.fillRect(rx + 232, 48, 98, 6);
+    b.fillRect(rx + 204, 66, 36, 5);
+    b.fillRect(rx + 234, 96, 94, 5);
+
+    // Right vertical glowing cyan neon/shop sign
+    const blink = Math.sin(t * 5.2) > -0.82;
+    b.fillStyle = pal.roof;
+    b.fillRect(rx + 224, 42, 12, 34);
+    if (blink) {
+      b.fillStyle = pal.signCyan;
+      b.fillRect(rx + 226, 44, 8, 30);
+      b.fillStyle = pal.roof;
+      b.fillRect(rx + 228, 48, 4, 2);
+      b.fillRect(rx + 227, 55, 6, 2);
+      b.fillRect(rx + 228, 63, 4, 2);
+    }
+
+    // Right glowing warm windows
+    b.fillStyle = pal.windowGlow;
+    b.fillRect(rx + 252, 62, 24, 20);
+    b.fillRect(rx + 252, 106, 34, 24);
+    b.fillStyle = pal.wood;
+    for (let x = rx + 252; x <= rx + 276; x += 6) b.fillRect(x, 62, 1, 20);
+    for (let y = 62; y <= 82; y += 5) b.fillRect(rx + 252, y, 24, 1);
+
+    // Overhead power/lantern cables
+    b.fillStyle = pal.roof;
+    for (let x = 50; x <= 270; x += 2) {
+      const sag = Math.round(Math.sin(((x - 50) / 220) * Math.PI) * 14);
+      b.fillRect(x + ox, 32 + sag, 2, 1);
+      b.fillRect(x + ox, 44 + Math.round(sag * 1.2), 2, 1);
+    }
+
+    // Hanging wisteria clusters top-left & top-right
+    for (let i = 0; i < 9; i++) {
+      const wx = (i < 5 ? 10 + i * 18 : 228 + (i - 5) * 18) + ox;
+      const sway = Math.round(Math.sin(t * 1.6 + i) * 1.3);
+      const len = 18 + (i % 3) * 8;
+      for (let dy = 0; dy < len; dy += 3) {
+        b.fillStyle = dy % 6 === 0 ? pal.wisteria2 : pal.wisteria1;
+        const w = Math.max(2, 7 - Math.floor(dy / 5));
+        b.fillRect(wx + sway, dy, w, 3);
+      }
+    }
+
+    // Swaying glowing paper lanterns + wet street reflections
+    for (let i = 0; i < lanterns.length; i++) {
+      const l = lanterns[i];
+      const sway = Math.round(Math.sin(t * 2.0 + l.ph) * 2);
+      const lx0 = l.x + ox + sway;
+      const ly0 = l.y + Math.round(oy * 0.4);
+      const col = l.col === 1 ? pal.lantern1 : (l.col === 2 ? pal.lantern2 : pal.lantern3);
+
+      // Halo glow
+      b.fillStyle = pal.light ? "rgba(255,220,160,0.18)" : "rgba(255,140,120,0.16)";
+      b.fillRect(lx0 - 5, ly0 - 3, 16, 16);
+
+      // Lantern body
+      b.fillStyle = pal.roof;
+      b.fillRect(lx0 + 2, ly0 - 4, 2, 4);
+      b.fillRect(lx0 + 1, ly0, 4, 1);
+      b.fillRect(lx0 + 1, ly0 + 9, 4, 1);
+      b.fillStyle = col;
+      b.fillRect(lx0, ly0 + 1, 6, 8);
+      b.fillStyle = pal.lanternCore;
+      b.fillRect(lx0 + 2, ly0 + 2, 2, 6);
+
+      // Puddle shimmer reflection below
+      b.fillStyle = col;
+      const rx0 = Math.round(160 + (lx0 - 160) * 0.72);
+      for (let ry = horizon + 8; ry < H - 4; ry += 5) {
+        const j = Math.round(Math.sin(t * 4 + ry * 0.5 + i) * 2);
+        b.fillRect(rx0 - 3 + j, ry, 7, 1);
+      }
+    }
+
+    // Diagonal pixel rain + puddle splash rings
+    b.fillStyle = pal.rain;
+    for (let i = 0; i < rain.length; i++) {
+      const r = rain[i];
+      const ry = (r.y + t * r.sp) % H;
+      const rx1 = (r.x - ry * 0.16 + W * 2) % W;
+      for (let k = 0; k < r.len; k++) {
+        b.fillRect(Math.floor(rx1 - k * 0.16), Math.floor(ry + k), 1, 1);
+      }
+    }
+    // Puddle splash ripples
+    for (let i = 0; i < 6; i++) {
+      const phase = (t * 2.2 + i * 0.73) % 1;
+      const sx = 114 + ((i * 39) % 92) + Math.round(ox * 0.6);
+      const sy = horizon + 12 + ((i * 17) % 40);
+      const rad = Math.floor(phase * 6);
+      b.fillStyle = pal.lanternCore;
+      if (phase < 0.7) {
+        b.fillRect(sx - rad, sy, 1, 1);
+        b.fillRect(sx + rad, sy, 1, 1);
+        if (rad > 1) {
+          b.fillRect(sx - Math.floor(rad / 2), sy - 1, rad, 1);
+          b.fillRect(sx - Math.floor(rad / 2), sy + 1, rad, 1);
+        }
+      }
+    }
+  }
+
+  function render(t) {
+    b.drawImage(staticBuf, 0, 0);
+    const ox = Math.round((px - 0.5) * -10);
+    const oy = Math.round((py - 0.5) * -5);
+    drawAlleyArchitecture(ox, oy, t);
+
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(buf, 0, 0, W, H, 0, 0, vw, vh);
+  }
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    vw = Math.max(1, Math.floor(window.innerWidth * dpr));
+    vh = Math.max(1, Math.floor(window.innerHeight * dpr));
+    canvas.width = vw;
+    canvas.height = vh;
+    render(performance.now() * 0.001);
+  }
+
+  function isReducedMotion() {
+    return Boolean(cfg.respectReducedMotion && mq && mq.matches);
+  }
+
+  function loop(now) {
+    requestAnimationFrame(loop);
+    if (paused) return;
+    if (isReducedMotion()) return;
+    if (now - lastFrame < FRAME_MS) return;
+    lastFrame = now;
+    px += (tpx - px) * 0.08;
+    py += (tpy - py) * 0.08;
+    render(now * 0.001);
+  }
+
+  window.addEventListener("resize", resize);
+  document.addEventListener("visibilitychange", () => { paused = document.hidden; });
+  window.addEventListener("message", (ev) => {
+    const d = ev && ev.data;
+    if (!d || typeof d !== "object") return;
+    if (d.type === "ga-theme-update" && d.theme) {
+      Object.assign(cfg, d.theme);
+      computePalette();
+      drawStaticLayer();
+      render(performance.now() * 0.001);
+    } else if (d.type === "pointer" && typeof d.x === "number" && typeof d.y === "number") {
+      tpx = Math.max(0, Math.min(1, d.x));
+      tpy = Math.max(0, Math.min(1, d.y));
+    }
+  });
+
+  computePalette();
+  drawStaticLayer();
+  resize();
+  if (!isReducedMotion()) requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

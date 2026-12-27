@@ -1,0 +1,1040 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vapor Plaza (蒸汽波广场) - Animated Background</title>
+<!--
+  Vapor Plaza (蒸汽波广场) animated background — Mallsoft Colonnade & VHS Sunset Edition.
+  Visual anchors synthesized from classic Vaporwave & Mallsoft references:
+  - 1-point perspective glossy checkerboard marble floor receding toward a pastel horizon.
+  - True multi-plane depth occlusion & parallax: offscreen background layer (sky, mountains,
+    checkerboard floor), dynamic midground (stars, drifting pastel clouds, sliced sunset sun,
+    floating chromatic neon prism), offscreen foreground colonnade (mallsoft atrium cornice &
+    3 pairs of fluted marble columns), and dynamic foreground (swaying palm fronds, vapor
+    sparkles, slow VHS tracking shimmer, subtle CRT scanlines & corner camcorder OSD).
+  - Luminous sliced retro sunset disk & prism stay brighter than the sky in both Dark
+    ("Midnight Plaza") and Light ("Pastel Atrium") modes with zero polarity inversion.
+
+  - Fully self-contained: zero external URLs, scripts, fonts, images, or network/storage APIs.
+  - Safe for <iframe sandbox="allow-scripts" referrerpolicy="no-referrer">.
+  - Supports GA_CONFIG initial palette injection, live `ga-theme-update`, and `pointer` messages.
+  - Respects `prefers-reduced-motion` and tab visibility (renders a complete static frame when paused).
+-->
+<style>
+  :root { --bg: #140B24; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: var(--bg); }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+</style>
+</head>
+<body>
+<canvas id="vapor" aria-hidden="true"></canvas>
+<script>
+(function () {
+  "use strict";
+
+  var CONFIG = /*GA_CONFIG*/{"bg":"#140B24","ink":"#FBF4FF","accent":"#FF71CE","accent2":"#01CDFE","warn":"#FFCE73","muted":"#9B7BB8","respectReducedMotion":true}/*END_GA_CONFIG*/;
+
+  var canvas = document.getElementById("vapor");
+  var ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  var FRAME_MS = 1000 / 30;
+  var TAU = Math.PI * 2;
+
+  var colors = {
+    bg: CONFIG.bg || "#140B24",
+    ink: CONFIG.ink || "#FBF4FF",
+    accent: CONFIG.accent || "#FF71CE",
+    accent2: CONFIG.accent2 || "#01CDFE",
+    warn: CONFIG.warn || "#FFCE73",
+    muted: CONFIG.muted || "#9B7BB8"
+  };
+  var respectReduced = CONFIG.respectReducedMotion !== false;
+  var reduceQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+
+  // ---------- utilities ----------
+  function clamp(v, lo, hi) {
+    return Math.max(lo, Math.min(hi, v));
+  }
+
+  function lerp(a, b, t) {
+    return a + (b - a) * t;
+  }
+
+  function hexToRgb(hex) {
+    var h = String(hex || "").replace("#", "");
+    if (h.length === 3 || h.length === 4) {
+      h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+    }
+    var n = parseInt(h.slice(0, 6), 16);
+    if (isNaN(n)) return [180, 120, 210];
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+
+  var rgbCache = {};
+  function rgba(hex, a) {
+    var c = rgbCache[hex] || (rgbCache[hex] = hexToRgb(hex));
+    return "rgba(" + c[0] + "," + c[1] + "," + c[2] + "," + clamp(a, 0, 1).toFixed(3) + ")";
+  }
+
+  function mixRgb(hexA, hexB, t) {
+    var a = hexToRgb(hexA);
+    var b = hexToRgb(hexB);
+    var k = clamp(t, 0, 1);
+    return [
+      Math.round(a[0] + (b[0] - a[0]) * k),
+      Math.round(a[1] + (b[1] - a[1]) * k),
+      Math.round(a[2] + (b[2] - a[2]) * k)
+    ];
+  }
+
+  function mixHexStr(hexA, hexB, t) {
+    var m = mixRgb(hexA, hexB, t);
+    return "rgb(" + m[0] + "," + m[1] + "," + m[2] + ")";
+  }
+
+  function mixRgba(hexA, hexB, t, alpha) {
+    var m = mixRgb(hexA, hexB, t);
+    return "rgba(" + m[0] + "," + m[1] + "," + m[2] + "," + clamp(alpha, 0, 1).toFixed(3) + ")";
+  }
+
+  function isDark(hex) {
+    var c = hexToRgb(hex);
+    return (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) / 255 < 0.48;
+  }
+
+  function mulberry32(seed) {
+    return function () {
+      seed |= 0;
+      seed = (seed + 0x6D2B79F5) | 0;
+      var t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  // ---------- scene state ----------
+  var W = 1, H = 1, DPR = 1;
+  var darkMode = true;
+  var horizonY = 0.54;
+  var vpX = 0.5;
+  var FOCAL = 2.6;
+
+  // Offscreen static caches for zero per-frame static geometry cost + clean 3D occlusion
+  var staticLayer = document.createElement("canvas");
+  var sctx = staticLayer.getContext("2d");
+  var fgLayer = document.createElement("canvas");
+  var fctx = fgLayer.getContext("2d");
+  var postLayer = document.createElement("canvas");
+  var pctx = postLayer.getContext("2d");
+  var grainTile = null;
+
+  var stars = [];
+  var sparkles = [];
+  var clouds = [];
+  var pointerTarget = { x: 0, y: 0 };
+  var pointerCur = { x: 0, y: 0 };
+  var running = false, rafId = 0, lastDraw = 0;
+
+  // ---------- pre-baked marble + VHS analog grain tile ----------
+  function ensureGrainTile() {
+    if (grainTile) return grainTile;
+    var S = 256;
+    var tc = document.createElement("canvas");
+    tc.width = S;
+    tc.height = S;
+    var tctx = tc.getContext("2d");
+    if (!tctx) return null;
+
+    var img = tctx.createImageData(S, S);
+    var d = img.data;
+    var rand = mulberry32(19890914);
+
+    for (var y = 0; y < S; y++) {
+      var scan = (y % 3 === 0) ? -14 : 6;
+      for (var x = 0; x < S; x++) {
+        var n = (rand() - 0.5) * 44;
+        var vein = Math.sin((x * 0.045 + y * 0.025) + Math.sin(y * 0.06) * 2.2) * 14;
+        var v = clamp(128 + n + vein + scan, 0, 255);
+        var idx = (y * S + x) * 4;
+        d[idx] = v;
+        d[idx + 1] = clamp(v - 3, 0, 255);
+        d[idx + 2] = clamp(v + 6, 0, 255);
+        d[idx + 3] = 28;
+      }
+    }
+    tctx.putImageData(img, 0, 0);
+    grainTile = tc;
+    return grainTile;
+  }
+
+  function buildScene() {
+    var rand = mulberry32(19920822);
+    stars = [];
+    var starCount = Math.max(36, Math.min(84, Math.round((W * H) / 22000)));
+    for (var i = 0; i < starCount; i++) {
+      stars.push({
+        x: rand() * W,
+        y: rand() * (H * horizonY * 0.84),
+        r: 0.7 + rand() * 1.6,
+        phase: rand() * TAU,
+        speed: 0.0012 + rand() * 0.0022,
+        diamond: rand() < 0.28,
+        tint: rand() < 0.5 ? 0 : 1
+      });
+    }
+
+    sparkles = [];
+    for (var s = 0; s < 32; s++) {
+      sparkles.push({
+        x: rand() * W,
+        y: rand() * H,
+        r: 1.0 + rand() * 2.0,
+        vx: (rand() - 0.5) * 0.14,
+        vy: -0.06 - rand() * 0.16,
+        phase: rand() * TAU,
+        isCyan: s % 2 === 0
+      });
+    }
+
+    clouds = [];
+    for (var c = 0; c < 6; c++) {
+      clouds.push({
+        x: (c / 6) * W + rand() * 140,
+        y: H * (0.14 + rand() * 0.24),
+        w: Math.max(140, W * (0.16 + rand() * 0.14)),
+        h: Math.max(20, H * (0.025 + rand() * 0.025)),
+        speed: 0.07 + rand() * 0.09,
+        alpha: 0.22 + rand() * 0.22
+      });
+    }
+  }
+
+  // ---------- 3D floor projection helper ----------
+  function floorProj(gx, gz, px, py) {
+    var hy = H * horizonY + py * 14;
+    var cx = W * vpX + px * 24;
+    var s = FOCAL / (FOCAL + gz);
+    var sx = cx + gx * (W * 0.135) * s;
+    var sy = hy + (H - hy) * s * 1.04;
+    return [sx, sy, s];
+  }
+
+  // ---------- draw classical fluted marble column ----------
+  function drawMarbleColumn(c, xCenter, topY, botY, radius, sideSign, depthFade) {
+    var colH = botY - topY;
+    if (colH < 24 || radius < 4) return;
+
+    var baseH = Math.max(10, radius * 0.65);
+    var capH = Math.max(10, radius * 0.72);
+    var shaftTop = topY + capH;
+    var shaftBot = botY - baseH;
+    var r = radius;
+
+    // 1. Soft floor reflection below pedestal
+    var reflGrad = c.createLinearGradient(0, botY, 0, botY + colH * 0.26);
+    reflGrad.addColorStop(0, mixRgba(colors.accent, colors.accent2, sideSign > 0 ? 0.25 : 0.75, (darkMode ? 0.20 : 0.16) * depthFade));
+    reflGrad.addColorStop(1, "rgba(0,0,0,0)");
+    c.fillStyle = reflGrad;
+    c.fillRect(xCenter - r * 1.25, botY, r * 2.5, colH * 0.26);
+
+    // 2. Column cylindrical shaft gradient (dual-tone vaporwave neon rim lighting: pink inward, cyan outward)
+    var shaftGrad = c.createLinearGradient(xCenter - r, 0, xCenter + r, 0);
+    if (darkMode) {
+      var darkCore = mixHexStr(colors.bg, "#2A1B47", 0.55);
+      var midMarble = mixHexStr("#4E356E", colors.muted, 0.35);
+      var pinkRim = mixHexStr("#FFB3E6", colors.accent, 0.55);
+      var cyanRim = mixHexStr("#8CEEFF", colors.accent2, 0.55);
+      if (sideSign < 0) {
+        shaftGrad.addColorStop(0, cyanRim);
+        shaftGrad.addColorStop(0.18, midMarble);
+        shaftGrad.addColorStop(0.55, darkCore);
+        shaftGrad.addColorStop(0.84, mixHexStr(midMarble, colors.accent, 0.40));
+        shaftGrad.addColorStop(1, pinkRim);
+      } else {
+        shaftGrad.addColorStop(0, pinkRim);
+        shaftGrad.addColorStop(0.16, mixHexStr(midMarble, colors.accent, 0.40));
+        shaftGrad.addColorStop(0.45, darkCore);
+        shaftGrad.addColorStop(0.82, midMarble);
+        shaftGrad.addColorStop(1, cyanRim);
+      }
+    } else {
+      var ivoryHi = "#FFFDFB";
+      var ivoryMid = "#EFE4F4";
+      var ivoryShad = "#C8B3D6";
+      var lightPinkRim = mixHexStr("#FFF0FA", colors.accent, 0.35);
+      var lightCyanRim = mixHexStr("#E6FAFF", colors.accent2, 0.35);
+      if (sideSign < 0) {
+        shaftGrad.addColorStop(0, lightCyanRim);
+        shaftGrad.addColorStop(0.22, ivoryHi);
+        shaftGrad.addColorStop(0.62, ivoryMid);
+        shaftGrad.addColorStop(0.86, ivoryShad);
+        shaftGrad.addColorStop(1, lightPinkRim);
+      } else {
+        shaftGrad.addColorStop(0, lightPinkRim);
+        shaftGrad.addColorStop(0.14, ivoryShad);
+        shaftGrad.addColorStop(0.38, ivoryMid);
+        shaftGrad.addColorStop(0.78, ivoryHi);
+        shaftGrad.addColorStop(1, lightCyanRim);
+      }
+    }
+
+    c.save();
+    c.globalAlpha = clamp(depthFade, 0.25, 1);
+
+    // Shaft body
+    c.fillStyle = shaftGrad;
+    c.fillRect(xCenter - r, shaftTop, r * 2, shaftBot - shaftTop);
+
+    // Classical vertical flutes
+    var flutes = 5;
+    for (var f = 1; f < flutes; f++) {
+      var fx = lerp(xCenter - r * 0.78, xCenter + r * 0.78, f / flutes);
+      c.strokeStyle = darkMode ? "rgba(12, 4, 24, 0.36)" : "rgba(92, 60, 122, 0.16)";
+      c.lineWidth = Math.max(0.8, r * 0.06);
+      c.beginPath();
+      c.moveTo(fx, shaftTop + 2);
+      c.lineTo(fx, shaftBot - 2);
+      c.stroke();
+
+      c.strokeStyle = darkMode ? "rgba(255, 224, 248, 0.18)" : "rgba(255, 255, 255, 0.65)";
+      c.lineWidth = Math.max(0.6, r * 0.04);
+      c.beginPath();
+      c.moveTo(fx + Math.max(1, r * 0.06), shaftTop + 2);
+      c.lineTo(fx + Math.max(1, r * 0.06), shaftBot - 2);
+      c.stroke();
+    }
+
+    // Capital (abacus + echinus + Ionic volute accents)
+    var capCol = darkMode ? mixHexStr("#362054", colors.accent, 0.22) : "#F9F1FC";
+    var capEdge = darkMode ? rgba(colors.accent, 0.65) : rgba(colors.accent2, 0.45);
+    c.fillStyle = capCol;
+    c.fillRect(xCenter - r * 1.38, topY, r * 2.76, capH * 0.46);
+    c.fillRect(xCenter - r * 1.16, topY + capH * 0.46, r * 2.32, capH * 0.54);
+    c.strokeStyle = capEdge;
+    c.lineWidth = 1;
+    c.strokeRect(xCenter - r * 1.38, topY, r * 2.76, capH * 0.46);
+
+    // Ionic scroll circles on outer capital
+    var volR = Math.max(2.5, r * 0.24);
+    c.beginPath();
+    c.arc(xCenter - r * 1.15, topY + capH * 0.68, volR, 0, TAU);
+    c.arc(xCenter + r * 1.15, topY + capH * 0.68, volR, 0, TAU);
+    c.fillStyle = darkMode ? mixHexStr("#4C2B73", colors.accent2, 0.25) : "#F2E6F7";
+    c.fill();
+    c.strokeStyle = darkMode ? rgba(colors.accent2, 0.55) : rgba(colors.muted, 0.45);
+    c.lineWidth = 0.9;
+    c.stroke();
+
+    // Base plinth & torus molding
+    c.fillStyle = darkMode ? mixHexStr("#271540", colors.accent2, 0.16) : "#F5EAF8";
+    c.fillRect(xCenter - r * 1.22, shaftBot, r * 2.44, baseH * 0.42);
+    c.fillRect(xCenter - r * 1.42, shaftBot + baseH * 0.42, r * 2.84, baseH * 0.58);
+    c.strokeStyle = darkMode ? rgba(colors.accent, 0.35) : rgba(colors.muted, 0.35);
+    c.lineWidth = 0.9;
+    c.beginPath();
+    c.moveTo(xCenter - r * 1.42, botY);
+    c.lineTo(xCenter + r * 1.42, botY);
+    c.stroke();
+
+    c.restore();
+  }
+
+  // ---------- draw slatted mallsoft atrium ceiling cornice ----------
+  function drawMallCeiling(c) {
+    var topSlitH = H * 0.13;
+    var beamCol = darkMode ? mixHexStr(colors.bg, "#22113B", 0.72) : mixHexStr("#EDE0F5", "#FFFFFF", 0.52);
+    var neonEdgeL = darkMode ? rgba(colors.accent, 0.72) : rgba(colors.accent, 0.42);
+    var neonEdgeR = darkMode ? rgba(colors.accent2, 0.72) : rgba(colors.accent2, 0.42);
+
+    c.save();
+    for (var side = -1; side <= 1; side += 2) {
+      var xOuter = side < 0 ? 0 : W;
+      var xInner = W * (0.5 + side * 0.30);
+      var yInner = topSlitH;
+
+      c.beginPath();
+      c.moveTo(xOuter, 0);
+      c.lineTo(W * (0.5 + side * 0.16), 0);
+      c.lineTo(xInner, yInner);
+      c.lineTo(xOuter, yInner * 1.65);
+      c.closePath();
+      c.fillStyle = beamCol;
+      c.globalAlpha = darkMode ? 0.64 : 0.52;
+      c.fill();
+
+      // Glowing cove light strip along underside of mallsoft atrium cornice
+      c.globalAlpha = 1;
+      c.strokeStyle = side < 0 ? neonEdgeL : neonEdgeR;
+      c.lineWidth = darkMode ? 2.0 : 1.5;
+      c.beginPath();
+      c.moveTo(xOuter, yInner * 1.65);
+      c.lineTo(xInner, yInner);
+      c.stroke();
+    }
+    c.restore();
+  }
+
+  // ---------- static scene pass (splits into background staticLayer + foreground fgLayer + postLayer) ----------
+  function renderStatic() {
+    rgbCache = {};
+    darkMode = isDark(colors.bg);
+    var hy = H * horizonY;
+
+    // --- LAYER A: staticLayer (Sky, Mountains, Checkerboard Floor, Horizon Laser) ---
+    var c = sctx;
+    c.setTransform(DPR, 0, 0, DPR, 0, 0);
+    c.clearRect(0, 0, W, H);
+
+    // 1. Pastel / Midnight Vaporwave Sky Gradient
+    var sky = c.createLinearGradient(0, 0, 0, hy);
+    if (darkMode) {
+      sky.addColorStop(0, mixHexStr(colors.bg, "#0B0518", 0.45));
+      sky.addColorStop(0.38, mixHexStr(colors.bg, "#2B1252", 0.70));
+      sky.addColorStop(0.72, mixHexStr("#4C1B6E", colors.accent, 0.34));
+      sky.addColorStop(0.92, mixHexStr(colors.accent, "#FF9AD5", 0.32));
+      sky.addColorStop(1, mixHexStr(colors.warn, colors.accent, 0.42));
+    } else {
+      sky.addColorStop(0, mixHexStr("#BCEEFF", colors.accent2, 0.12));
+      sky.addColorStop(0.36, mixHexStr("#D8CEFF", colors.bg, 0.32));
+      sky.addColorStop(0.72, mixHexStr("#F7C8EC", colors.accent, 0.14));
+      sky.addColorStop(1, mixHexStr("#FFE5D9", "#FFF4EC", 0.45));
+    }
+    c.fillStyle = sky;
+    c.fillRect(0, 0, W, hy + 2);
+
+    // Soft cyan/pink atmospheric cross-bloom behind horizon
+    var horizBloom = c.createRadialGradient(
+      W * 0.5, hy, 4,
+      W * 0.5, hy, Math.max(W, H) * 0.58
+    );
+    if (darkMode) {
+      horizBloom.addColorStop(0, mixRgba("#FFF0D9", colors.accent, 0.45, 0.42));
+      horizBloom.addColorStop(0.42, rgba(colors.accent, 0.18));
+      horizBloom.addColorStop(0.78, rgba(colors.accent2, 0.08));
+      horizBloom.addColorStop(1, "rgba(0,0,0,0)");
+    } else {
+      horizBloom.addColorStop(0, "rgba(255, 253, 246, 0.72)");
+      horizBloom.addColorStop(0.45, mixRgba("#FFE3F2", colors.accent, 0.18, 0.30));
+      horizBloom.addColorStop(1, "rgba(255,255,255,0)");
+    }
+    c.fillStyle = horizBloom;
+    c.fillRect(0, 0, W, hy + 2);
+
+    // 2. Distant Low-Poly Pastel Mountain Silhouettes along Horizon
+    c.save();
+    var mtnLeft = [
+      [0, hy],
+      [W * 0.08, hy - H * 0.10],
+      [W * 0.17, hy - H * 0.055],
+      [W * 0.26, hy - H * 0.125],
+      [W * 0.36, hy - H * 0.04],
+      [W * 0.44, hy]
+    ];
+    var mtnRight = [
+      [W * 0.56, hy],
+      [W * 0.65, hy - H * 0.045],
+      [W * 0.74, hy - H * 0.12],
+      [W * 0.84, hy - H * 0.06],
+      [W * 0.92, hy - H * 0.105],
+      [W, hy - H * 0.04],
+      [W, hy]
+    ];
+    var mtnGrad = c.createLinearGradient(0, hy - H * 0.13, 0, hy);
+    if (darkMode) {
+      mtnGrad.addColorStop(0, mixHexStr("#391A63", colors.accent2, 0.25));
+      mtnGrad.addColorStop(1, mixHexStr(colors.bg, "#1C0C36", 0.8));
+    } else {
+      mtnGrad.addColorStop(0, mixHexStr("#C9AEE6", colors.accent2, 0.20));
+      mtnGrad.addColorStop(1, mixHexStr("#EBD4F2", colors.bg, 0.45));
+    }
+    [mtnLeft, mtnRight].forEach(function (poly) {
+      c.beginPath();
+      for (var i = 0; i < poly.length; i++) {
+        if (i === 0) c.moveTo(poly[i][0], poly[i][1]);
+        else c.lineTo(poly[i][0], poly[i][1]);
+      }
+      c.closePath();
+      c.fillStyle = mtnGrad;
+      c.fill();
+      c.strokeStyle = darkMode ? rgba(colors.accent2, 0.45) : rgba(colors.accent2, 0.38);
+      c.lineWidth = 1.1;
+      c.stroke();
+    });
+    c.restore();
+
+    // 3. Glossy Perspective Checkerboard Marble Floor
+    var floorBase = c.createLinearGradient(0, hy, 0, H);
+    if (darkMode) {
+      floorBase.addColorStop(0, mixHexStr("#2A1348", colors.accent, 0.16));
+      floorBase.addColorStop(0.45, mixHexStr(colors.bg, "#1A0D30", 0.65));
+      floorBase.addColorStop(1, mixHexStr(colors.bg, "#0B0516", 0.72));
+    } else {
+      floorBase.addColorStop(0, "#F8E8F8");
+      floorBase.addColorStop(0.55, "#F2E2F5");
+      floorBase.addColorStop(1, "#E7D4EE");
+    }
+    c.fillStyle = floorBase;
+    c.fillRect(0, hy, W, H - hy);
+
+    var tileCols = 14;
+    var zSteps = [18, 13.5, 10.0, 7.4, 5.4, 3.9, 2.75, 1.88, 1.22, 0.72, 0.34, 0.05];
+    for (var rz = 0; rz < zSteps.length - 1; rz++) {
+      var zFar = zSteps[rz];
+      var zNear = zSteps[rz + 1];
+      var rowFade = clamp(rz / (zSteps.length - 2), 0.08, 1);
+
+      for (var cxIdx = -tileCols; cxIdx < tileCols; cxIdx++) {
+        var isLightTile = ((cxIdx + rz) & 1) === 0;
+        var p0 = floorProj(cxIdx, zFar, 0, 0);
+        var p1 = floorProj(cxIdx + 1, zFar, 0, 0);
+        var p2 = floorProj(cxIdx + 1, zNear, 0, 0);
+        var p3 = floorProj(cxIdx, zNear, 0, 0);
+
+        if (Math.max(p0[0], p1[0], p2[0], p3[0]) < -20 || Math.min(p0[0], p1[0], p2[0], p3[0]) > W + 20) {
+          continue;
+        }
+
+        c.beginPath();
+        c.moveTo(p0[0], p0[1]);
+        c.lineTo(p1[0], p1[1]);
+        c.lineTo(p2[0], p2[1]);
+        c.lineTo(p3[0], p3[1]);
+        c.closePath();
+
+        if (darkMode) {
+          c.fillStyle = isLightTile
+            ? mixRgba("#3E2363", colors.accent, 0.14, 0.42 * rowFade)
+            : mixRgba("#0B0518", colors.bg, 0.55, 0.76 * rowFade);
+        } else {
+          c.fillStyle = isLightTile
+            ? "rgba(255, 253, 255, " + (0.76 * rowFade).toFixed(3) + ")"
+            : mixRgba("#C9AEE2", colors.accent2, 0.18, 0.42 * rowFade);
+        }
+        c.fill();
+      }
+    }
+
+    // Subtle glowing perspective grid hairlines over marble grout
+    c.save();
+    c.lineWidth = 0.85;
+    for (var gCol = -10; gCol <= 10; gCol++) {
+      var ga = floorProj(gCol, 18, 0, 0);
+      var gb = floorProj(gCol, 0.05, 0, 0);
+      c.strokeStyle = darkMode ? rgba(colors.accent2, 0.18) : rgba(colors.accent, 0.14);
+      c.beginPath();
+      c.moveTo(ga[0], ga[1]);
+      c.lineTo(gb[0], gb[1]);
+      c.stroke();
+    }
+    for (var gz = 1; gz < zSteps.length - 1; gz++) {
+      var gp = floorProj(0, zSteps[gz], 0, 0);
+      var alphaH = clamp(gz / zSteps.length, 0.08, 0.5) * (darkMode ? 0.34 : 0.24);
+      c.strokeStyle = darkMode ? rgba(colors.accent, alphaH) : rgba(colors.accent2, alphaH);
+      c.beginPath();
+      c.moveTo(0, gp[1]);
+      c.lineTo(W, gp[1]);
+      c.stroke();
+    }
+    c.restore();
+
+    // Horizon atmospheric mist blend
+    var mistGrad = c.createLinearGradient(0, hy - 14, 0, hy + H * 0.12);
+    if (darkMode) {
+      mistGrad.addColorStop(0, rgba(colors.accent, 0.36));
+      mistGrad.addColorStop(0.25, mixRgba(colors.accent, colors.accent2, 0.35, 0.24));
+      mistGrad.addColorStop(1, "rgba(0,0,0,0)");
+    } else {
+      mistGrad.addColorStop(0, "rgba(255, 244, 248, 0.82)");
+      mistGrad.addColorStop(0.32, mixRgba("#FFE5F2", "#E6F8FF", 0.45, 0.45));
+      mistGrad.addColorStop(1, "rgba(255,255,255,0)");
+    }
+    c.fillStyle = mistGrad;
+    c.fillRect(0, hy - 14, W, H * 0.12 + 14);
+
+    // Crisp neon horizon laser line
+    c.strokeStyle = darkMode ? rgba(colors.accent2, 0.72) : rgba(colors.accent, 0.46);
+    c.lineWidth = 1.4;
+    c.beginPath();
+    c.moveTo(0, hy);
+    c.lineTo(W, hy);
+    c.stroke();
+
+    // --- LAYER B: fgLayer (Mallsoft Ceiling Cornice & Fluted Marble Colonnade — occludes sky/stars/clouds!) ---
+    var fc = fctx;
+    fc.setTransform(DPR, 0, 0, DPR, 0, 0);
+    fc.clearRect(0, 0, W, H);
+    drawMallCeiling(fc);
+
+    var colDefs = [
+      { z: 7.2, xOff: 3.1, fade: 0.44 },
+      { z: 3.4, xOff: 3.2, fade: 0.72 },
+      { z: 1.05, xOff: 3.45, fade: 0.98 }
+    ];
+    for (var ci = 0; ci < colDefs.length; ci++) {
+      var cd = colDefs[ci];
+      var s = FOCAL / (FOCAL + cd.z);
+      var botY = hy + (H - hy) * s * 0.92;
+      var topY = hy - H * 0.56 * s;
+      var rad = clamp(Math.min(W, H) * 0.044 * s, 6, 36);
+      var dx = W * 0.145 * cd.xOff * s;
+      drawMarbleColumn(fc, W * 0.5 - dx, topY, botY, rad, -1, cd.fade);
+      drawMarbleColumn(fc, W * 0.5 + dx, topY, botY, rad, 1, cd.fade);
+    }
+
+    // --- LAYER C: postLayer (Baked Marble/VHS Grain + Subtle CRT Scanlines + Soft Vignette) ---
+    var pc = pctx;
+    pc.setTransform(DPR, 0, 0, DPR, 0, 0);
+    pc.clearRect(0, 0, W, H);
+
+    var tile = ensureGrainTile();
+    if (tile) {
+      var pat = pc.createPattern(tile, "repeat");
+      if (pat) {
+        pc.save();
+        pc.globalAlpha = darkMode ? 0.34 : 0.24;
+        pc.fillStyle = pat;
+        pc.fillRect(0, 0, W, H);
+        pc.restore();
+      }
+    }
+
+    pc.fillStyle = darkMode ? "rgba(8, 2, 18, 0.13)" : "rgba(75, 42, 105, 0.032)";
+    for (var sy = 0; sy < H; sy += 4) {
+      pc.fillRect(0, sy, W, 1);
+    }
+
+    var vig = pc.createRadialGradient(
+      W * 0.5, H * 0.48, Math.min(W, H) * 0.25,
+      W * 0.5, H * 0.48, Math.max(W, H) * 0.84
+    );
+    vig.addColorStop(0, "rgba(0,0,0,0)");
+    vig.addColorStop(1, darkMode ? "rgba(8, 3, 20, 0.46)" : "rgba(110, 68, 145, 0.11)");
+    pc.fillStyle = vig;
+    pc.fillRect(0, 0, W, H);
+  }
+
+  // ---------- dynamic sky elements (stars & pastel clouds behind colonnade) ----------
+  function drawSkyElements(t, moving, px, py) {
+    for (var i = 0; i < stars.length; i++) {
+      var st = stars[i];
+      var tw = 0.45 + 0.55 * Math.sin(t * st.speed + st.phase);
+      var sx = st.x + px * 5;
+      var sy = st.y + py * 3;
+      var col = st.tint === 0 ? colors.accent : colors.accent2;
+      var alpha = (darkMode ? 0.72 : 0.45) * tw;
+
+      ctx.fillStyle = mixRgba("#FFFFFF", col, 0.35, alpha);
+      if (st.diamond) {
+        var d = st.r * 2.1;
+        ctx.beginPath();
+        ctx.moveTo(sx, sy - d);
+        ctx.lineTo(sx + d * 0.45, sy);
+        ctx.lineTo(sx, sy + d);
+        ctx.lineTo(sx - d * 0.45, sy);
+        ctx.closePath();
+        ctx.fill();
+      } else {
+        ctx.beginPath();
+        ctx.arc(sx, sy, st.r, 0, TAU);
+        ctx.fill();
+      }
+    }
+
+    for (var c = 0; c < clouds.length; c++) {
+      var cl = clouds[c];
+      if (moving) {
+        cl.x += cl.speed;
+        if (cl.x - cl.w > W + 40) cl.x = -cl.w - 40;
+      }
+      var cx = cl.x + px * 8;
+      var cy = cl.y + py * 4;
+      var cg = ctx.createRadialGradient(cx, cy, 2, cx, cy, cl.w * 0.55);
+      if (darkMode) {
+        cg.addColorStop(0, mixRgba("#FFB3E6", colors.accent, 0.4, cl.alpha * 0.32));
+        cg.addColorStop(1, "rgba(0,0,0,0)");
+      } else {
+        cg.addColorStop(0, "rgba(255, 255, 255, " + (cl.alpha * 0.75).toFixed(3) + ")");
+        cg.addColorStop(1, "rgba(255,255,255,0)");
+      }
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.scale(1, cl.h / (cl.w * 0.55));
+      ctx.beginPath();
+      ctx.arc(0, 0, cl.w * 0.55, 0, TAU);
+      ctx.fillStyle = cg;
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  // ---------- dynamic retro sliced vaporwave sun ----------
+  function drawVaporSun(t, px, py) {
+    var hy = H * horizonY;
+    var sunX = W * 0.5 + px * 11;
+    var sunR = clamp(Math.min(W, H) * 0.165, 56, 155);
+    var sunY = hy - sunR * 0.34 + py * 6;
+    var pulse = 0.94 + 0.06 * Math.sin(t * 0.0009);
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 0, W, hy);
+    ctx.clip();
+
+    var halo = ctx.createRadialGradient(sunX, sunY, sunR * 0.4, sunX, sunY, sunR * 2.1);
+    if (darkMode) {
+      halo.addColorStop(0, mixRgba("#FFF4D2", colors.warn, 0.45, 0.34 * pulse));
+      halo.addColorStop(0.45, rgba(colors.accent, 0.22 * pulse));
+      halo.addColorStop(1, "rgba(0,0,0,0)");
+    } else {
+      halo.addColorStop(0, "rgba(255, 255, 250, 0.85)");
+      halo.addColorStop(0.48, mixRgba("#FFE2F0", colors.warn, 0.28, 0.42 * pulse));
+      halo.addColorStop(1, "rgba(255,255,255,0)");
+    }
+    ctx.fillStyle = halo;
+    ctx.beginPath();
+    ctx.arc(sunX, sunY, sunR * 2.1, 0, TAU);
+    ctx.fill();
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(sunX, sunY, sunR, 0, TAU);
+    ctx.clip();
+
+    var sunGrad = ctx.createLinearGradient(sunX, sunY - sunR, sunX, sunY + sunR);
+    if (darkMode) {
+      sunGrad.addColorStop(0, "#FFF7DC");
+      sunGrad.addColorStop(0.35, colors.warn);
+      sunGrad.addColorStop(0.72, colors.accent);
+      sunGrad.addColorStop(1, "#B833FF");
+    } else {
+      sunGrad.addColorStop(0, "#FFFFFF");
+      sunGrad.addColorStop(0.32, "#FFF3C4");
+      sunGrad.addColorStop(0.70, "#FFA8D8");
+      sunGrad.addColorStop(1, "#E577C8");
+    }
+    ctx.fillStyle = sunGrad;
+    ctx.fillRect(sunX - sunR, sunY - sunR, sunR * 2, sunR * 2);
+
+    var slicePhase = (t * 0.00018) % 1;
+    var sliceColor = darkMode
+      ? mixHexStr("#281047", colors.bg, 0.45)
+      : mixHexStr("#F7C8EC", "#FFE5D9", 0.50);
+    ctx.fillStyle = sliceColor;
+    for (var s = 0; s < 6; s++) {
+      var u = (s + slicePhase) / 6;
+      var sy = sunY + sunR * (0.04 + Math.pow(u, 1.25) * 0.94);
+      var sh = Math.max(1.5, sunR * (0.014 + u * 0.068));
+      ctx.fillRect(sunX - sunR - 2, sy, sunR * 2 + 4, sh);
+    }
+    ctx.restore();
+    ctx.restore();
+
+    var reflH = Math.max(40, (H - hy) * 0.72);
+    var reflGrad = ctx.createLinearGradient(sunX, hy, sunX, hy + reflH);
+    if (darkMode) {
+      reflGrad.addColorStop(0, mixRgba("#FFF2D0", colors.accent, 0.45, 0.34 * pulse));
+      reflGrad.addColorStop(0.4, rgba(colors.accent, 0.14 * pulse));
+      reflGrad.addColorStop(1, "rgba(0,0,0,0)");
+    } else {
+      reflGrad.addColorStop(0, "rgba(255, 252, 244, 0.66)");
+      reflGrad.addColorStop(0.4, rgba(colors.accent, 0.14 * pulse));
+      reflGrad.addColorStop(1, "rgba(255,255,255,0)");
+    }
+    ctx.fillStyle = reflGrad;
+    ctx.beginPath();
+    ctx.moveTo(sunX - sunR * 0.55, hy);
+    ctx.lineTo(sunX + sunR * 0.55, hy);
+    ctx.lineTo(sunX + sunR * 1.35, hy + reflH);
+    ctx.lineTo(sunX - sunR * 1.35, hy + reflH);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  // ---------- floating neon inverted prism (subtle RGB chromatic split) ----------
+  function drawFloatingPrism(t, px, py) {
+    var hy = H * horizonY;
+    var cx = W * 0.5 + px * 20;
+    var cy = hy - Math.min(W, H) * 0.13 + Math.sin(t * 0.0011) * 7 + py * 10;
+    var size = clamp(Math.min(W, H) * 0.115, 42, 108);
+    var tilt = Math.sin(t * 0.00065) * 0.045;
+
+    function strokeTri(ox, oy, color, width, alpha) {
+      ctx.save();
+      ctx.translate(cx + ox, cy + oy);
+      ctx.rotate(tilt);
+      ctx.beginPath();
+      ctx.moveTo(0, size * 0.92);
+      ctx.lineTo(-size * 0.96, -size * 0.66);
+      ctx.lineTo(size * 0.96, -size * 0.66);
+      ctx.closePath();
+      ctx.strokeStyle = color;
+      ctx.globalAlpha = alpha;
+      ctx.lineWidth = width;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    ctx.save();
+    if (darkMode) ctx.globalCompositeOperation = "screen";
+
+    strokeTri(-2.5, 0.6, colors.accent2, 2.2, darkMode ? 0.45 : 0.34);
+    strokeTri(2.5, -0.6, colors.accent, 2.2, darkMode ? 0.45 : 0.34);
+    strokeTri(0, 0, darkMode ? "#FFF4FD" : "#FFFFFF", 1.8, darkMode ? 0.88 : 0.92);
+
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(tilt);
+    ctx.beginPath();
+    ctx.moveTo(0, size * 0.62);
+    ctx.lineTo(-size * 0.64, -size * 0.44);
+    ctx.lineTo(size * 0.64, -size * 0.44);
+    ctx.closePath();
+    ctx.strokeStyle = darkMode ? rgba(colors.accent2, 0.55) : rgba(colors.accent2, 0.45);
+    ctx.lineWidth = 1.0;
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.restore();
+  }
+
+  // ---------- swaying palm fronds framing outer left & right corners ----------
+  function drawPalmCorner(sideSign, t, px, py) {
+    var sway = Math.sin(t * 0.0009 + (sideSign < 0 ? 0 : 1.7)) * 0.045;
+    var baseX = sideSign < 0 ? -12 + px * 14 : W + 12 + px * 14;
+    var baseY = H * 0.86 + py * 10;
+    var crownX = sideSign < 0 ? W * 0.075 + px * 20 : W * 0.925 + px * 20;
+    var crownY = H * 0.34 + py * 12;
+    var scale = clamp(Math.min(W, H) / 760, 0.65, 1.35);
+
+    var palmCol = darkMode
+      ? mixHexStr("#170A2B", colors.bg, 0.42)
+      : mixHexStr("#7A4E99", colors.muted, 0.42);
+    var palmRim = darkMode
+      ? rgba(sideSign < 0 ? colors.accent : colors.accent2, 0.42)
+      : rgba(sideSign < 0 ? colors.accent : colors.accent2, 0.24);
+
+    ctx.save();
+    ctx.globalAlpha = darkMode ? 0.86 : 0.42;
+
+    ctx.beginPath();
+    ctx.moveTo(baseX, baseY);
+    ctx.quadraticCurveTo(
+      lerp(baseX, crownX, 0.48) + sideSign * 14 * scale,
+      lerp(baseY, crownY, 0.52),
+      crownX,
+      crownY
+    );
+    ctx.strokeStyle = palmCol;
+    ctx.lineWidth = 13 * scale;
+    ctx.lineCap = "round";
+    ctx.stroke();
+
+    ctx.strokeStyle = palmRim;
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+
+    var angles = sideSign < 0
+      ? [-2.55, -2.05, -1.55, -1.05, -0.55, -0.10, 0.38]
+      : [-0.60, -1.10, -1.60, -2.10, -2.60, -3.04, 2.75];
+
+    for (var i = 0; i < angles.length; i++) {
+      var ang = angles[i] + sway * (0.7 + i * 0.12);
+      var len = (72 + (i % 3) * 22) * scale;
+      var tipX = crownX + Math.cos(ang) * len;
+      var tipY = crownY + Math.sin(ang) * len + 26 * scale;
+      var ctrlX = crownX + Math.cos(ang) * len * 0.58;
+      var ctrlY = crownY + Math.sin(ang) * len * 0.46 - 10 * scale;
+
+      ctx.beginPath();
+      ctx.moveTo(crownX, crownY);
+      ctx.quadraticCurveTo(ctrlX, ctrlY, tipX, tipY);
+      ctx.strokeStyle = palmCol;
+      ctx.lineWidth = 2.6 * scale;
+      ctx.stroke();
+
+      var leaflets = 9;
+      ctx.lineWidth = 1.6 * scale;
+      for (var lf = 2; lf <= leaflets; lf++) {
+        var u = lf / (leaflets + 1);
+        var inv = 1 - u;
+        var lx = inv * inv * crownX + 2 * inv * u * ctrlX + u * u * tipX;
+        var ly = inv * inv * crownY + 2 * inv * u * ctrlY + u * u * tipY;
+        var leafLen = (18 - Math.abs(u - 0.5) * 18) * scale;
+        ctx.beginPath();
+        ctx.moveTo(lx, ly);
+        ctx.lineTo(lx + Math.cos(ang + 1.15) * leafLen * 0.5, ly + leafLen);
+        ctx.stroke();
+      }
+    }
+
+    ctx.restore();
+  }
+
+  // ---------- foreground vapor sparkles, VHS tracking shimmer & camcorder OSD ----------
+  function drawForegroundFX(t, moving, px, py) {
+    for (var s = 0; s < sparkles.length; s++) {
+      var sp = sparkles[s];
+      if (moving) {
+        sp.x += sp.vx + Math.sin(t * 0.0005 + sp.phase) * 0.08;
+        sp.y += sp.vy;
+        if (sp.y < -8) { sp.y = H + 8; sp.x = (sp.x + W * 0.37) % W; }
+        if (sp.x < -8) sp.x = W + 8;
+        else if (sp.x > W + 8) sp.x = -8;
+      }
+      var glowA = (darkMode ? 0.55 : 0.38) * (0.55 + 0.45 * Math.sin(t * 0.0018 + sp.phase));
+      ctx.fillStyle = sp.isCyan ? rgba(colors.accent2, glowA) : rgba(colors.accent, glowA);
+      ctx.beginPath();
+      ctx.arc(sp.x + px * 18, sp.y + py * 11, sp.r, 0, TAU);
+      ctx.fill();
+    }
+
+    // Slow VHS horizontal tracking shimmer bar
+    var trackY = ((t * 0.045) % (H + 140)) - 70;
+    var trackGrad = ctx.createLinearGradient(0, trackY - 26, 0, trackY + 26);
+    trackGrad.addColorStop(0, "rgba(0,0,0,0)");
+    trackGrad.addColorStop(0.5, darkMode ? rgba(colors.accent2, 0.065) : rgba(colors.accent, 0.055));
+    trackGrad.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = trackGrad;
+    ctx.fillRect(0, trackY - 26, W, 52);
+
+    // Subtle 1989 VHS camcorder corner OSD markings
+    ctx.save();
+    ctx.font = "600 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
+    var osdAlpha = darkMode ? 0.34 : 0.28;
+    ctx.fillStyle = rgba(colors.ink, osdAlpha);
+    ctx.textBaseline = "top";
+    ctx.textAlign = "left";
+    ctx.fillText("PLAY \u25B6", 20, 18);
+
+    ctx.textBaseline = "bottom";
+    ctx.fillText("SP  SLP", 20, H - 16);
+    ctx.textAlign = "right";
+    ctx.fillText("VHS \u00B7 1989", W - 20, H - 16);
+    ctx.restore();
+  }
+
+  // ---------- frame loop (true multi-plane depth occlusion + parallax) ----------
+  function drawFrame(now, moving) {
+    pointerCur.x = lerp(pointerCur.x, pointerTarget.x, moving ? 0.06 : 1);
+    pointerCur.y = lerp(pointerCur.y, pointerTarget.y, moving ? 0.06 : 1);
+    var px = pointerCur.x;
+    var py = pointerCur.y;
+
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.fillStyle = colors.bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // 1. Far background layer (sky, mountains, glossy checkerboard floor)
+    ctx.save();
+    ctx.translate(W * 0.5 - px * 6, H * 0.5 - py * 4);
+    ctx.scale(1.022, 1.022);
+    ctx.drawImage(staticLayer, -W * 0.5, -H * 0.5, W, H);
+    ctx.restore();
+
+    // 2. Dynamic midground (stars, drifting clouds, sliced sun + floor reflection, floating prism)
+    drawSkyElements(now, moving, px, py);
+    drawVaporSun(now, px, py);
+    drawFloatingPrism(now, px, py);
+
+    // 3. Foreground colonnade layer (mallsoft ceiling cornice & fluted marble columns — occludes sky/stars!)
+    ctx.save();
+    ctx.translate(W * 0.5 - px * 13, H * 0.5 - py * 7);
+    ctx.scale(1.032, 1.032);
+    ctx.drawImage(fgLayer, -W * 0.5, -H * 0.5, W, H);
+    ctx.restore();
+
+    // 4. Foreground palm fronds, vapor sparkles, VHS tracking bar & baked CRT/grain/vignette
+    drawPalmCorner(-1, now, px, py);
+    drawPalmCorner(1, now, px, py);
+    drawForegroundFX(now, moving, px, py);
+    ctx.drawImage(postLayer, 0, 0, W, H);
+  }
+
+  function loop(now) {
+    rafId = requestAnimationFrame(loop);
+    if (now - lastDraw < FRAME_MS) return;
+    lastDraw = now;
+    drawFrame(now, true);
+  }
+
+  function isPaused() {
+    return document.hidden || (respectReduced && !!(reduceQuery && reduceQuery.matches));
+  }
+
+  function syncMotion() {
+    if (isPaused()) {
+      if (running) cancelAnimationFrame(rafId);
+      running = false;
+      pointerTarget.x = 0;
+      pointerTarget.y = 0;
+      pointerCur.x = 0;
+      pointerCur.y = 0;
+      if (!document.hidden) drawFrame(0, false);
+    } else if (!running) {
+      running = true;
+      rafId = requestAnimationFrame(loop);
+    }
+  }
+
+  function resize() {
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = Math.max(1, window.innerWidth);
+    H = Math.max(1, window.innerHeight);
+    canvas.width = Math.round(W * DPR);
+    canvas.height = Math.round(H * DPR);
+    staticLayer.width = canvas.width;
+    staticLayer.height = canvas.height;
+    fgLayer.width = canvas.width;
+    fgLayer.height = canvas.height;
+    postLayer.width = canvas.width;
+    postLayer.height = canvas.height;
+    buildScene();
+    renderStatic();
+    if (!running) syncMotion();
+  }
+
+  var resizeTimer = 0;
+  window.addEventListener("resize", function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(resize, 120);
+  });
+  document.addEventListener("visibilitychange", syncMotion);
+
+  if (reduceQuery) {
+    if (reduceQuery.addEventListener) reduceQuery.addEventListener("change", syncMotion);
+    else if (reduceQuery.addListener) reduceQuery.addListener(syncMotion);
+  }
+
+  window.addEventListener("message", function (event) {
+    var data = event.data;
+    if (!data) return;
+    if (data.type === "ga-theme-update" && data.theme) {
+      var c = data.theme.colors || {};
+      colors.bg = c.pageBg || colors.bg;
+      colors.ink = c.textPrimary || colors.ink;
+      colors.accent = c.accentPrimary || colors.accent;
+      colors.accent2 = c.statusRunning || c.accentPrimary || colors.accent2;
+      colors.warn = c.statusPartial || colors.warn;
+      colors.muted = c.textMuted || colors.muted;
+      if (data.theme.background && typeof data.theme.background.respectReducedMotion === "boolean") {
+        respectReduced = data.theme.background.respectReducedMotion;
+      }
+      document.documentElement.style.setProperty("--bg", colors.bg);
+      renderStatic();
+      syncMotion();
+      if (!running) drawFrame(0, false);
+    } else if (data.type === "pointer" && !isPaused()) {
+      pointerTarget.x = clamp(((Number(data.x) || 0) / Math.max(1, W) - 0.5) * 2, -1, 1);
+      pointerTarget.y = clamp(((Number(data.y) || 0) / Math.max(1, H) - 0.5) * 2, -1, 1);
+    }
+  });
+
+  document.documentElement.style.setProperty("--bg", colors.bg);
+  resize();
+})();
+</script>
+</body>
+</html>

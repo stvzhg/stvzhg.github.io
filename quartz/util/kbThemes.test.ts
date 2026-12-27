@@ -25,13 +25,13 @@ const EXPECTED_VAULT_SLUGS = [
 ]
 
 describe("kbThemes preset catalog", () => {
-  test("includes memory-palace plus all 8 ThemeVault presets", () => {
+  test("includes memory-palace plus all 68 ThemeVault presets", () => {
     const ids = KB_THEME_PRESETS.map((p) => p.id)
     assert.strictEqual(ids[0], "memory-palace")
     for (const slug of EXPECTED_VAULT_SLUGS) {
       assert(ids.includes(slug), `Missing preset: ${slug}`)
     }
-    assert.strictEqual(KB_THEME_PRESETS.length, 9)
+    assert.strictEqual(KB_THEME_PRESETS.length, 69)
   })
 
   test("every preset has complete dark and light tokens", () => {
@@ -69,9 +69,9 @@ describe("kbThemes preset catalog", () => {
     }
   })
 
-  test("all 8 static background HTML files exist and follow the portable contract", () => {
+  test("all 68 static background HTML files exist and follow the portable contract", () => {
     const bgDir = path.resolve(process.cwd(), "quartz/static/backgrounds")
-    assert.strictEqual(KB_BUILTIN_BACKGROUNDS.length, 8)
+    assert.strictEqual(KB_BUILTIN_BACKGROUNDS.length, 68)
     for (const bg of KB_BUILTIN_BACKGROUNDS) {
       const filePath = path.join(bgDir, `${bg.id}.html`)
       assert(fs.existsSync(filePath), `Missing background file: ${filePath}`)

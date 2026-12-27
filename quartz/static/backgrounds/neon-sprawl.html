@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neon Sprawl (赛博霓虹) - Animated Background</title>
+<style>
+  :root { --bg: #060B14; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: var(--bg); }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<script>
+(function () {
+  "use strict";
+
+  var CONFIG = /*GA_CONFIG*/{"bg":"#060B14","ink":"#F0FAFF","accent":"#00F0FF","accent2":"#FF2A85","warn":"#FCEE0A","muted":"#5B83A3","respectReducedMotion":true}/*END_GA_CONFIG*/;
+
+  var canvas = document.getElementById("c");
+  var ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  var FRAME_MS = 1000 / 30;
+  var TAU = Math.PI * 2;
+  var colors = {
+    bg: CONFIG.bg || "#060B14",
+    ink: CONFIG.ink || "#F0FAFF",
+    accent: CONFIG.accent || "#00F0FF",
+    accent2: CONFIG.accent2 || "#FF2A85",
+    warn: CONFIG.warn || "#FCEE0A",
+    muted: CONFIG.muted || "#5B83A3"
+  };
+  var respectReduced = CONFIG.respectReducedMotion !== false;
+  var reduceQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function hexToRgb(hex) {
+    var h = String(hex || "").replace("#", "");
+    if (h.length === 3 || h.length === 4) h = h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
+    var n = parseInt(h.slice(0, 6), 16);
+    if (isNaN(n)) return [0, 240, 255];
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  var rgbCache = {};
+  function rgba(hex, a) {
+    var c = rgbCache[hex] || (rgbCache[hex] = hexToRgb(hex));
+    return "rgba(" + c[0] + "," + c[1] + "," + c[2] + "," + clamp(a, 0, 1).toFixed(3) + ")";
+  }
+  function mixHex(a, b, t) {
+    var ca = hexToRgb(a), cb = hexToRgb(b), k = clamp(t, 0, 1);
+    return "rgb(" + Math.round(lerp(ca[0], cb[0], k)) + "," + Math.round(lerp(ca[1], cb[1], k)) + "," + Math.round(lerp(ca[2], cb[2], k)) + ")";
+  }
+  function isDark(hex) {
+    var c = hexToRgb(hex);
+    return (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) / 255 < 0.48;
+  }
+  function mulberry32(seed) {
+    return function () {
+      seed |= 0; seed = (seed + 0x6D2B79F5) | 0;
+      var t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  var W = 1, H = 1, DPR = 1, darkMode = true;
+  var staticLayer = document.createElement("canvas");
+  var sctx = staticLayer.getContext("2d");
+  var rain = [], spinners = [], signs = [];
+  var ptrT = { x: 0, y: 0 }, ptr = { x: 0, y: 0 };
+  var running = false, rafId = 0, lastDraw = 0;
+
+  var SIGN_TEXTS = ["電脳", "夜市", "2077", "光速", "零号", "龍門", "CYBER", "SYNC"];
+
+  function buildScene() {
+    var rand = mulberry32(207701);
+    rain = [];
+    var rCount = Math.max(80, Math.min(180, Math.round(W / 9)));
+    for (var i = 0; i < rCount; i++) {
+      rain.push({
+        x: rand() * (W + 120),
+        y: rand() * H,
+        len: 14 + rand() * 26,
+        vy: 12 + rand() * 14,
+        vx: -2.2 - rand() * 1.6,
+        a: 0.14 + rand() * 0.28,
+        tint: i % 5 === 0 ? 1 : (i % 7 === 0 ? 2 : 0)
+      });
+    }
+    spinners = [];
+    for (var s = 0; s < 6; s++) {
+      var dir = s % 2 === 0 ? 1 : -1;
+      spinners.push({
+        x: rand() * W,
+        y: H * (0.16 + rand() * 0.34),
+        vx: dir * (1.8 + rand() * 2.8),
+        len: 40 + rand() * 65,
+        isPink: s % 2 === 1
+      });
+    }
+    signs = [
+      { side: -1, x: 0.04, y: 0.16, w: 0.045, h: 0.26, col: "accent2", txt: SIGN_TEXTS[0], ph: 0.2 },
+      { side: -1, x: 0.11, y: 0.28, w: 0.036, h: 0.18, col: "accent", txt: SIGN_TEXTS[1], ph: 1.5 },
+      { side: -1, x: 0.165, y: 0.36, w: 0.026, h: 0.13, col: "warn", txt: SIGN_TEXTS[2], ph: 2.7 },
+      { side: 1, x: 0.915, y: 0.15, w: 0.046, h: 0.27, col: "accent", txt: SIGN_TEXTS[3], ph: 0.9 },
+      { side: 1, x: 0.85, y: 0.27, w: 0.036, h: 0.19, col: "accent2", txt: SIGN_TEXTS[4], ph: 2.1 },
+      { side: 1, x: 0.805, y: 0.37, w: 0.026, h: 0.12, col: "warn", txt: SIGN_TEXTS[5], ph: 3.4 }
+    ];
+  }
+
+  function renderStatic() {
+    rgbCache = {};
+    darkMode = isDark(colors.bg);
+    var c = sctx;
+    c.setTransform(DPR, 0, 0, DPR, 0, 0);
+    c.clearRect(0, 0, W, H);
+    var hy = H * 0.64;
+
+    // 1. Atmospheric misty megacity sky
+    var sky = c.createLinearGradient(0, 0, 0, hy);
+    if (darkMode) {
+      sky.addColorStop(0, mixHex(colors.bg, "#03070F", 0.6));
+      sky.addColorStop(0.55, mixHex("#091C30", colors.accent, 0.14));
+      sky.addColorStop(1, mixHex("#0E3247", colors.accent, 0.28));
+    } else {
+      sky.addColorStop(0, "#BCD8E6");
+      sky.addColorStop(0.55, "#D9EAF2");
+      sky.addColorStop(1, "#EEF6FA");
+    }
+    c.fillStyle = sky;
+    c.fillRect(0, 0, W, hy + 2);
+
+    // Volumetric cyan-teal canyon haze in the center alley
+    var fog = c.createRadialGradient(W * 0.5, hy * 0.85, 10, W * 0.5, hy * 0.85, Math.max(W, H) * 0.55);
+    fog.addColorStop(0, rgba(colors.accent, darkMode ? 0.30 : 0.22));
+    fog.addColorStop(0.55, rgba(colors.accent2, darkMode ? 0.10 : 0.08));
+    fog.addColorStop(1, "rgba(0,0,0,0)");
+    c.fillStyle = fog;
+    c.fillRect(0, 0, W, hy + 2);
+
+    // 2. Distant layered megablock skyline silhouettes
+    var rand = mulberry32(207788);
+    for (var layer = 0; layer < 2; layer++) {
+      var bx = 0;
+      while (bx < W) {
+        var bw = W * (0.04 + rand() * 0.055);
+        var bh = H * ((layer === 0 ? 0.24 : 0.16) + rand() * 0.24);
+        var topY = hy - bh;
+        c.fillStyle = darkMode
+          ? (layer === 0 ? mixHex("#091426", colors.accent, 0.08) : "#070E1C")
+          : (layer === 0 ? "#A8C3D4" : "#8FAEC2");
+        c.fillRect(bx, topY, bw + 1, bh + 4);
+
+        // Tiny lit megablock windows
+        var winCol = rand() < 0.5 ? colors.accent : (rand() < 0.7 ? colors.warn : colors.accent2);
+        c.fillStyle = rgba(winCol, darkMode ? 0.42 : 0.30);
+        for (var wy = topY + 8; wy < hy - 10; wy += 9) {
+          for (var wx = bx + 5; wx < bx + bw - 6; wx += 8) {
+            if (rand() < 0.28) c.fillRect(wx, wy, 4, 2.5);
+          }
+        }
+        bx += bw * (0.85 + rand() * 0.25);
+      }
+    }
+
+    // 3. Left & Right Foreground Megacity Alley Walls (framing outer 22% margins!)
+    var wallColL = darkMode ? "#060B15" : "#6A8296";
+    var wallColR = darkMode ? "#070D19" : "#627A8E";
+    c.fillStyle = wallColL;
+    c.beginPath();
+    c.moveTo(0, 0); c.lineTo(W * 0.23, 0); c.lineTo(W * 0.20, hy + H * 0.06); c.lineTo(0, hy + H * 0.14); c.closePath(); c.fill();
+    c.fillStyle = wallColR;
+    c.beginPath();
+    c.moveTo(W, 0); c.lineTo(W * 0.77, 0); c.lineTo(W * 0.80, hy + H * 0.06); c.lineTo(W, hy + H * 0.14); c.closePath(); c.fill();
+
+    // Architectural ledge lines & AC units on side walls
+    c.strokeStyle = darkMode ? rgba(colors.accent, 0.22) : rgba(colors.ink, 0.18);
+    c.lineWidth = 1;
+    for (var f = 1; f < 7; f++) {
+      var fy = H * (f * 0.105);
+      c.beginPath(); c.moveTo(0, fy); c.lineTo(W * 0.21, fy + 18); c.stroke();
+      c.beginPath(); c.moveTo(W, fy); c.lineTo(W * 0.79, fy + 18); c.stroke();
+    }
+
+    // Overhead sagging power cables across the alley
+    c.strokeStyle = darkMode ? "rgba(6, 12, 22, 0.78)" : "rgba(45, 62, 78, 0.35)";
+    for (var cb = 0; cb < 4; cb++) {
+      var cy0 = H * (0.04 + cb * 0.045);
+      c.lineWidth = 1.2 + (cb === 0 ? 0.6 : 0);
+      c.beginPath();
+      c.moveTo(0, cy0);
+      c.quadraticCurveTo(W * 0.5, cy0 + 48 + cb * 14, W, cy0 + 10);
+      c.stroke();
+    }
+
+    // 4. Wet Reflective Asphalt Street (lower 36%)
+    var road = c.createLinearGradient(0, hy, 0, H);
+    if (darkMode) {
+      road.addColorStop(0, "#0A1A2B");
+      road.addColorStop(0.4, "#060D1A");
+      road.addColorStop(1, "#04070F");
+    } else {
+      road.addColorStop(0, "#9BB7C9");
+      road.addColorStop(0.5, "#7E9CB0");
+      road.addColorStop(1, "#668296");
+    }
+    c.fillStyle = road;
+    c.fillRect(0, hy, W, H - hy);
+
+    // Neon puddle reflections smeared vertically on wet street
+    var reflSpots = [
+      { x: 0.12, w: 0.14, col: colors.accent2, a: 0.32 },
+      { x: 0.22, w: 0.10, col: colors.accent, a: 0.28 },
+      { x: 0.50, w: 0.24, col: colors.accent, a: 0.22 },
+      { x: 0.78, w: 0.11, col: colors.accent2, a: 0.26 },
+      { x: 0.89, w: 0.14, col: colors.accent, a: 0.34 }
+    ];
+    for (var r = 0; r < reflSpots.length; r++) {
+      var rs = reflSpots[r];
+      var rg = c.createLinearGradient(0, hy, 0, H);
+      rg.addColorStop(0, rgba(rs.col, darkMode ? rs.a : rs.a * 0.65));
+      rg.addColorStop(0.65, rgba(rs.col, darkMode ? rs.a * 0.35 : rs.a * 0.2));
+      rg.addColorStop(1, "rgba(0,0,0,0)");
+      c.fillStyle = rg;
+      c.fillRect(W * (rs.x - rs.w * 0.5), hy, W * rs.w, H - hy);
+    }
+
+    // Wet horizontal asphalt sheen streaks
+    for (var sh = 0; sh < 42; sh++) {
+      var sy = hy + Math.pow(rand(), 1.4) * (H - hy);
+      var sx = rand() * W;
+      var sw = 24 + rand() * 120;
+      c.fillStyle = rgba(sh % 2 === 0 ? colors.accent : colors.accent2, darkMode ? 0.08 : 0.07);
+      c.fillRect(sx, sy, sw, 1.5);
+    }
+
+    // Subtle edge vignette
+    var vig = c.createRadialGradient(W * 0.5, H * 0.45, Math.min(W, H) * 0.25, W * 0.5, H * 0.5, Math.max(W, H) * 0.82);
+    vig.addColorStop(0, "rgba(0,0,0,0)");
+    vig.addColorStop(1, darkMode ? "rgba(2, 5, 12, 0.55)" : "rgba(24, 42, 58, 0.16)");
+    c.fillStyle = vig;
+    c.fillRect(0, 0, W, H);
+  }
+
+  function drawSigns(t, px, py) {
+    ctx.save();
+    for (var i = 0; i < signs.length; i++) {
+      var sg = signs[i];
+      var colHex = colors[sg.col] || colors.accent;
+      var flicker = (Math.sin(t * 0.008 + sg.ph * 7) > 0.96) ? 0.55 : 0.94 + 0.06 * Math.sin(t * 0.002 + sg.ph);
+      var x = W * sg.x + px * (sg.side < 0 ? 12 : 12);
+      var y = H * sg.y + py * 6;
+      var w = W * sg.w;
+      var h = H * sg.h;
+
+      // Soft neon bloom halo
+      var bg = ctx.createRadialGradient(x + w * 0.5, y + h * 0.5, 4, x + w * 0.5, y + h * 0.5, Math.max(w, h) * 1.15);
+      bg.addColorStop(0, rgba(colHex, (darkMode ? 0.34 : 0.24) * flicker));
+      bg.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = bg;
+      ctx.fillRect(x - h, y - h * 0.5, w + h * 2, h * 2);
+
+      // Sign housing + neon tube border
+      ctx.fillStyle = darkMode ? "rgba(6, 12, 24, 0.84)" : "rgba(255, 255, 255, 0.84)";
+      ctx.fillRect(x, y, w, h);
+      ctx.strokeStyle = rgba(colHex, 0.92 * flicker);
+      ctx.lineWidth = 2;
+      ctx.strokeRect(x, y, w, h);
+
+      // Vertical neon glyphs
+      ctx.fillStyle = rgba(colHex, 0.95 * flicker);
+      var fs = clamp(w * 0.48, 10, 22);
+      ctx.font = "700 " + fs.toFixed(0) + "px ui-monospace, 'PingFang SC', sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      var chars = sg.txt.split("");
+      for (var ch = 0; ch < chars.length; ch++) {
+        ctx.fillText(chars[ch], x + w * 0.5, y + (h / (chars.length + 1)) * (ch + 1));
+      }
+    }
+    ctx.restore();
+  }
+
+  function drawFrame(now, moving) {
+    ptr.x = lerp(ptr.x, ptrT.x, moving ? 0.06 : 1);
+    ptr.y = lerp(ptr.y, ptrT.y, moving ? 0.06 : 1);
+    var px = ptr.x, py = ptr.y;
+
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.fillStyle = colors.bg;
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.save();
+    ctx.translate(W * 0.5 - px * 8, H * 0.5 - py * 4);
+    ctx.scale(1.024, 1.024);
+    ctx.drawImage(staticLayer, -W * 0.5, -H * 0.5, W, H);
+    ctx.restore();
+
+    // Distant flying spinner light trails
+    for (var s = 0; s < spinners.length; s++) {
+      var sp = spinners[s];
+      if (moving) {
+        sp.x += sp.vx;
+        if (sp.vx > 0 && sp.x - sp.len > W) sp.x = -sp.len;
+        if (sp.vx < 0 && sp.x + sp.len < 0) sp.x = W + sp.len;
+      }
+      var col = sp.isPink ? colors.accent2 : colors.accent;
+      var x0 = sp.x, x1 = sp.x - Math.sign(sp.vx) * sp.len;
+      var g = ctx.createLinearGradient(x0, sp.y, x1, sp.y);
+      g.addColorStop(0, rgba("#FFFFFF", darkMode ? 0.9 : 0.75));
+      g.addColorStop(0.25, rgba(col, darkMode ? 0.7 : 0.5));
+      g.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.strokeStyle = g;
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(x0, sp.y); ctx.lineTo(x1, sp.y); ctx.stroke();
+    }
+
+    drawSigns(now, px, py);
+
+    // Falling diagonal cyberpunk rain
+    ctx.lineWidth = 1.1;
+    for (var i = 0; i < rain.length; i++) {
+      var r = rain[i];
+      if (moving) {
+        r.x += r.vx;
+        r.y += r.vy;
+        if (r.y > H + 20) { r.y = -20; r.x = (r.x + W * 0.41) % (W + 120); }
+        if (r.x < -30) r.x += W + 140;
+      }
+      var rc = r.tint === 1 ? colors.accent : (r.tint === 2 ? colors.accent2 : colors.ink);
+      ctx.strokeStyle = rgba(rc, darkMode ? r.a : r.a * 0.72);
+      ctx.beginPath();
+      ctx.moveTo(r.x, r.y);
+      ctx.lineTo(r.x + r.vx * 1.4, r.y + r.len);
+      ctx.stroke();
+    }
+  }
+
+  function loop(now) {
+    rafId = requestAnimationFrame(loop);
+    if (now - lastDraw < FRAME_MS) return;
+    lastDraw = now;
+    drawFrame(now, true);
+  }
+  function isPaused() { return document.hidden || (respectReduced && !!(reduceQuery && reduceQuery.matches)); }
+  function syncMotion() {
+    if (isPaused()) {
+      if (running) cancelAnimationFrame(rafId);
+      running = false; ptrT.x = ptrT.y = ptr.x = ptr.y = 0;
+      if (!document.hidden) drawFrame(0, false);
+    } else if (!running) {
+      running = true; rafId = requestAnimationFrame(loop);
+    }
+  }
+  function resize() {
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = Math.max(1, window.innerWidth); H = Math.max(1, window.innerHeight);
+    canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
+    staticLayer.width = canvas.width; staticLayer.height = canvas.height;
+    buildScene(); renderStatic();
+    if (!running) syncMotion();
+  }
+  var rt = 0;
+  window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(resize, 120); });
+  document.addEventListener("visibilitychange", syncMotion);
+  if (reduceQuery) {
+    if (reduceQuery.addEventListener) reduceQuery.addEventListener("change", syncMotion);
+    else if (reduceQuery.addListener) reduceQuery.addListener(syncMotion);
+  }
+  window.addEventListener("message", function (e) {
+    var d = e.data; if (!d) return;
+    if (d.type === "ga-theme-update" && d.theme) {
+      var c = d.theme.colors || {};
+      colors.bg = c.pageBg || colors.bg;
+      colors.ink = c.textPrimary || colors.ink;
+      colors.accent = c.accentPrimary || colors.accent;
+      colors.accent2 = c.focusRing || colors.accent2;
+      colors.warn = c.statusPartial || colors.warn;
+      colors.muted = c.textMuted || colors.muted;
+      if (d.theme.background && typeof d.theme.background.respectReducedMotion === "boolean") {
+        respectReduced = d.theme.background.respectReducedMotion;
+      }
+      document.documentElement.style.setProperty("--bg", colors.bg);
+      renderStatic(); syncMotion();
+      if (!running) drawFrame(0, false);
+    } else if (d.type === "pointer" && !isPaused()) {
+      ptrT.x = clamp(((Number(d.x) || 0) / Math.max(1, W) - 0.5) * 2, -1, 1);
+      ptrT.y = clamp(((Number(d.y) || 0) / Math.max(1, H) - 0.5) * 2, -1, 1);
+    }
+  });
+  document.documentElement.style.setProperty("--bg", colors.bg);
+  resize();
+})();
+</script>
+</body>
+</html>

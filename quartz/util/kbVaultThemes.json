@@ -1,0 +1,4322 @@
+[
+  {
+    "id": "arch-artdeco-spire",
+    "name": "Art Deco Spire",
+    "nameZh": "装饰艺术摩天塔",
+    "tagline": "Stepped sunburst skyscraper crown, radiant gold fan rays, chevron brass filigree, and searchlights.",
+    "defaultMode": "dark",
+    "fonts": {
+      "header": "'Futura', 'Avenir Next', system-ui, sans-serif",
+      "body": "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+      "code": "ui-monospace, SFMono-Regular, Menlo, monospace"
+    },
+    "variants": {
+      "dark": {
+        "label": "Dark",
+        "labelZh": "深色",
+        "colors": {
+          "pageBg": "#0e1218",
+          "cardBg": "#1d2533",
+          "cardBorder": "#475369",
+          "inputBg": "#0e1218",
+          "textPrimary": "#f7f0dc",
+          "textSecondary": "#c9c4b4",
+          "textMuted": "#8a8d96",
+          "accentPrimary": "#e6b84c",
+          "focusRing": "#48c2bd",
+          "statusRunning": "#48c2bd",
+          "statusPartial": "#fbbf24"
+        },
+        "surface": {
+          "cardOpacity": 0.76,
+          "cardBlurPx": 10,
+          "cardRadiusPx": 6
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #161c26, #0e1218 75%)",
+          "overlayColor": "#0e1218",
+          "overlayOpacity": 0.22,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      },
+      "light": {
+        "label": "Light",
+        "labelZh": "浅色",
+        "colors": {
+          "pageBg": "#f4f0e6",
+          "cardBg": "#fcfaf2",
+          "cardBorder": "#ccc1a7",
+          "inputBg": "#f4f0e6",
+          "textPrimary": "#181d26",
+          "textSecondary": "#474f5e",
+          "textMuted": "#767d8a",
+          "accentPrimary": "#9e7319",
+          "focusRing": "#1d7d7a",
+          "statusRunning": "#1d7d7a",
+          "statusPartial": "#b45309"
+        },
+        "surface": {
+          "cardOpacity": 0.82,
+          "cardBlurPx": 10,
+          "cardRadiusPx": 6
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #fcfaf2, #f4f0e6 75%)",
+          "overlayColor": "#f4f0e6",
+          "overlayOpacity": 0.16,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      }
+    }
+  },
+  {
+    "id": "arch-brutalist-monolith",
+    "name": "Brutalist Monolith",
+    "nameZh": "粗野主义巨构",
+    "tagline": "Board-formed raw concrete cantilevers, deep shadow geometry, and rhythmic waffle-slab coffers.",
+    "defaultMode": "dark",
+    "fonts": {
+      "header": "ui-monospace, SFMono-Regular, Menlo, monospace",
+      "body": "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+      "code": "ui-monospace, SFMono-Regular, Menlo, monospace"
+    },
+    "variants": {
+      "dark": {
+        "label": "Dark",
+        "labelZh": "深色",
+        "colors": {
+          "pageBg": "#141517",
+          "cardBg": "#26292e",
+          "cardBorder": "#454a54",
+          "inputBg": "#141517",
+          "textPrimary": "#f0f1f2",
+          "textSecondary": "#bcbfc4",
+          "textMuted": "#82868f",
+          "accentPrimary": "#eb6a38",
+          "focusRing": "#78a6d6",
+          "statusRunning": "#78a6d6",
+          "statusPartial": "#fbbf24"
+        },
+        "surface": {
+          "cardOpacity": 0.76,
+          "cardBlurPx": 6,
+          "cardRadiusPx": 4
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #1e2024, #141517 75%)",
+          "overlayColor": "#141517",
+          "overlayOpacity": 0.22,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      },
+      "light": {
+        "label": "Light",
+        "labelZh": "浅色",
+        "colors": {
+          "pageBg": "#e8e8e6",
+          "cardBg": "#f5f5f3",
+          "cardBorder": "#b8b8b2",
+          "inputBg": "#e8e8e6",
+          "textPrimary": "#18191c",
+          "textSecondary": "#47494f",
+          "textMuted": "#73767d",
+          "accentPrimary": "#c24b1d",
+          "focusRing": "#2f6499",
+          "statusRunning": "#2f6499",
+          "statusPartial": "#b45309"
+        },
+        "surface": {
+          "cardOpacity": 0.82,
+          "cardBlurPx": 6,
+          "cardRadiusPx": 4
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #f5f5f3, #e8e8e6 75%)",
+          "overlayColor": "#e8e8e6",
+          "overlayOpacity": 0.16,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      }
+    }
+  },
+  {
+    "id": "arch-byzantine-dome",
+    "name": "Byzantine Gold Dome",
+    "nameZh": "拜占庭金穹",
+    "tagline": "Hagia Sophia pendentive dome ribs, shimmering gold tesserae, and clerestory sunbeams.",
+    "defaultMode": "dark",
+    "fonts": {
+      "header": "Georgia, 'Times New Roman', serif",
+      "body": "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+      "code": "ui-monospace, SFMono-Regular, Menlo, monospace"
+    },
+    "variants": {
+      "dark": {
+        "label": "Dark",
+        "labelZh": "深色",
+        "colors": {
+          "pageBg": "#16111c",
+          "cardBg": "#2a2036",
+          "cardBorder": "#544166",
+          "inputBg": "#16111c",
+          "textPrimary": "#faf1dc",
+          "textSecondary": "#d9c6b0",
+          "textMuted": "#9c868e",
+          "accentPrimary": "#ebb844",
+          "focusRing": "#58a8d4",
+          "statusRunning": "#58a8d4",
+          "statusPartial": "#fbbf24"
+        },
+        "surface": {
+          "cardOpacity": 0.76,
+          "cardBlurPx": 14,
+          "cardRadiusPx": 14
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #21192b, #16111c 75%)",
+          "overlayColor": "#16111c",
+          "overlayOpacity": 0.22,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      },
+      "light": {
+        "label": "Light",
+        "labelZh": "浅色",
+        "colors": {
+          "pageBg": "#f6efe2",
+          "cardBg": "#fdf9f0",
+          "cardBorder": "#d4c2a3",
+          "inputBg": "#f6efe2",
+          "textPrimary": "#251c2b",
+          "textSecondary": "#574661",
+          "textMuted": "#85728c",
+          "accentPrimary": "#a37317",
+          "focusRing": "#246c94",
+          "statusRunning": "#246c94",
+          "statusPartial": "#b45309"
+        },
+        "surface": {
+          "cardOpacity": 0.82,
+          "cardBlurPx": 14,
+          "cardRadiusPx": 14
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #fdf9f0, #f6efe2 75%)",
+          "overlayColor": "#f6efe2",
+          "overlayOpacity": 0.16,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      }
+    }
+  },
+  {
+    "id": "arch-classical-acropolis",
+    "name": "Acropolis Marble",
+    "nameZh": "古希腊神庙",
+    "tagline": "Fluted Doric colonnade and pediment silhouetted against golden Aegean light.",
+    "defaultMode": "light",
+    "fonts": {
+      "header": "Georgia, 'Times New Roman', serif",
+      "body": "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+      "code": "ui-monospace, SFMono-Regular, Menlo, monospace"
+    },
+    "variants": {
+      "dark": {
+        "label": "Dark",
+        "labelZh": "深色",
+        "colors": {
+          "pageBg": "#131824",
+          "cardBg": "#232d42",
+          "cardBorder": "#435373",
+          "inputBg": "#131824",
+          "textPrimary": "#f6f2e8",
+          "textSecondary": "#cbd0dc",
+          "textMuted": "#8a96ad",
+          "accentPrimary": "#d9b061",
+          "focusRing": "#69b4e6",
+          "statusRunning": "#69b4e6",
+          "statusPartial": "#fbbf24"
+        },
+        "surface": {
+          "cardOpacity": 0.76,
+          "cardBlurPx": 12,
+          "cardRadiusPx": 8
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #1c2436, #131824 75%)",
+          "overlayColor": "#131824",
+          "overlayOpacity": 0.22,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      },
+      "light": {
+        "label": "Light",
+        "labelZh": "浅色",
+        "colors": {
+          "pageBg": "#f4f1ea",
+          "cardBg": "#fcfaf5",
+          "cardBorder": "#cfc8b8",
+          "inputBg": "#f4f1ea",
+          "textPrimary": "#1d2430",
+          "textSecondary": "#4b5566",
+          "textMuted": "#788294",
+          "accentPrimary": "#9e7328",
+          "focusRing": "#276999",
+          "statusRunning": "#276999",
+          "statusPartial": "#b45309"
+        },
+        "surface": {
+          "cardOpacity": 0.82,
+          "cardBlurPx": 12,
+          "cardRadiusPx": 8
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #fcfaf5, #f4f1ea 75%)",
+          "overlayColor": "#f4f1ea",
+          "overlayOpacity": 0.16,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      }
+    }
+  },
+  {
+    "id": "arch-gothic-rose",
+    "name": "Gothic Rose Cathedral",
+    "nameZh": "哥特玫瑰窗",
+    "tagline": "Radial stained-glass rose window with ruby, cobalt, and amber tracery in stone lancets.",
+    "defaultMode": "dark",
+    "fonts": {
+      "header": "Georgia, 'Times New Roman', serif",
+      "body": "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+      "code": "ui-monospace, SFMono-Regular, Menlo, monospace"
+    },
+    "variants": {
+      "dark": {
+        "label": "Dark",
+        "labelZh": "深色",
+        "colors": {
+          "pageBg": "#0e0e18",
+          "cardBg": "#1f1f33",
+          "cardBorder": "#404063",
+          "inputBg": "#0e0e18",
+          "textPrimary": "#f2eef8",
+          "textSecondary": "#c2bed6",
+          "textMuted": "#8480a1",
+          "accentPrimary": "#e64e6c",
+          "focusRing": "#4d8ff5",
+          "statusRunning": "#4d8ff5",
+          "statusPartial": "#fbbf24"
+        },
+        "surface": {
+          "cardOpacity": 0.76,
+          "cardBlurPx": 14,
+          "cardRadiusPx": 12
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #171726, #0e0e18 75%)",
+          "overlayColor": "#0e0e18",
+          "overlayOpacity": 0.22,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      },
+      "light": {
+        "label": "Light",
+        "labelZh": "浅色",
+        "colors": {
+          "pageBg": "#f1eff5",
+          "cardBg": "#faf9fc",
+          "cardBorder": "#c5bfd4",
+          "inputBg": "#f1eff5",
+          "textPrimary": "#1b1a29",
+          "textSecondary": "#4a4863",
+          "textMuted": "#787594",
+          "accentPrimary": "#b52846",
+          "focusRing": "#265ec2",
+          "statusRunning": "#265ec2",
+          "statusPartial": "#b45309"
+        },
+        "surface": {
+          "cardOpacity": 0.82,
+          "cardBlurPx": 14,
+          "cardRadiusPx": 12
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #faf9fc, #f1eff5 75%)",
+          "overlayColor": "#f1eff5",
+          "overlayOpacity": 0.16,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      }
+    }
+  },
+  {
+    "id": "arch-midcentury-pavilion",
+    "name": "Mid-Century Pavilion",
+    "nameZh": "中世纪现代亭",
+    "tagline": "Cantilevered Palm Springs roofline, breeze-block shadow geometry, and turquoise pool caustics.",
+    "defaultMode": "light",
+    "fonts": {
+      "header": "'Avenir Next', 'Helvetica Neue', system-ui, sans-serif",
+      "body": "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+      "code": "ui-monospace, SFMono-Regular, Menlo, monospace"
+    },
+    "variants": {
+      "dark": {
+        "label": "Dark",
+        "labelZh": "深色",
+        "colors": {
+          "pageBg": "#14191e",
+          "cardBg": "#26313b",
+          "cardBorder": "#465866",
+          "inputBg": "#14191e",
+          "textPrimary": "#f5f2ea",
+          "textSecondary": "#c5cdd4",
+          "textMuted": "#8694a0",
+          "accentPrimary": "#eb7a44",
+          "focusRing": "#3ec9c2",
+          "statusRunning": "#3ec9c2",
+          "statusPartial": "#fbbf24"
+        },
+        "surface": {
+          "cardOpacity": 0.76,
+          "cardBlurPx": 12,
+          "cardRadiusPx": 10
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #1e262e, #14191e 75%)",
+          "overlayColor": "#14191e",
+          "overlayOpacity": 0.22,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      },
+      "light": {
+        "label": "Light",
+        "labelZh": "浅色",
+        "colors": {
+          "pageBg": "#f5f0e6",
+          "cardBg": "#fcf9f2",
+          "cardBorder": "#d1c5b0",
+          "inputBg": "#f5f0e6",
+          "textPrimary": "#1f262c",
+          "textSecondary": "#4d5963",
+          "textMuted": "#7b8791",
+          "accentPrimary": "#c95824",
+          "focusRing": "#1b8a85",
+          "statusRunning": "#1b8a85",
+          "statusPartial": "#b45309"
+        },
+        "surface": {
+          "cardOpacity": 0.82,
+          "cardBlurPx": 12,
+          "cardRadiusPx": 10
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #fcf9f2, #f5f0e6 75%)",
+          "overlayColor": "#f5f0e6",
+          "overlayOpacity": 0.16,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      }
+    }
+  },
+  {
+    "id": "arch-moorish-alhambra",
+    "name": "Alhambra Zellige",
+    "nameZh": "摩尔几何宫",
+    "tagline": "Intricate Islamic girih star tessellation, horseshoe arches, and courtyard fountain ripples.",
+    "defaultMode": "light",
+    "fonts": {
+      "header": "Georgia, 'Times New Roman', serif",
+      "body": "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+      "code": "ui-monospace, SFMono-Regular, Menlo, monospace"
+    },
+    "variants": {
+      "dark": {
+        "label": "Dark",
+        "labelZh": "深色",
+        "colors": {
+          "pageBg": "#101b1e",
+          "cardBg": "#1f3338",
+          "cardBorder": "#3d5e63",
+          "inputBg": "#101b1e",
+          "textPrimary": "#f6efe2",
+          "textSecondary": "#c4d1cc",
+          "textMuted": "#829994",
+          "accentPrimary": "#e0a54b",
+          "focusRing": "#47c4b8",
+          "statusRunning": "#47c4b8",
+          "statusPartial": "#fbbf24"
+        },
+        "surface": {
+          "cardOpacity": 0.76,
+          "cardBlurPx": 14,
+          "cardRadiusPx": 14
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #17272b, #101b1e 75%)",
+          "overlayColor": "#101b1e",
+          "overlayOpacity": 0.22,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      },
+      "light": {
+        "label": "Light",
+        "labelZh": "浅色",
+        "colors": {
+          "pageBg": "#f5efe4",
+          "cardBg": "#fcf9f2",
+          "cardBorder": "#cfc0a8",
+          "inputBg": "#f5efe4",
+          "textPrimary": "#1d2b2e",
+          "textSecondary": "#495e61",
+          "textMuted": "#768b8c",
+          "accentPrimary": "#a86c1e",
+          "focusRing": "#1e857d",
+          "statusRunning": "#1e857d",
+          "statusPartial": "#b45309"
+        },
+        "surface": {
+          "cardOpacity": 0.82,
+          "cardBlurPx": 14,
+          "cardRadiusPx": 14
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #fcf9f2, #f5efe4 75%)",
+          "overlayColor": "#f5efe4",
+          "overlayOpacity": 0.16,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      }
+    }
+  },
+  {
+    "id": "arch-parametric-ribbon",
+    "name": "Parametric Ribbon",
+    "nameZh": "参数化流体",
+    "tagline": "Algorithmic fluid contour splines, sculptural mesh ribbons, and skylight caustic gradients.",
+    "defaultMode": "light",
+    "fonts": {
+      "header": "'Avenir Next', 'Helvetica Neue', system-ui, sans-serif",
+      "body": "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+      "code": "ui-monospace, SFMono-Regular, Menlo, monospace"
+    },
+    "variants": {
+      "dark": {
+        "label": "Dark",
+        "labelZh": "深色",
+        "colors": {
+          "pageBg": "#0d121c",
+          "cardBg": "#1b2538",
+          "cardBorder": "#354666",
+          "inputBg": "#0d121c",
+          "textPrimary": "#f2f6ff",
+          "textSecondary": "#becae0",
+          "textMuted": "#7e90b3",
+          "accentPrimary": "#4cb8ff",
+          "focusRing": "#9a7bff",
+          "statusRunning": "#9a7bff",
+          "statusPartial": "#fbbf24"
+        },
+        "surface": {
+          "cardOpacity": 0.76,
+          "cardBlurPx": 18,
+          "cardRadiusPx": 22
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #141c2b, #0d121c 75%)",
+          "overlayColor": "#0d121c",
+          "overlayOpacity": 0.22,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      },
+      "light": {
+        "label": "Light",
+        "labelZh": "浅色",
+        "colors": {
+          "pageBg": "#eef3f9",
+          "cardBg": "#f9fbfe",
+          "cardBorder": "#c2cfe3",
+          "inputBg": "#eef3f9",
+          "textPrimary": "#162033",
+          "textSecondary": "#455570",
+          "textMuted": "#7384a1",
+          "accentPrimary": "#1d74c9",
+          "focusRing": "#6948c7",
+          "statusRunning": "#6948c7",
+          "statusPartial": "#b45309"
+        },
+        "surface": {
+          "cardOpacity": 0.82,
+          "cardBlurPx": 18,
+          "cardRadiusPx": 22
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #f9fbfe, #eef3f9 75%)",
+          "overlayColor": "#eef3f9",
+          "overlayOpacity": 0.16,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      }
+    }
+  },
+  {
+    "id": "arch-tang-timber",
+    "name": "Tang Dougong Pavilion",
+    "nameZh": "唐风斗拱",
+    "tagline": "Upturned pagoda eaves, vermilion dougong brackets, misty mountain ink, and warm lanterns.",
+    "defaultMode": "dark",
+    "fonts": {
+      "header": "Georgia, 'Times New Roman', serif",
+      "body": "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+      "code": "ui-monospace, SFMono-Regular, Menlo, monospace"
+    },
+    "variants": {
+      "dark": {
+        "label": "Dark",
+        "labelZh": "深色",
+        "colors": {
+          "pageBg": "#141214",
+          "cardBg": "#2b2426",
+          "cardBorder": "#544244",
+          "inputBg": "#141214",
+          "textPrimary": "#f5ece0",
+          "textSecondary": "#cfbda8",
+          "textMuted": "#948178",
+          "accentPrimary": "#d94a3d",
+          "focusRing": "#5ab3a8",
+          "statusRunning": "#5ab3a8",
+          "statusPartial": "#fbbf24"
+        },
+        "surface": {
+          "cardOpacity": 0.76,
+          "cardBlurPx": 14,
+          "cardRadiusPx": 10
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #211c1e, #141214 75%)",
+          "overlayColor": "#141214",
+          "overlayOpacity": 0.22,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      },
+      "light": {
+        "label": "Light",
+        "labelZh": "浅色",
+        "colors": {
+          "pageBg": "#f4ede2",
+          "cardBg": "#fbf7ef",
+          "cardBorder": "#cfc0ab",
+          "inputBg": "#f4ede2",
+          "textPrimary": "#261c1a",
+          "textSecondary": "#594540",
+          "textMuted": "#87726b",
+          "accentPrimary": "#b33227",
+          "focusRing": "#2a7a72",
+          "statusRunning": "#2a7a72",
+          "statusPartial": "#b45309"
+        },
+        "surface": {
+          "cardOpacity": 0.82,
+          "cardBlurPx": 14,
+          "cardRadiusPx": 10
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #fbf7ef, #f4ede2 75%)",
+          "overlayColor": "#f4ede2",
+          "overlayOpacity": 0.16,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      }
+    }
+  },
+  {
+    "id": "arch-victorian-glasshouse",
+    "name": "Victorian Conservatory",
+    "nameZh": "维多利亚玻璃花房",
+    "tagline": "Wrought-iron arched conservatory ribs, luminous glass panes, and silhouetted botanical ferns.",
+    "defaultMode": "light",
+    "fonts": {
+      "header": "Georgia, 'Times New Roman', serif",
+      "body": "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+      "code": "ui-monospace, SFMono-Regular, Menlo, monospace"
+    },
+    "variants": {
+      "dark": {
+        "label": "Dark",
+        "labelZh": "深色",
+        "colors": {
+          "pageBg": "#0f1a18",
+          "cardBg": "#1e332f",
+          "cardBorder": "#3a5c54",
+          "inputBg": "#0f1a18",
+          "textPrimary": "#eff5f0",
+          "textSecondary": "#bed1c7",
+          "textMuted": "#7f9c90",
+          "accentPrimary": "#58c996",
+          "focusRing": "#7dc4e8",
+          "statusRunning": "#7dc4e8",
+          "statusPartial": "#fbbf24"
+        },
+        "surface": {
+          "cardOpacity": 0.76,
+          "cardBlurPx": 14,
+          "cardRadiusPx": 14
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #162623, #0f1a18 75%)",
+          "overlayColor": "#0f1a18",
+          "overlayOpacity": 0.22,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      },
+      "light": {
+        "label": "Light",
+        "labelZh": "浅色",
+        "colors": {
+          "pageBg": "#edf4f0",
+          "cardBg": "#f7fbf9",
+          "cardBorder": "#bcd1c6",
+          "inputBg": "#edf4f0",
+          "textPrimary": "#182924",
+          "textSecondary": "#425c54",
+          "textMuted": "#6e8a80",
+          "accentPrimary": "#227a56",
+          "focusRing": "#2f7da3",
+          "statusRunning": "#2f7da3",
+          "statusPartial": "#b45309"
+        },
+        "surface": {
+          "cardOpacity": 0.82,
+          "cardBlurPx": 14,
+          "cardRadiusPx": 14
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #f7fbf9, #edf4f0 75%)",
+          "overlayColor": "#edf4f0",
+          "overlayOpacity": 0.16,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      }
+    }
+  },
+  {
+    "id": "art-baroque-chiaroscuro",
+    "name": "Baroque Chiaroscuro",
+    "nameZh": "巴洛克明暗",
+    "tagline": "Caravaggio diagonal light shafts slicing velvet shadow with gilded baroque scrollwork.",
+    "defaultMode": "dark",
+    "fonts": {
+      "header": "Georgia, 'Times New Roman', serif",
+      "body": "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+      "code": "ui-monospace, SFMono-Regular, Menlo, monospace"
+    },
+    "variants": {
+      "dark": {
+        "label": "Dark",
+        "labelZh": "深色",
+        "colors": {
+          "pageBg": "#120d10",
+          "cardBg": "#24191e",
+          "cardBorder": "#4d353b",
+          "inputBg": "#120d10",
+          "textPrimary": "#f8ecd9",
+          "textSecondary": "#d6beaa",
+          "textMuted": "#9a7d76",
+          "accentPrimary": "#e5b24c",
+          "focusRing": "#c94c5b",
+          "statusRunning": "#c94c5b",
+          "statusPartial": "#fbbf24"
+        },
+        "surface": {
+          "cardOpacity": 0.76,
+          "cardBlurPx": 14,
+          "cardRadiusPx": 14
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #1c1418, #120d10 75%)",
+          "overlayColor": "#120d10",
+          "overlayOpacity": 0.22,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      },
+      "light": {
+        "label": "Light",
+        "labelZh": "浅色",
+        "colors": {
+          "pageBg": "#f5ede4",
+          "cardBg": "#fcf8f2",
+          "cardBorder": "#d3bfa9",
+          "inputBg": "#f5ede4",
+          "textPrimary": "#241819",
+          "textSecondary": "#553d3d",
+          "textMuted": "#846866",
+          "accentPrimary": "#9a5d1c",
+          "focusRing": "#8f2c3c",
+          "statusRunning": "#8f2c3c",
+          "statusPartial": "#b45309"
+        },
+        "surface": {
+          "cardOpacity": 0.82,
+          "cardBlurPx": 14,
+          "cardRadiusPx": 14
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #fcf8f2, #f5ede4 75%)",
+          "overlayColor": "#f5ede4",
+          "overlayOpacity": 0.16,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      }
+    }
+  },
+  {
+    "id": "art-bauhaus-kinetic",
+    "name": "Bauhaus Kinetic",
+    "nameZh": "包豪斯动感",
+    "tagline": "Kandinsky & Moholy-Nagy primary-color geometry, crisp constructivist bars, and balanced motion.",
+    "defaultMode": "light",
+    "fonts": {
+      "header": "'Futura', 'Avenir Next', system-ui, sans-serif",
+      "body": "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+      "code": "ui-monospace, SFMono-Regular, Menlo, monospace"
+    },
+    "variants": {
+      "dark": {
+        "label": "Dark",
+        "labelZh": "深色",
+        "colors": {
+          "pageBg": "#121318",
+          "cardBg": "#22252e",
+          "cardBorder": "#3d4252",
+          "inputBg": "#121318",
+          "textPrimary": "#f4f4f0",
+          "textSecondary": "#c4c6cf",
+          "textMuted": "#878a99",
+          "accentPrimary": "#e6392e",
+          "focusRing": "#2b6be6",
+          "statusRunning": "#2b6be6",
+          "statusPartial": "#fbbf24"
+        },
+        "surface": {
+          "cardOpacity": 0.76,
+          "cardBlurPx": 8,
+          "cardRadiusPx": 6
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #1b1d24, #121318 75%)",
+          "overlayColor": "#121318",
+          "overlayOpacity": 0.22,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      },
+      "light": {
+        "label": "Light",
+        "labelZh": "浅色",
+        "colors": {
+          "pageBg": "#f2efe6",
+          "cardBg": "#faf8f2",
+          "cardBorder": "#c8c2b2",
+          "inputBg": "#f2efe6",
+          "textPrimary": "#16171c",
+          "textSecondary": "#444754",
+          "textMuted": "#727585",
+          "accentPrimary": "#d42b22",
+          "focusRing": "#1e56c2",
+          "statusRunning": "#1e56c2",
+          "statusPartial": "#b45309"
+        },
+        "surface": {
+          "cardOpacity": 0.82,
+          "cardBlurPx": 8,
+          "cardRadiusPx": 6
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #faf8f2, #f2efe6 75%)",
+          "overlayColor": "#f2efe6",
+          "overlayOpacity": 0.16,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      }
+    }
+  },
+  {
+    "id": "art-cubist-prism",
+    "name": "Analytical Cubism",
+    "nameZh": "立体主义棱镜",
+    "tagline": "Braque and Picasso faceted intersecting planes, warm ochre and slate collage shards.",
+    "defaultMode": "dark",
+    "fonts": {
+      "header": "Futura, Helvetica Neue, sans-serif",
+      "body": "Inter, system-ui, sans-serif",
+      "code": "JetBrains Mono, monospace"
+    },
+    "variants": {
+      "dark": {
+        "label": "Dark",
+        "labelZh": "深色",
+        "colors": {
+          "pageBg": "#181513",
+          "cardBg": "#27221e",
+          "cardBorder": "#4a4139",
+          "inputBg": "#302a25",
+          "textPrimary": "#f2eadc",
+          "textSecondary": "#cfc4b4",
+          "textMuted": "#94887c",
+          "accentPrimary": "#d99b4e",
+          "focusRing": "#6b9aa8",
+          "statusRunning": "#6b9aa8",
+          "statusPartial": "#d99b4e"
+        },
+        "surface": {
+          "cardOpacity": 0.82,
+          "cardBlurPx": 10,
+          "cardRadiusPx": 4
+        },
+        "background": {
+          "fallbackGradient": "linear-gradient(135deg, #181513 0%, #2b241f 100%)",
+          "overlayColor": "#181513",
+          "overlayOpacity": 0.22,
+          "iframeOpacity": 0.92,
+          "respectReducedMotion": true
+        }
+      },
+      "light": {
+        "label": "Light",
+        "labelZh": "浅色",
+        "colors": {
+          "pageBg": "#f2ece1",
+          "cardBg": "#ffffff",
+          "cardBorder": "#d6cbb8",
+          "inputBg": "#e6decb",
+          "textPrimary": "#241f1b",
+          "textSecondary": "#524840",
+          "textMuted": "#82776d",
+          "accentPrimary": "#b57526",
+          "focusRing": "#3a7485",
+          "statusRunning": "#3a7485",
+          "statusPartial": "#b57526"
+        },
+        "surface": {
+          "cardOpacity": 0.86,
+          "cardBlurPx": 10,
+          "cardRadiusPx": 4
+        },
+        "background": {
+          "fallbackGradient": "linear-gradient(135deg, #f5efe4 0%, #e4d9c5 100%)",
+          "overlayColor": "#f2ece1",
+          "overlayOpacity": 0.18,
+          "iframeOpacity": 0.88,
+          "respectReducedMotion": true
+        }
+      }
+    }
+  },
+  {
+    "id": "art-destijl-mondrian",
+    "name": "De Stijl Grid",
+    "nameZh": "风格派构成",
+    "tagline": "Piet Mondrian asymmetric black orthogonal mullions with gently breathing primary color planes.",
+    "defaultMode": "light",
+    "fonts": {
+      "header": "Futura, Helvetica Neue, sans-serif",
+      "body": "Inter, system-ui, sans-serif",
+      "code": "JetBrains Mono, monospace"
+    },
+    "variants": {
+      "dark": {
+        "label": "Dark",
+        "labelZh": "深色",
+        "colors": {
+          "pageBg": "#121317",
+          "cardBg": "#1e2028",
+          "cardBorder": "#3a3e4d",
+          "inputBg": "#242730",
+          "textPrimary": "#f5f3ec",
+          "textSecondary": "#cccac2",
+          "textMuted": "#8a8880",
+          "accentPrimary": "#e6392e",
+          "focusRing": "#2e6be6",
+          "statusRunning": "#2e6be6",
+          "statusPartial": "#f0c419"
+        },
+        "surface": {
+          "cardOpacity": 0.84,
+          "cardBlurPx": 8,
+          "cardRadiusPx": 2
+        },
+        "background": {
+          "fallbackGradient": "linear-gradient(180deg, #121317 0%, #191b22 100%)",
+          "overlayColor": "#121317",
+          "overlayOpacity": 0.2,
+          "iframeOpacity": 0.9,
+          "respectReducedMotion": true
+        }
+      },
+      "light": {
+        "label": "Light",
+        "labelZh": "浅色",
+        "colors": {
+          "pageBg": "#f5f3ec",
+          "cardBg": "#ffffff",
+          "cardBorder": "#1a1a1a",
+          "inputBg": "#ebe8df",
+          "textPrimary": "#141414",
+          "textSecondary": "#454440",
+          "textMuted": "#73716b",
+          "accentPrimary": "#d92b2b",
+          "focusRing": "#1d52b8",
+          "statusRunning": "#1d52b8",
+          "statusPartial": "#cfa30e"
+        },
+        "surface": {
+          "cardOpacity": 0.9,
+          "cardBlurPx": 6,
+          "cardRadiusPx": 2
+        },
+        "background": {
+          "fallbackGradient": "linear-gradient(180deg, #f7f5ee 0%, #ece9df 100%)",
+          "overlayColor": "#f5f3ec",
+          "overlayOpacity": 0.16,
+          "iframeOpacity": 0.88,
+          "respectReducedMotion": true
+        }
+      }
+    }
+  },
+  {
+    "id": "art-expressionist-starry",
+    "name": "Post-Impressionist Swirl",
+    "nameZh": "星夜旋涡",
+    "tagline": "Van Gogh turbulent impasto sky eddies, glowing star halos, and flaming cypress silhouette.",
+    "defaultMode": "dark",
+    "fonts": {
+      "header": "Playfair Display, Georgia, serif",
+      "body": "Inter, system-ui, sans-serif",
+      "code": "JetBrains Mono, monospace"
+    },
+    "variants": {
+      "dark": {
+        "label": "Dark",
+        "labelZh": "深色",
+        "colors": {
+          "pageBg": "#0c1933",
+          "cardBg": "#142952",
+          "cardBorder": "#2a4a80",
+          "inputBg": "#1a3363",
+          "textPrimary": "#faf3dc",
+          "textSecondary": "#c7d8f0",
+          "textMuted": "#7592bd",
+          "accentPrimary": "#f5c842",
+          "focusRing": "#4da6e8",
+          "statusRunning": "#4da6e8",
+          "statusPartial": "#f5c842"
+        },
+        "surface": {
+          "cardOpacity": 0.78,
+          "cardBlurPx": 12,
+          "cardRadiusPx": 12
+        },
+        "background": {
+          "fallbackGradient": "linear-gradient(160deg, #0b1936 0%, #163361 100%)",
+          "overlayColor": "#0c1933",
+          "overlayOpacity": 0.22,
+          "iframeOpacity": 0.94,
+          "respectReducedMotion": true
+        }
+      },
+      "light": {
+        "label": "Light",
+        "labelZh": "浅色",
+        "colors": {
+          "pageBg": "#eef3fa",
+          "cardBg": "#ffffff",
+          "cardBorder": "#c2d3eb",
+          "inputBg": "#e3ecf7",
+          "textPrimary": "#11213d",
+          "textSecondary": "#385075",
+          "textMuted": "#667fa3",
+          "accentPrimary": "#c78f0a",
+          "focusRing": "#2272ba",
+          "statusRunning": "#2272ba",
+          "statusPartial": "#c78f0a"
+        },
+        "surface": {
+          "cardOpacity": 0.86,
+          "cardBlurPx": 12,
+          "cardRadiusPx": 12
+        },
+        "background": {
+          "fallbackGradient": "linear-gradient(160deg, #edf4fc 0%, #dce8f7 100%)",
+          "overlayColor": "#eef3fa",
+          "overlayOpacity": 0.2,
+          "iframeOpacity": 0.88,
+          "respectReducedMotion": true
+        }
+      }
+    }
+  },
+  {
+    "id": "art-futurist-velocity",
+    "name": "Futurist Velocity",
+    "nameZh": "未来主义极速",
+    "tagline": "Italian Futurism diagonal speed-lines, kinetic motion echoes, and brass-crimson angular arcs.",
+    "defaultMode": "dark",
+    "fonts": {
+      "header": "Futura, Impact, sans-serif",
+      "body": "Inter, system-ui, sans-serif",
+      "code": "JetBrains Mono, monospace"
+    },
+    "variants": {
+      "dark": {
+        "label": "Dark",
+        "labelZh": "深色",
+        "colors": {
+          "pageBg": "#111218",
+          "cardBg": "#1d202b",
+          "cardBorder": "#383e54",
+          "inputBg": "#242836",
+          "textPrimary": "#f7f3eb",
+          "textSecondary": "#cdd2e0",
+          "textMuted": "#868b9c",
+          "accentPrimary": "#eb4b38",
+          "focusRing": "#3a86e8",
+          "statusRunning": "#3a86e8",
+          "statusPartial": "#f2be38"
+        },
+        "surface": {
+          "cardOpacity": 0.8,
+          "cardBlurPx": 10,
+          "cardRadiusPx": 4
+        },
+        "background": {
+          "fallbackGradient": "linear-gradient(135deg, #111218 0%, #1d2233 100%)",
+          "overlayColor": "#111218",
+          "overlayOpacity": 0.22,
+          "iframeOpacity": 0.92,
+          "respectReducedMotion": true
+        }
+      },
+      "light": {
+        "label": "Light",
+        "labelZh": "浅色",
+        "colors": {
+          "pageBg": "#f5f2eb",
+          "cardBg": "#ffffff",
+          "cardBorder": "#d4d0c5",
+          "inputBg": "#e8e4da",
+          "textPrimary": "#161822",
+          "textSecondary": "#474b5c",
+          "textMuted": "#7c8091",
+          "accentPrimary": "#cc3322",
+          "focusRing": "#2266c7",
+          "statusRunning": "#2266c7",
+          "statusPartial": "#bf8d10"
+        },
+        "surface": {
+          "cardOpacity": 0.86,
+          "cardBlurPx": 10,
+          "cardRadiusPx": 4
+        },
+        "background": {
+          "fallbackGradient": "linear-gradient(135deg, #faf7f0 0%, #e6eaf5 100%)",
+          "overlayColor": "#f5f2eb",
+          "overlayOpacity": 0.18,
+          "iframeOpacity": 0.88,
+          "respectReducedMotion": true
+        }
+      }
+    }
+  },
+  {
+    "id": "art-impressionist-giverny",
+    "name": "Giverny Light",
+    "nameZh": "印象派光影",
+    "tagline": "Monet broken-color brushstrokes, shimmering lily-pond ripples, and sunlit willow reflections.",
+    "defaultMode": "light",
+    "fonts": {
+      "header": "Georgia, 'Times New Roman', serif",
+      "body": "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+      "code": "ui-monospace, SFMono-Regular, Menlo, monospace"
+    },
+    "variants": {
+      "dark": {
+        "label": "Dark",
+        "labelZh": "深色",
+        "colors": {
+          "pageBg": "#101b24",
+          "cardBg": "#1e3240",
+          "cardBorder": "#38576b",
+          "inputBg": "#101b24",
+          "textPrimary": "#eef6f5",
+          "textSecondary": "#bbd4d6",
+          "textMuted": "#7da0a6",
+          "accentPrimary": "#6ed4b8",
+          "focusRing": "#94b8ff",
+          "statusRunning": "#94b8ff",
+          "statusPartial": "#fbbf24"
+        },
+        "surface": {
+          "cardOpacity": 0.76,
+          "cardBlurPx": 16,
+          "cardRadiusPx": 16
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #172733, #101b24 75%)",
+          "overlayColor": "#101b24",
+          "overlayOpacity": 0.22,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      },
+      "light": {
+        "label": "Light",
+        "labelZh": "浅色",
+        "colors": {
+          "pageBg": "#eef4f1",
+          "cardBg": "#f8fcfb",
+          "cardBorder": "#bed3cc",
+          "inputBg": "#eef4f1",
+          "textPrimary": "#1d2f33",
+          "textSecondary": "#466266",
+          "textMuted": "#6f8c8f",
+          "accentPrimary": "#2e8575",
+          "focusRing": "#4c72b8",
+          "statusRunning": "#4c72b8",
+          "statusPartial": "#b45309"
+        },
+        "surface": {
+          "cardOpacity": 0.82,
+          "cardBlurPx": 16,
+          "cardRadiusPx": 16
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #f8fcfb, #eef4f1 75%)",
+          "overlayColor": "#eef4f1",
+          "overlayOpacity": 0.16,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      }
+    }
+  },
+  {
+    "id": "art-lascaux-ochre",
+    "name": "Lascaux Ochre",
+    "nameZh": "拉斯科岩画",
+    "tagline": "Flickering torchlight over limestone cave walls, ochre mineral herds, and charcoal contours.",
+    "defaultMode": "dark",
+    "fonts": {
+      "header": "Georgia, 'Times New Roman', serif",
+      "body": "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+      "code": "ui-monospace, SFMono-Regular, Menlo, monospace"
+    },
+    "variants": {
+      "dark": {
+        "label": "Dark",
+        "labelZh": "深色",
+        "colors": {
+          "pageBg": "#18120e",
+          "cardBg": "#2b2019",
+          "cardBorder": "#4f3a2c",
+          "inputBg": "#18120e",
+          "textPrimary": "#f5e8d6",
+          "textSecondary": "#d4bfa8",
+          "textMuted": "#9c836c",
+          "accentPrimary": "#e07a3f",
+          "focusRing": "#f4b961",
+          "statusRunning": "#f4b961",
+          "statusPartial": "#fbbf24"
+        },
+        "surface": {
+          "cardOpacity": 0.76,
+          "cardBlurPx": 12,
+          "cardRadiusPx": 12
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #241b15, #18120e 75%)",
+          "overlayColor": "#18120e",
+          "overlayOpacity": 0.22,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      },
+      "light": {
+        "label": "Light",
+        "labelZh": "浅色",
+        "colors": {
+          "pageBg": "#f3e7d5",
+          "cardBg": "#fbf3e6",
+          "cardBorder": "#d2ba9b",
+          "inputBg": "#f3e7d5",
+          "textPrimary": "#2a1e16",
+          "textSecondary": "#574132",
+          "textMuted": "#846955",
+          "accentPrimary": "#b84f22",
+          "focusRing": "#8f3d1e",
+          "statusRunning": "#8f3d1e",
+          "statusPartial": "#b45309"
+        },
+        "surface": {
+          "cardOpacity": 0.82,
+          "cardBlurPx": 12,
+          "cardRadiusPx": 12
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #fbf3e6, #f3e7d5 75%)",
+          "overlayColor": "#f3e7d5",
+          "overlayOpacity": 0.16,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      }
+    }
+  },
+  {
+    "id": "art-nouveau-mucha",
+    "name": "Mucha Botanical",
+    "nameZh": "新艺术流金",
+    "tagline": "Alphonse Mucha gilded circular halo arches, whiplash botanical vines, and stained-glass borders.",
+    "defaultMode": "light",
+    "fonts": {
+      "header": "Georgia, 'Times New Roman', serif",
+      "body": "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+      "code": "ui-monospace, SFMono-Regular, Menlo, monospace"
+    },
+    "variants": {
+      "dark": {
+        "label": "Dark",
+        "labelZh": "深色",
+        "colors": {
+          "pageBg": "#141917",
+          "cardBg": "#26302b",
+          "cardBorder": "#4b5c51",
+          "inputBg": "#141917",
+          "textPrimary": "#f4ecd6",
+          "textSecondary": "#c9c4ae",
+          "textMuted": "#8d8e7b",
+          "accentPrimary": "#d9ae54",
+          "focusRing": "#6ec2a8",
+          "statusRunning": "#6ec2a8",
+          "statusPartial": "#fbbf24"
+        },
+        "surface": {
+          "cardOpacity": 0.76,
+          "cardBlurPx": 14,
+          "cardRadiusPx": 18
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #1e2622, #141917 75%)",
+          "overlayColor": "#141917",
+          "overlayOpacity": 0.22,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      },
+      "light": {
+        "label": "Light",
+        "labelZh": "浅色",
+        "colors": {
+          "pageBg": "#f4eee0",
+          "cardBg": "#fbf7ec",
+          "cardBorder": "#cbbda0",
+          "inputBg": "#f4eee0",
+          "textPrimary": "#222923",
+          "textSecondary": "#4c574d",
+          "textMuted": "#7a8275",
+          "accentPrimary": "#9e7322",
+          "focusRing": "#2f7d68",
+          "statusRunning": "#2f7d68",
+          "statusPartial": "#b45309"
+        },
+        "surface": {
+          "cardOpacity": 0.82,
+          "cardBlurPx": 14,
+          "cardRadiusPx": 18
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #fbf7ec, #f4eee0 75%)",
+          "overlayColor": "#f4eee0",
+          "overlayOpacity": 0.16,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      }
+    }
+  },
+  {
+    "id": "art-op-kinetic",
+    "name": "Op Art Illusion",
+    "nameZh": "欧普幻动",
+    "tagline": "Bridget Riley undulating optical wave ribbons and breathing concentric moiré interference fields.",
+    "defaultMode": "dark",
+    "fonts": {
+      "header": "'Futura', 'Avenir Next', system-ui, sans-serif",
+      "body": "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+      "code": "ui-monospace, SFMono-Regular, Menlo, monospace"
+    },
+    "variants": {
+      "dark": {
+        "label": "Dark",
+        "labelZh": "深色",
+        "colors": {
+          "pageBg": "#0d0e12",
+          "cardBg": "#1e2029",
+          "cardBorder": "#3d4052",
+          "inputBg": "#0d0e12",
+          "textPrimary": "#f7f8fa",
+          "textSecondary": "#c7cad4",
+          "textMuted": "#868a99",
+          "accentPrimary": "#00d4c2",
+          "focusRing": "#ff4d8d",
+          "statusRunning": "#ff4d8d",
+          "statusPartial": "#fbbf24"
+        },
+        "surface": {
+          "cardOpacity": 0.76,
+          "cardBlurPx": 10,
+          "cardRadiusPx": 8
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #17181f, #0d0e12 75%)",
+          "overlayColor": "#0d0e12",
+          "overlayOpacity": 0.22,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      },
+      "light": {
+        "label": "Light",
+        "labelZh": "浅色",
+        "colors": {
+          "pageBg": "#f4f5f7",
+          "cardBg": "#ffffff",
+          "cardBorder": "#c4c8d4",
+          "inputBg": "#f4f5f7",
+          "textPrimary": "#11131a",
+          "textSecondary": "#434757",
+          "textMuted": "#73788a",
+          "accentPrimary": "#00857a",
+          "focusRing": "#c92662",
+          "statusRunning": "#c92662",
+          "statusPartial": "#b45309"
+        },
+        "surface": {
+          "cardOpacity": 0.82,
+          "cardBlurPx": 10,
+          "cardRadiusPx": 8
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #ffffff, #f4f5f7 75%)",
+          "overlayColor": "#f4f5f7",
+          "overlayOpacity": 0.16,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      }
+    }
+  },
+  {
+    "id": "art-pop-halftone",
+    "name": "Pop Art Halftone",
+    "nameZh": "波普半调",
+    "tagline": "Lichtenstein Ben-Day halftone dot fields, comic sunburst rays, and CMYK print registration.",
+    "defaultMode": "light",
+    "fonts": {
+      "header": "Impact, Futura, sans-serif",
+      "body": "Inter, system-ui, sans-serif",
+      "code": "JetBrains Mono, monospace"
+    },
+    "variants": {
+      "dark": {
+        "label": "Dark",
+        "labelZh": "深色",
+        "colors": {
+          "pageBg": "#14121d",
+          "cardBg": "#242036",
+          "cardBorder": "#49406b",
+          "inputBg": "#2b2640",
+          "textPrimary": "#fff9e6",
+          "textSecondary": "#d6cfe6",
+          "textMuted": "#948ca8",
+          "accentPrimary": "#ff2e63",
+          "focusRing": "#00d4ff",
+          "statusRunning": "#00d4ff",
+          "statusPartial": "#ffd60a"
+        },
+        "surface": {
+          "cardOpacity": 0.82,
+          "cardBlurPx": 8,
+          "cardRadiusPx": 8
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 50% 50%, #2b1a42 0%, #14121d 70%)",
+          "overlayColor": "#14121d",
+          "overlayOpacity": 0.22,
+          "iframeOpacity": 0.92,
+          "respectReducedMotion": true
+        }
+      },
+      "light": {
+        "label": "Light",
+        "labelZh": "浅色",
+        "colors": {
+          "pageBg": "#fff5d6",
+          "cardBg": "#ffffff",
+          "cardBorder": "#141414",
+          "inputBg": "#f7eed2",
+          "textPrimary": "#141414",
+          "textSecondary": "#403d35",
+          "textMuted": "#736e62",
+          "accentPrimary": "#e61952",
+          "focusRing": "#0099cc",
+          "statusRunning": "#0099cc",
+          "statusPartial": "#d4a300"
+        },
+        "surface": {
+          "cardOpacity": 0.9,
+          "cardBlurPx": 6,
+          "cardRadiusPx": 8
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 50% 50%, #fff9db 0%, #ffe699 75%)",
+          "overlayColor": "#fff5d6",
+          "overlayOpacity": 0.18,
+          "iframeOpacity": 0.88,
+          "respectReducedMotion": true
+        }
+      }
+    }
+  },
+  {
+    "id": "art-renaissance-sfumato",
+    "name": "Florentine Perspective",
+    "nameZh": "佛罗伦萨透视",
+    "tagline": "Brunelleschi linear perspective, Vitruvian compass arcs, and warm sfumato studio light.",
+    "defaultMode": "light",
+    "fonts": {
+      "header": "Georgia, 'Times New Roman', serif",
+      "body": "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+      "code": "ui-monospace, SFMono-Regular, Menlo, monospace"
+    },
+    "variants": {
+      "dark": {
+        "label": "Dark",
+        "labelZh": "深色",
+        "colors": {
+          "pageBg": "#171311",
+          "cardBg": "#29211b",
+          "cardBorder": "#4e3f32",
+          "inputBg": "#171311",
+          "textPrimary": "#f6ebd8",
+          "textSecondary": "#d7c4a8",
+          "textMuted": "#9c8870",
+          "accentPrimary": "#d4a44c",
+          "focusRing": "#7eb6c9",
+          "statusRunning": "#7eb6c9",
+          "statusPartial": "#fbbf24"
+        },
+        "surface": {
+          "cardOpacity": 0.76,
+          "cardBlurPx": 14,
+          "cardRadiusPx": 10
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #221c18, #171311 75%)",
+          "overlayColor": "#171311",
+          "overlayOpacity": 0.22,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      },
+      "light": {
+        "label": "Light",
+        "labelZh": "浅色",
+        "colors": {
+          "pageBg": "#f4ecde",
+          "cardBg": "#fbf6ec",
+          "cardBorder": "#d2c0a1",
+          "inputBg": "#f4ecde",
+          "textPrimary": "#231c15",
+          "textSecondary": "#514335",
+          "textMuted": "#7f6e5c",
+          "accentPrimary": "#9c6b22",
+          "focusRing": "#2e6478",
+          "statusRunning": "#2e6478",
+          "statusPartial": "#b45309"
+        },
+        "surface": {
+          "cardOpacity": 0.82,
+          "cardBlurPx": 14,
+          "cardRadiusPx": 10
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #fbf6ec, #f4ecde 75%)",
+          "overlayColor": "#f4ecde",
+          "overlayOpacity": 0.16,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      }
+    }
+  },
+  {
+    "id": "art-rococo-salon",
+    "name": "Rococo Salon",
+    "nameZh": "洛可可沙龙",
+    "tagline": "Pastel Versailles sky silk, gilded boiserie filigree, and drifting rose petals.",
+    "defaultMode": "light",
+    "fonts": {
+      "header": "Georgia, 'Times New Roman', serif",
+      "body": "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+      "code": "ui-monospace, SFMono-Regular, Menlo, monospace"
+    },
+    "variants": {
+      "dark": {
+        "label": "Dark",
+        "labelZh": "深色",
+        "colors": {
+          "pageBg": "#191421",
+          "cardBg": "#2d243a",
+          "cardBorder": "#514166",
+          "inputBg": "#191421",
+          "textPrimary": "#faf0f5",
+          "textSecondary": "#d9c2d4",
+          "textMuted": "#9e87a6",
+          "accentPrimary": "#f29bb8",
+          "focusRing": "#8fd3e8",
+          "statusRunning": "#8fd3e8",
+          "statusPartial": "#fbbf24"
+        },
+        "surface": {
+          "cardOpacity": 0.76,
+          "cardBlurPx": 16,
+          "cardRadiusPx": 20
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #241d2f, #191421 75%)",
+          "overlayColor": "#191421",
+          "overlayOpacity": 0.22,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      },
+      "light": {
+        "label": "Light",
+        "labelZh": "浅色",
+        "colors": {
+          "pageBg": "#f9f2f4",
+          "cardBg": "#fff9fb",
+          "cardBorder": "#dec8d2",
+          "inputBg": "#f9f2f4",
+          "textPrimary": "#2e2230",
+          "textSecondary": "#614b63",
+          "textMuted": "#8e7690",
+          "accentPrimary": "#c96286",
+          "focusRing": "#4a9ab3",
+          "statusRunning": "#4a9ab3",
+          "statusPartial": "#b45309"
+        },
+        "surface": {
+          "cardOpacity": 0.82,
+          "cardBlurPx": 16,
+          "cardRadiusPx": 20
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #fff9fb, #f9f2f4 75%)",
+          "overlayColor": "#f9f2f4",
+          "overlayOpacity": 0.16,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      }
+    }
+  },
+  {
+    "id": "art-sumie-zen",
+    "name": "Sumi-e Ink Wash",
+    "nameZh": "水墨禅意",
+    "tagline": "Wet-on-wet sumi ink wash misty crags, calligraphic enso circle, and vermilion hanko seal.",
+    "defaultMode": "light",
+    "fonts": {
+      "header": "Noto Serif SC, Songti SC, Georgia, serif",
+      "body": "Inter, system-ui, sans-serif",
+      "code": "JetBrains Mono, monospace"
+    },
+    "variants": {
+      "dark": {
+        "label": "Dark",
+        "labelZh": "深色",
+        "colors": {
+          "pageBg": "#121417",
+          "cardBg": "#1e2226",
+          "cardBorder": "#383e45",
+          "inputBg": "#252a30",
+          "textPrimary": "#f0ece1",
+          "textSecondary": "#c4c0b6",
+          "textMuted": "#82807a",
+          "accentPrimary": "#e05242",
+          "focusRing": "#6e8a9c",
+          "statusRunning": "#6e8a9c",
+          "statusPartial": "#c9a65e"
+        },
+        "surface": {
+          "cardOpacity": 0.8,
+          "cardBlurPx": 12,
+          "cardRadiusPx": 8
+        },
+        "background": {
+          "fallbackGradient": "linear-gradient(180deg, #121417 0%, #1e2329 100%)",
+          "overlayColor": "#121417",
+          "overlayOpacity": 0.22,
+          "iframeOpacity": 0.92,
+          "respectReducedMotion": true
+        }
+      },
+      "light": {
+        "label": "Light",
+        "labelZh": "浅色",
+        "colors": {
+          "pageBg": "#f2ede2",
+          "cardBg": "#ffffff",
+          "cardBorder": "#d4cec0",
+          "inputBg": "#e8e3d6",
+          "textPrimary": "#1a1b1e",
+          "textSecondary": "#4b4d52",
+          "textMuted": "#7d7a72",
+          "accentPrimary": "#c93b2b",
+          "focusRing": "#465d6b",
+          "statusRunning": "#465d6b",
+          "statusPartial": "#997d42"
+        },
+        "surface": {
+          "cardOpacity": 0.86,
+          "cardBlurPx": 12,
+          "cardRadiusPx": 8
+        },
+        "background": {
+          "fallbackGradient": "linear-gradient(180deg, #f6f2e8 0%, #e5dfd1 100%)",
+          "overlayColor": "#f2ede2",
+          "overlayOpacity": 0.18,
+          "iframeOpacity": 0.88,
+          "respectReducedMotion": true
+        }
+      }
+    }
+  },
+  {
+    "id": "art-surreal-horizon",
+    "name": "Surreal Horizon",
+    "nameZh": "超现实地平线",
+    "tagline": "Dreamscape floating monoliths, impossible sky portals, and melting horizon ribbons.",
+    "defaultMode": "dark",
+    "fonts": {
+      "header": "Georgia, 'Times New Roman', serif",
+      "body": "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+      "code": "ui-monospace, SFMono-Regular, Menlo, monospace"
+    },
+    "variants": {
+      "dark": {
+        "label": "Dark",
+        "labelZh": "深色",
+        "colors": {
+          "pageBg": "#101424",
+          "cardBg": "#202745",
+          "cardBorder": "#3f4b78",
+          "inputBg": "#101424",
+          "textPrimary": "#f2f0fa",
+          "textSecondary": "#c1c3e0",
+          "textMuted": "#8489b3",
+          "accentPrimary": "#f09c54",
+          "focusRing": "#74c2f5",
+          "statusRunning": "#74c2f5",
+          "statusPartial": "#fbbf24"
+        },
+        "surface": {
+          "cardOpacity": 0.76,
+          "cardBlurPx": 16,
+          "cardRadiusPx": 16
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #181e36, #101424 75%)",
+          "overlayColor": "#101424",
+          "overlayOpacity": 0.22,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      },
+      "light": {
+        "label": "Light",
+        "labelZh": "浅色",
+        "colors": {
+          "pageBg": "#e8eff7",
+          "cardBg": "#f6f9fd",
+          "cardBorder": "#bacae0",
+          "inputBg": "#e8eff7",
+          "textPrimary": "#192238",
+          "textSecondary": "#445473",
+          "textMuted": "#7081a3",
+          "accentPrimary": "#c46c23",
+          "focusRing": "#2a7ab5",
+          "statusRunning": "#2a7ab5",
+          "statusPartial": "#b45309"
+        },
+        "surface": {
+          "cardOpacity": 0.82,
+          "cardBlurPx": 16,
+          "cardRadiusPx": 16
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #f6f9fd, #e8eff7 75%)",
+          "overlayColor": "#e8eff7",
+          "overlayOpacity": 0.16,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      }
+    }
+  },
+  {
+    "id": "art-ukiyoe-wave",
+    "name": "Ukiyo-e Woodblock",
+    "nameZh": "浮世绘浪涛",
+    "tagline": "Hokusai Prussian-blue woodblock waves, distant Mount Fuji, vermilion seal sun, and sakura.",
+    "defaultMode": "light",
+    "fonts": {
+      "header": "Georgia, 'Times New Roman', serif",
+      "body": "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+      "code": "ui-monospace, SFMono-Regular, Menlo, monospace"
+    },
+    "variants": {
+      "dark": {
+        "label": "Dark",
+        "labelZh": "深色",
+        "colors": {
+          "pageBg": "#0d1624",
+          "cardBg": "#1a2a44",
+          "cardBorder": "#334d73",
+          "inputBg": "#0d1624",
+          "textPrimary": "#f4ecd8",
+          "textSecondary": "#c2cde0",
+          "textMuted": "#7e93b3",
+          "accentPrimary": "#e65345",
+          "focusRing": "#5bb3d6",
+          "statusRunning": "#5bb3d6",
+          "statusPartial": "#fbbf24"
+        },
+        "surface": {
+          "cardOpacity": 0.76,
+          "cardBlurPx": 12,
+          "cardRadiusPx": 10
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #142136, #0d1624 75%)",
+          "overlayColor": "#0d1624",
+          "overlayOpacity": 0.22,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      },
+      "light": {
+        "label": "Light",
+        "labelZh": "浅色",
+        "colors": {
+          "pageBg": "#f3ead8",
+          "cardBg": "#faf4e6",
+          "cardBorder": "#c9ba9e",
+          "inputBg": "#f3ead8",
+          "textPrimary": "#172538",
+          "textSecondary": "#3d516b",
+          "textMuted": "#6e7d91",
+          "accentPrimary": "#c23b32",
+          "focusRing": "#1e507a",
+          "statusRunning": "#1e507a",
+          "statusPartial": "#b45309"
+        },
+        "surface": {
+          "cardOpacity": 0.82,
+          "cardBlurPx": 12,
+          "cardRadiusPx": 10
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #faf4e6, #f3ead8 75%)",
+          "overlayColor": "#f3ead8",
+          "overlayOpacity": 0.16,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      }
+    }
+  },
+  {
+    "id": "atom-googie-diner",
+    "name": "Googie Atomic Lounge",
+    "nameZh": "原子能霓虹餐厅",
+    "tagline": "1950s Googie boomerang roofs, orbiting turquoise-and-coral Bohr atoms, and mid-century starbursts.",
+    "defaultMode": "dark",
+    "fonts": {
+      "header": "'Futura', 'Avenir Next', system-ui, sans-serif",
+      "body": "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+      "code": "ui-monospace, SFMono-Regular, Menlo, monospace"
+    },
+    "variants": {
+      "dark": {
+        "label": "Dark",
+        "labelZh": "深色",
+        "colors": {
+          "pageBg": "#0f1821",
+          "cardBg": "#1c2e3d",
+          "cardBorder": "#34576b",
+          "inputBg": "#0f1821",
+          "textPrimary": "#f6f3e8",
+          "textSecondary": "#bfd4d9",
+          "textMuted": "#7c9da8",
+          "accentPrimary": "#2ee6d6",
+          "focusRing": "#ff6f59",
+          "statusRunning": "#ff6f59",
+          "statusPartial": "#fbbf24"
+        },
+        "surface": {
+          "cardOpacity": 0.76,
+          "cardBlurPx": 14,
+          "cardRadiusPx": 16
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #162430, #0f1821 75%)",
+          "overlayColor": "#0f1821",
+          "overlayOpacity": 0.2,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      },
+      "light": {
+        "label": "Light",
+        "labelZh": "浅色",
+        "colors": {
+          "pageBg": "#f5f2e6",
+          "cardBg": "#fcfaf2",
+          "cardBorder": "#c4d1c8",
+          "inputBg": "#f5f2e6",
+          "textPrimary": "#16262e",
+          "textSecondary": "#3d5863",
+          "textMuted": "#6d8891",
+          "accentPrimary": "#0c8f86",
+          "focusRing": "#d94b38",
+          "statusRunning": "#d94b38",
+          "statusPartial": "#b45309"
+        },
+        "surface": {
+          "cardOpacity": 0.82,
+          "cardBlurPx": 14,
+          "cardRadiusPx": 16
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #fcfaf2, #f5f2e6 75%)",
+          "overlayColor": "#f5f2e6",
+          "overlayOpacity": 0.15,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      }
+    }
+  },
+  {
+    "id": "atom-orbit-expo",
+    "name": "World's Fair Orbit",
+    "nameZh": "世博太空塔",
+    "tagline": "Chrome Space Needle spires, parabolic raygun domes, orbiting satellites, and optimistic skybeams.",
+    "defaultMode": "light",
+    "fonts": {
+      "header": "'Futura', 'Avenir Next', system-ui, sans-serif",
+      "body": "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+      "code": "ui-monospace, SFMono-Regular, Menlo, monospace"
+    },
+    "variants": {
+      "dark": {
+        "label": "Dark",
+        "labelZh": "深色",
+        "colors": {
+          "pageBg": "#0d1524",
+          "cardBg": "#1a2a47",
+          "cardBorder": "#355080",
+          "inputBg": "#0d1524",
+          "textPrimary": "#f2f7ff",
+          "textSecondary": "#bdd0eb",
+          "textMuted": "#7c96bd",
+          "accentPrimary": "#4cd4ff",
+          "focusRing": "#ff8c52",
+          "statusRunning": "#ff8c52",
+          "statusPartial": "#fbbf24"
+        },
+        "surface": {
+          "cardOpacity": 0.76,
+          "cardBlurPx": 14,
+          "cardRadiusPx": 14
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #142038, #0d1524 75%)",
+          "overlayColor": "#0d1524",
+          "overlayOpacity": 0.2,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      },
+      "light": {
+        "label": "Light",
+        "labelZh": "浅色",
+        "colors": {
+          "pageBg": "#edf4fa",
+          "cardBg": "#f8fbfe",
+          "cardBorder": "#b8cfe6",
+          "inputBg": "#edf4fa",
+          "textPrimary": "#14243b",
+          "textSecondary": "#3d5678",
+          "textMuted": "#6d84a3",
+          "accentPrimary": "#1279b8",
+          "focusRing": "#d45d22",
+          "statusRunning": "#d45d22",
+          "statusPartial": "#b45309"
+        },
+        "surface": {
+          "cardOpacity": 0.82,
+          "cardBlurPx": 14,
+          "cardRadiusPx": 14
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #f8fbfe, #edf4fa 75%)",
+          "overlayColor": "#edf4fa",
+          "overlayOpacity": 0.15,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      }
+    }
+  },
+  {
+    "id": "atom-vault-telemetry",
+    "name": "Retro-Nuclear Console",
+    "nameZh": "核能示波器",
+    "tagline": "Cold War CRT phosphor oscilloscope sine waves, sweeping Geiger radar, and riveted steel telemetry.",
+    "defaultMode": "dark",
+    "fonts": {
+      "header": "ui-monospace, SFMono-Regular, Menlo, monospace",
+      "body": "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+      "code": "ui-monospace, SFMono-Regular, Menlo, monospace"
+    },
+    "variants": {
+      "dark": {
+        "label": "Dark",
+        "labelZh": "深色",
+        "colors": {
+          "pageBg": "#09120d",
+          "cardBg": "#15291e",
+          "cardBorder": "#2b543d",
+          "inputBg": "#09120d",
+          "textPrimary": "#d8ffe3",
+          "textSecondary": "#98d9ab",
+          "textMuted": "#5b966d",
+          "accentPrimary": "#39f07a",
+          "focusRing": "#f5c242",
+          "statusRunning": "#f5c242",
+          "statusPartial": "#fbbf24"
+        },
+        "surface": {
+          "cardOpacity": 0.76,
+          "cardBlurPx": 8,
+          "cardRadiusPx": 6
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #101f17, #09120d 75%)",
+          "overlayColor": "#09120d",
+          "overlayOpacity": 0.2,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      },
+      "light": {
+        "label": "Light",
+        "labelZh": "浅色",
+        "colors": {
+          "pageBg": "#eaf2ec",
+          "cardBg": "#f5faf6",
+          "cardBorder": "#b2ccb9",
+          "inputBg": "#eaf2ec",
+          "textPrimary": "#112418",
+          "textSecondary": "#355741",
+          "textMuted": "#61856d",
+          "accentPrimary": "#14803d",
+          "focusRing": "#b88212",
+          "statusRunning": "#b88212",
+          "statusPartial": "#b45309"
+        },
+        "surface": {
+          "cardOpacity": 0.82,
+          "cardBlurPx": 8,
+          "cardRadiusPx": 6
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #f5faf6, #eaf2ec 75%)",
+          "overlayColor": "#eaf2ec",
+          "overlayOpacity": 0.15,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      }
+    }
+  },
+  {
+    "id": "cult-ancient-egypt",
+    "name": "Nile Lapis & Gold",
+    "nameZh": "古埃及青金",
+    "tagline": "Giza pyramids beneath desert stars, Ra solar disc rays, lapis lazuli and gold frieze.",
+    "defaultMode": "dark",
+    "fonts": {
+      "header": "Georgia, 'Times New Roman', serif",
+      "body": "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+      "code": "ui-monospace, SFMono-Regular, Menlo, monospace"
+    },
+    "variants": {
+      "dark": {
+        "label": "Dark",
+        "labelZh": "深色",
+        "colors": {
+          "pageBg": "#101524",
+          "cardBg": "#202a47",
+          "cardBorder": "#445480",
+          "inputBg": "#101524",
+          "textPrimary": "#faf0d7",
+          "textSecondary": "#cfc7b2",
+          "textMuted": "#8d92a8",
+          "accentPrimary": "#ebb842",
+          "focusRing": "#3ea8d9",
+          "statusRunning": "#3ea8d9",
+          "statusPartial": "#fbbf24"
+        },
+        "surface": {
+          "cardOpacity": 0.76,
+          "cardBlurPx": 12,
+          "cardRadiusPx": 8
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #182038, #101524 75%)",
+          "overlayColor": "#101524",
+          "overlayOpacity": 0.22,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      },
+      "light": {
+        "label": "Light",
+        "labelZh": "浅色",
+        "colors": {
+          "pageBg": "#f5ecd8",
+          "cardBg": "#fcf7ea",
+          "cardBorder": "#d1c09d",
+          "inputBg": "#f5ecd8",
+          "textPrimary": "#1d2236",
+          "textSecondary": "#4b526b",
+          "textMuted": "#7a8096",
+          "accentPrimary": "#ad7b14",
+          "focusRing": "#1e6f99",
+          "statusRunning": "#1e6f99",
+          "statusPartial": "#b45309"
+        },
+        "surface": {
+          "cardOpacity": 0.82,
+          "cardBlurPx": 12,
+          "cardRadiusPx": 8
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #fcf7ea, #f5ecd8 75%)",
+          "overlayColor": "#f5ecd8",
+          "overlayOpacity": 0.16,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      }
+    }
+  },
+  {
+    "id": "cult-andean-inca",
+    "name": "Andean Chacana",
+    "nameZh": "印加太阳神阶",
+    "tagline": "Golden Inti sun emblem, stepped Andean chacana cross, and woven textile bands over mountain terraces.",
+    "defaultMode": "dark",
+    "fonts": {
+      "header": "'Futura', 'Avenir Next', system-ui, sans-serif",
+      "body": "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+      "code": "ui-monospace, SFMono-Regular, Menlo, monospace"
+    },
+    "variants": {
+      "dark": {
+        "label": "Dark",
+        "labelZh": "深色",
+        "colors": {
+          "pageBg": "#181214",
+          "cardBg": "#2e2226",
+          "cardBorder": "#594148",
+          "inputBg": "#181214",
+          "textPrimary": "#f7efe0",
+          "textSecondary": "#d4c1b8",
+          "textMuted": "#99827e",
+          "accentPrimary": "#f0b43c",
+          "focusRing": "#4cc2b0",
+          "statusRunning": "#4cc2b0",
+          "statusPartial": "#fbbf24"
+        },
+        "surface": {
+          "cardOpacity": 0.76,
+          "cardBlurPx": 12,
+          "cardRadiusPx": 8
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #241b1e, #181214 75%)",
+          "overlayColor": "#181214",
+          "overlayOpacity": 0.22,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      },
+      "light": {
+        "label": "Light",
+        "labelZh": "浅色",
+        "colors": {
+          "pageBg": "#f5eee4",
+          "cardBg": "#fcf8f2",
+          "cardBorder": "#d4c1ad",
+          "inputBg": "#f5eee4",
+          "textPrimary": "#291c1e",
+          "textSecondary": "#594246",
+          "textMuted": "#876e72",
+          "accentPrimary": "#b37812",
+          "focusRing": "#1d8274",
+          "statusRunning": "#1d8274",
+          "statusPartial": "#b45309"
+        },
+        "surface": {
+          "cardOpacity": 0.82,
+          "cardBlurPx": 12,
+          "cardRadiusPx": 8
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #fcf8f2, #f5eee4 75%)",
+          "overlayColor": "#f5eee4",
+          "overlayOpacity": 0.16,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      }
+    }
+  },
+  {
+    "id": "cult-celtic-knotwork",
+    "name": "Insular Knotwork",
+    "nameZh": "凯尔特绳结",
+    "tagline": "Book of Kells endless interlaced knotwork rings, emerald & burnished gold triskeles.",
+    "defaultMode": "dark",
+    "fonts": {
+      "header": "Georgia, 'Times New Roman', serif",
+      "body": "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+      "code": "ui-monospace, SFMono-Regular, Menlo, monospace"
+    },
+    "variants": {
+      "dark": {
+        "label": "Dark",
+        "labelZh": "深色",
+        "colors": {
+          "pageBg": "#0d1a14",
+          "cardBg": "#1b3328",
+          "cardBorder": "#38614e",
+          "inputBg": "#0d1a14",
+          "textPrimary": "#f4f0e1",
+          "textSecondary": "#c2d1c4",
+          "textMuted": "#7e9c86",
+          "accentPrimary": "#e0b34c",
+          "focusRing": "#45c488",
+          "statusRunning": "#45c488",
+          "statusPartial": "#fbbf24"
+        },
+        "surface": {
+          "cardOpacity": 0.76,
+          "cardBlurPx": 14,
+          "cardRadiusPx": 14
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #14261e, #0d1a14 75%)",
+          "overlayColor": "#0d1a14",
+          "overlayOpacity": 0.22,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      },
+      "light": {
+        "label": "Light",
+        "labelZh": "浅色",
+        "colors": {
+          "pageBg": "#eff3ec",
+          "cardBg": "#f9fbf7",
+          "cardBorder": "#bdccb8",
+          "inputBg": "#eff3ec",
+          "textPrimary": "#182920",
+          "textSecondary": "#41594b",
+          "textMuted": "#6e8777",
+          "accentPrimary": "#99701a",
+          "focusRing": "#1d8556",
+          "statusRunning": "#1d8556",
+          "statusPartial": "#b45309"
+        },
+        "surface": {
+          "cardOpacity": 0.82,
+          "cardBlurPx": 14,
+          "cardRadiusPx": 14
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #f9fbf7, #eff3ec 75%)",
+          "overlayColor": "#eff3ec",
+          "overlayOpacity": 0.16,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      }
+    }
+  },
+  {
+    "id": "cult-edo-wabisabi",
+    "name": "Edo Wabi-Sabi",
+    "nameZh": "江户侘寂",
+    "tagline": "Shoji lattice filtering dappled bamboo shadows with kintsugi gold seams on washi paper.",
+    "defaultMode": "light",
+    "fonts": {
+      "header": "Georgia, 'Times New Roman', serif",
+      "body": "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+      "code": "ui-monospace, SFMono-Regular, Menlo, monospace"
+    },
+    "variants": {
+      "dark": {
+        "label": "Dark",
+        "labelZh": "深色",
+        "colors": {
+          "pageBg": "#161513",
+          "cardBg": "#2b2924",
+          "cardBorder": "#4f4b41",
+          "inputBg": "#161513",
+          "textPrimary": "#f2eee4",
+          "textSecondary": "#c9c4b6",
+          "textMuted": "#8c877a",
+          "accentPrimary": "#d9b054",
+          "focusRing": "#78a88c",
+          "statusRunning": "#78a88c",
+          "statusPartial": "#fbbf24"
+        },
+        "surface": {
+          "cardOpacity": 0.76,
+          "cardBlurPx": 14,
+          "cardRadiusPx": 10
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #21201c, #161513 75%)",
+          "overlayColor": "#161513",
+          "overlayOpacity": 0.22,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      },
+      "light": {
+        "label": "Light",
+        "labelZh": "浅色",
+        "colors": {
+          "pageBg": "#f2ede3",
+          "cardBg": "#faf7f0",
+          "cardBorder": "#cdc4b2",
+          "inputBg": "#f2ede3",
+          "textPrimary": "#26241f",
+          "textSecondary": "#545047",
+          "textMuted": "#827d72",
+          "accentPrimary": "#997222",
+          "focusRing": "#3e7356",
+          "statusRunning": "#3e7356",
+          "statusPartial": "#b45309"
+        },
+        "surface": {
+          "cardOpacity": 0.82,
+          "cardBlurPx": 14,
+          "cardRadiusPx": 10
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #faf7f0, #f2ede3 75%)",
+          "overlayColor": "#f2ede3",
+          "overlayOpacity": 0.16,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      }
+    }
+  },
+  {
+    "id": "cult-maya-solstice",
+    "name": "Mayan Solstice",
+    "nameZh": "玛雅冬至金字塔",
+    "tagline": "Stepped El Castillo pyramid, rotating jade & obsidian calendar rings, and jungle fireflies.",
+    "defaultMode": "dark",
+    "fonts": {
+      "header": "'Futura', 'Avenir Next', system-ui, sans-serif",
+      "body": "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+      "code": "ui-monospace, SFMono-Regular, Menlo, monospace"
+    },
+    "variants": {
+      "dark": {
+        "label": "Dark",
+        "labelZh": "深色",
+        "colors": {
+          "pageBg": "#0e1714",
+          "cardBg": "#1e302a",
+          "cardBorder": "#3c5c50",
+          "inputBg": "#0e1714",
+          "textPrimary": "#f5f0e0",
+          "textSecondary": "#c0d1c5",
+          "textMuted": "#7d9988",
+          "accentPrimary": "#42cca0",
+          "focusRing": "#ebb546",
+          "statusRunning": "#ebb546",
+          "statusPartial": "#fbbf24"
+        },
+        "surface": {
+          "cardOpacity": 0.76,
+          "cardBlurPx": 12,
+          "cardRadiusPx": 8
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #16241f, #0e1714 75%)",
+          "overlayColor": "#0e1714",
+          "overlayOpacity": 0.22,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      },
+      "light": {
+        "label": "Light",
+        "labelZh": "浅色",
+        "colors": {
+          "pageBg": "#eef3ed",
+          "cardBg": "#f8fbf7",
+          "cardBorder": "#bcccb8",
+          "inputBg": "#eef3ed",
+          "textPrimary": "#172620",
+          "textSecondary": "#42594f",
+          "textMuted": "#6e877b",
+          "accentPrimary": "#1b8564",
+          "focusRing": "#a87616",
+          "statusRunning": "#a87616",
+          "statusPartial": "#b45309"
+        },
+        "surface": {
+          "cardOpacity": 0.82,
+          "cardBlurPx": 12,
+          "cardRadiusPx": 8
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #f8fbf7, #eef3ed 75%)",
+          "overlayColor": "#eef3ed",
+          "overlayOpacity": 0.16,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      }
+    }
+  },
+  {
+    "id": "cult-mesopotamia-ishtar",
+    "name": "Ishtar Lapis Gate",
+    "nameZh": "巴比伦琉璃门",
+    "tagline": "Babylonian glazed cobalt brick reliefs, golden rosette bands, and stepped ziggurat twilight.",
+    "defaultMode": "dark",
+    "fonts": {
+      "header": "Georgia, 'Times New Roman', serif",
+      "body": "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+      "code": "ui-monospace, SFMono-Regular, Menlo, monospace"
+    },
+    "variants": {
+      "dark": {
+        "label": "Dark",
+        "labelZh": "深色",
+        "colors": {
+          "pageBg": "#0c1529",
+          "cardBg": "#1a2c54",
+          "cardBorder": "#365491",
+          "inputBg": "#0c1529",
+          "textPrimary": "#f8eed9",
+          "textSecondary": "#c2cde6",
+          "textMuted": "#7e92ba",
+          "accentPrimary": "#ebb338",
+          "focusRing": "#4ec7d9",
+          "statusRunning": "#4ec7d9",
+          "statusPartial": "#fbbf24"
+        },
+        "surface": {
+          "cardOpacity": 0.76,
+          "cardBlurPx": 12,
+          "cardRadiusPx": 8
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #132140, #0c1529 75%)",
+          "overlayColor": "#0c1529",
+          "overlayOpacity": 0.22,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      },
+      "light": {
+        "label": "Light",
+        "labelZh": "浅色",
+        "colors": {
+          "pageBg": "#edf1f7",
+          "cardBg": "#f8fafd",
+          "cardBorder": "#b8c7e0",
+          "inputBg": "#edf1f7",
+          "textPrimary": "#15213d",
+          "textSecondary": "#3e5075",
+          "textMuted": "#6d7fa3",
+          "accentPrimary": "#ad7812",
+          "focusRing": "#1c8091",
+          "statusRunning": "#1c8091",
+          "statusPartial": "#b45309"
+        },
+        "surface": {
+          "cardOpacity": 0.82,
+          "cardBlurPx": 12,
+          "cardRadiusPx": 8
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #f8fafd, #edf1f7 75%)",
+          "overlayColor": "#edf1f7",
+          "overlayOpacity": 0.16,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      }
+    }
+  },
+  {
+    "id": "cult-mughal-garden",
+    "name": "Mughal Charbagh",
+    "nameZh": "莫卧儿花园",
+    "tagline": "Marble onion-dome reflection in a symmetrical water channel with pietra dura floral arches.",
+    "defaultMode": "light",
+    "fonts": {
+      "header": "Georgia, 'Times New Roman', serif",
+      "body": "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+      "code": "ui-monospace, SFMono-Regular, Menlo, monospace"
+    },
+    "variants": {
+      "dark": {
+        "label": "Dark",
+        "labelZh": "深色",
+        "colors": {
+          "pageBg": "#1a1316",
+          "cardBg": "#33252a",
+          "cardBorder": "#5e434c",
+          "inputBg": "#1a1316",
+          "textPrimary": "#faf1e6",
+          "textSecondary": "#d9c2c6",
+          "textMuted": "#9c8087",
+          "accentPrimary": "#eb9e52",
+          "focusRing": "#5ec4b8",
+          "statusRunning": "#5ec4b8",
+          "statusPartial": "#fbbf24"
+        },
+        "surface": {
+          "cardOpacity": 0.76,
+          "cardBlurPx": 14,
+          "cardRadiusPx": 16
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #261c20, #1a1316 75%)",
+          "overlayColor": "#1a1316",
+          "overlayOpacity": 0.22,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      },
+      "light": {
+        "label": "Light",
+        "labelZh": "浅色",
+        "colors": {
+          "pageBg": "#f7f0ea",
+          "cardBg": "#fdfaf7",
+          "cardBorder": "#d6c2b8",
+          "inputBg": "#f7f0ea",
+          "textPrimary": "#2b1d21",
+          "textSecondary": "#5e444b",
+          "textMuted": "#8c7078",
+          "accentPrimary": "#b35c1e",
+          "focusRing": "#1f8278",
+          "statusRunning": "#1f8278",
+          "statusPartial": "#b45309"
+        },
+        "surface": {
+          "cardOpacity": 0.82,
+          "cardBlurPx": 14,
+          "cardRadiusPx": 16
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #fdfaf7, #f7f0ea 75%)",
+          "overlayColor": "#f7f0ea",
+          "overlayOpacity": 0.16,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      }
+    }
+  },
+  {
+    "id": "cult-norse-aurora",
+    "name": "Norse Aurora",
+    "nameZh": "北欧极光",
+    "tagline": "Rippling emerald-violet aurora curtains over dark fjord peaks and Vegvísir compass lines.",
+    "defaultMode": "dark",
+    "fonts": {
+      "header": "'Avenir Next', 'Helvetica Neue', system-ui, sans-serif",
+      "body": "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+      "code": "ui-monospace, SFMono-Regular, Menlo, monospace"
+    },
+    "variants": {
+      "dark": {
+        "label": "Dark",
+        "labelZh": "深色",
+        "colors": {
+          "pageBg": "#09111c",
+          "cardBg": "#16273d",
+          "cardBorder": "#2e4b6e",
+          "inputBg": "#09111c",
+          "textPrimary": "#eef6fc",
+          "textSecondary": "#b8cfe0",
+          "textMuted": "#7693ab",
+          "accentPrimary": "#42e3b0",
+          "focusRing": "#9278ff",
+          "statusRunning": "#9278ff",
+          "statusPartial": "#fbbf24"
+        },
+        "surface": {
+          "cardOpacity": 0.76,
+          "cardBlurPx": 14,
+          "cardRadiusPx": 12
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #101d2e, #09111c 75%)",
+          "overlayColor": "#09111c",
+          "overlayOpacity": 0.22,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      },
+      "light": {
+        "label": "Light",
+        "labelZh": "浅色",
+        "colors": {
+          "pageBg": "#ecf3f8",
+          "cardBg": "#f7fbfe",
+          "cardBorder": "#b9cfe0",
+          "inputBg": "#ecf3f8",
+          "textPrimary": "#132233",
+          "textSecondary": "#3e556e",
+          "textMuted": "#6d849c",
+          "accentPrimary": "#148765",
+          "focusRing": "#6047c7",
+          "statusRunning": "#6047c7",
+          "statusPartial": "#b45309"
+        },
+        "surface": {
+          "cardOpacity": 0.82,
+          "cardBlurPx": 14,
+          "cardRadiusPx": 12
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #f7fbfe, #ecf3f8 75%)",
+          "overlayColor": "#ecf3f8",
+          "overlayOpacity": 0.16,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      }
+    }
+  },
+  {
+    "id": "cult-ottoman-iznik",
+    "name": "Ottoman Iznik",
+    "nameZh": "奥斯曼伊兹尼克",
+    "tagline": "Turquoise, cobalt, and coral-red Iznik ceramic tulip medallions with gilded rumi symmetry.",
+    "defaultMode": "light",
+    "fonts": {
+      "header": "Georgia, 'Times New Roman', serif",
+      "body": "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+      "code": "ui-monospace, SFMono-Regular, Menlo, monospace"
+    },
+    "variants": {
+      "dark": {
+        "label": "Dark",
+        "labelZh": "深色",
+        "colors": {
+          "pageBg": "#0e1824",
+          "cardBg": "#1c2f47",
+          "cardBorder": "#38577d",
+          "inputBg": "#0e1824",
+          "textPrimary": "#f5f2eb",
+          "textSecondary": "#bfd0e0",
+          "textMuted": "#7b93ab",
+          "accentPrimary": "#38c7c4",
+          "focusRing": "#eb5a46",
+          "statusRunning": "#eb5a46",
+          "statusPartial": "#fbbf24"
+        },
+        "surface": {
+          "cardOpacity": 0.76,
+          "cardBlurPx": 14,
+          "cardRadiusPx": 14
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #152436, #0e1824 75%)",
+          "overlayColor": "#0e1824",
+          "overlayOpacity": 0.22,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      },
+      "light": {
+        "label": "Light",
+        "labelZh": "浅色",
+        "colors": {
+          "pageBg": "#f2f4f7",
+          "cardBg": "#fafbfd",
+          "cardBorder": "#bfd0e3",
+          "inputBg": "#f2f4f7",
+          "textPrimary": "#162438",
+          "textSecondary": "#415673",
+          "textMuted": "#6f84a1",
+          "accentPrimary": "#128582",
+          "focusRing": "#c23b2b",
+          "statusRunning": "#c23b2b",
+          "statusPartial": "#b45309"
+        },
+        "surface": {
+          "cardOpacity": 0.82,
+          "cardBlurPx": 14,
+          "cardRadiusPx": 14
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #fafbfd, #f2f4f7 75%)",
+          "overlayColor": "#f2f4f7",
+          "overlayOpacity": 0.16,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      }
+    }
+  },
+  {
+    "id": "cult-tang-silkroad",
+    "name": "Chang'an Silk Road",
+    "nameZh": "盛唐丝路",
+    "tagline": "Blue-green qinglü mineral mountain layers, gilded auspicious clouds, and vermilion moon.",
+    "defaultMode": "light",
+    "fonts": {
+      "header": "Georgia, 'Times New Roman', serif",
+      "body": "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+      "code": "ui-monospace, SFMono-Regular, Menlo, monospace"
+    },
+    "variants": {
+      "dark": {
+        "label": "Dark",
+        "labelZh": "深色",
+        "colors": {
+          "pageBg": "#0f191c",
+          "cardBg": "#1e3238",
+          "cardBorder": "#3a5b63",
+          "inputBg": "#0f191c",
+          "textPrimary": "#f6efe0",
+          "textSecondary": "#c2d1cf",
+          "textMuted": "#7e9996",
+          "accentPrimary": "#e6b44c",
+          "focusRing": "#48c2b2",
+          "statusRunning": "#48c2b2",
+          "statusPartial": "#fbbf24"
+        },
+        "surface": {
+          "cardOpacity": 0.76,
+          "cardBlurPx": 14,
+          "cardRadiusPx": 14
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #16262b, #0f191c 75%)",
+          "overlayColor": "#0f191c",
+          "overlayOpacity": 0.22,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      },
+      "light": {
+        "label": "Light",
+        "labelZh": "浅色",
+        "colors": {
+          "pageBg": "#f3eee2",
+          "cardBg": "#fbf8f0",
+          "cardBorder": "#cdc0a6",
+          "inputBg": "#f3eee2",
+          "textPrimary": "#1a292b",
+          "textSecondary": "#455c5e",
+          "textMuted": "#738a8c",
+          "accentPrimary": "#a3731a",
+          "focusRing": "#1e8076",
+          "statusRunning": "#1e8076",
+          "statusPartial": "#b45309"
+        },
+        "surface": {
+          "cardOpacity": 0.82,
+          "cardBlurPx": 14,
+          "cardRadiusPx": 14
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #fbf8f0, #f3eee2 75%)",
+          "overlayColor": "#f3eee2",
+          "overlayOpacity": 0.16,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      }
+    }
+  },
+  {
+    "id": "luminous-well",
+    "name": "Luminous Well",
+    "nameZh": "幽微深井",
+    "tagline": "Subterranean pixel-art stone cavern inspired by Animal Well with swaying lanterns, bioluminescent flora, fireflies & pointer light bloom.",
+    "defaultMode": "dark",
+    "fonts": {
+      "header": "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, 'PingFang SC', monospace",
+      "body": "Inter, 'PingFang SC', 'Noto Sans SC', system-ui, -apple-system, sans-serif",
+      "code": "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+    },
+    "variants": {
+      "dark": {
+        "label": "Abyssal Sanctuary",
+        "labelZh": "幽暗深井",
+        "colors": {
+          "pageBg": "#060812",
+          "cardBg": "#0F162E",
+          "cardBorder": "#24356B",
+          "inputBg": "#070A16",
+          "textPrimary": "#EBF4FF",
+          "textSecondary": "#9EB8E0",
+          "textMuted": "#5E76A8",
+          "accentPrimary": "#4DEEEA",
+          "focusRing": "#74EE15",
+          "statusRunning": "#4DEEEA",
+          "statusPartial": "#FFE66D"
+        },
+        "surface": {
+          "cardOpacity": 0.8,
+          "cardBlurPx": 10,
+          "cardRadiusPx": 4
+        },
+        "background": {
+          "fallbackGradient": "linear-gradient(180deg, #04060E 0%, #0A132B 55%, #03040A 100%)",
+          "overlayColor": "#04060E",
+          "overlayOpacity": 0.12,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      },
+      "light": {
+        "label": "Sunlit Grotto",
+        "labelZh": "微光石窟",
+        "colors": {
+          "pageBg": "#E6EEF7",
+          "cardBg": "#FFFFFF",
+          "cardBorder": "#B5C9E2",
+          "inputBg": "#DCE7F4",
+          "textPrimary": "#111C33",
+          "textSecondary": "#3D5178",
+          "textMuted": "#657B9E",
+          "accentPrimary": "#0F8B8D",
+          "focusRing": "#2B8A3E",
+          "statusRunning": "#0F8B8D",
+          "statusPartial": "#B87D0B"
+        },
+        "surface": {
+          "cardOpacity": 0.84,
+          "cardBlurPx": 10,
+          "cardRadiusPx": 4
+        },
+        "background": {
+          "fallbackGradient": "linear-gradient(180deg, #C7DFF5 0%, #E6EEF7 55%, #D3E3F0 100%)",
+          "overlayColor": "#E6EEF7",
+          "overlayOpacity": 0.08,
+          "iframeOpacity": 0.94,
+          "respectReducedMotion": true
+        }
+      }
+    }
+  },
+  {
+    "id": "neon-sprawl",
+    "name": "Neon Sprawl",
+    "nameZh": "赛博霓虹",
+    "tagline": "Rain-soaked vertical megacity alley with glowing cyan & magenta holographic signs, overhead cables, wet asphalt reflections & spinner trails.",
+    "defaultMode": "dark",
+    "fonts": {
+      "header": "'DIN Alternate', Bahnschrift, 'PingFang SC', 'Noto Sans SC', system-ui, sans-serif",
+      "body": "Inter, 'PingFang SC', 'Noto Sans SC', system-ui, -apple-system, sans-serif",
+      "code": "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+    },
+    "variants": {
+      "dark": {
+        "label": "Night City Rain",
+        "labelZh": "不夜城雨幕",
+        "colors": {
+          "pageBg": "#060B14",
+          "cardBg": "#0E182B",
+          "cardBorder": "#1E3A5F",
+          "inputBg": "#070E1A",
+          "textPrimary": "#F0FAFF",
+          "textSecondary": "#99C9E0",
+          "textMuted": "#5B83A3",
+          "accentPrimary": "#00F0FF",
+          "focusRing": "#FF2A85",
+          "statusRunning": "#00F0FF",
+          "statusPartial": "#FCEE0A"
+        },
+        "surface": {
+          "cardOpacity": 0.78,
+          "cardBlurPx": 12,
+          "cardRadiusPx": 4
+        },
+        "background": {
+          "fallbackGradient": "linear-gradient(180deg, #060B14 0%, #0C2338 55%, #05080F 100%)",
+          "overlayColor": "#050912",
+          "overlayOpacity": 0.14,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      },
+      "light": {
+        "label": "Overcast Megablock",
+        "labelZh": "霓虹阴昼",
+        "colors": {
+          "pageBg": "#E6F0F5",
+          "cardBg": "#FFFFFF",
+          "cardBorder": "#B3D0DE",
+          "inputBg": "#DCEAF1",
+          "textPrimary": "#0C1926",
+          "textSecondary": "#37556B",
+          "textMuted": "#627F94",
+          "accentPrimary": "#008EA8",
+          "focusRing": "#D61F69",
+          "statusRunning": "#008EA8",
+          "statusPartial": "#C2840A"
+        },
+        "surface": {
+          "cardOpacity": 0.85,
+          "cardBlurPx": 12,
+          "cardRadiusPx": 4
+        },
+        "background": {
+          "fallbackGradient": "linear-gradient(180deg, #D2E8F2 0%, #E8F2F7 55%, #D9E6EE 100%)",
+          "overlayColor": "#E6F0F5",
+          "overlayOpacity": 0.1,
+          "iframeOpacity": 0.94,
+          "respectReducedMotion": true
+        }
+      }
+    }
+  },
+  {
+    "id": "pixel-alley",
+    "name": "Pixel Alley",
+    "nameZh": "像素雨巷",
+    "tagline": "Rainy Japanese pixel-art side street with swaying paper lanterns, wooden eaves, wisteria blossoms & shimmering cobblestone puddles.",
+    "defaultMode": "dark",
+    "fonts": {
+      "header": "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, 'PingFang SC', monospace",
+      "body": "Inter, 'PingFang SC', 'Noto Sans SC', system-ui, -apple-system, sans-serif",
+      "code": "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+    },
+    "variants": {
+      "dark": {
+        "label": "Lantern Drizzle",
+        "labelZh": "灯笼夜雨",
+        "colors": {
+          "pageBg": "#141024",
+          "cardBg": "#221B3D",
+          "cardBorder": "#4B3B75",
+          "inputBg": "#110D1F",
+          "textPrimary": "#FAF3FF",
+          "textSecondary": "#CABAE3",
+          "textMuted": "#8B79AD",
+          "accentPrimary": "#FF5EA8",
+          "focusRing": "#4CE0F5",
+          "statusRunning": "#4CE0F5",
+          "statusPartial": "#FFB85C"
+        },
+        "surface": {
+          "cardOpacity": 0.78,
+          "cardBlurPx": 10,
+          "cardRadiusPx": 4
+        },
+        "background": {
+          "fallbackGradient": "linear-gradient(180deg, #120E24 0%, #261B45 55%, #100C1E 100%)",
+          "overlayColor": "#120E24",
+          "overlayOpacity": 0.14,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      },
+      "light": {
+        "label": "Wisteria Shower",
+        "labelZh": "紫藤微雨",
+        "colors": {
+          "pageBg": "#F4EFFA",
+          "cardBg": "#FFFFFF",
+          "cardBorder": "#D5C4EB",
+          "inputBg": "#EAE0F5",
+          "textPrimary": "#221633",
+          "textSecondary": "#523F6E",
+          "textMuted": "#7D6899",
+          "accentPrimary": "#C9327A",
+          "focusRing": "#0E8BA3",
+          "statusRunning": "#0E8BA3",
+          "statusPartial": "#C47412"
+        },
+        "surface": {
+          "cardOpacity": 0.84,
+          "cardBlurPx": 10,
+          "cardRadiusPx": 4
+        },
+        "background": {
+          "fallbackGradient": "linear-gradient(180deg, #D5D9F5 0%, #EEE5FA 55%, #DCD4ED 100%)",
+          "overlayColor": "#F4EFFA",
+          "overlayOpacity": 0.1,
+          "iframeOpacity": 0.94,
+          "respectReducedMotion": true
+        }
+      }
+    }
+  },
+  {
+    "id": "pixel-harbor",
+    "name": "Pixel Harbor",
+    "nameZh": "像素港湾",
+    "tagline": "Cozy 16-bit pixel-art night coast with a sweeping lighthouse beacon, warm harbor cottage windows & shimmering moonlit waves.",
+    "defaultMode": "dark",
+    "fonts": {
+      "header": "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, 'PingFang SC', monospace",
+      "body": "Inter, 'PingFang SC', 'Noto Sans SC', system-ui, -apple-system, sans-serif",
+      "code": "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+    },
+    "variants": {
+      "dark": {
+        "label": "Midnight Beacon",
+        "labelZh": "深夜灯塔",
+        "colors": {
+          "pageBg": "#0E1729",
+          "cardBg": "#1A2945",
+          "cardBorder": "#324B78",
+          "inputBg": "#0C1424",
+          "textPrimary": "#F5F2E8",
+          "textSecondary": "#B3C3DC",
+          "textMuted": "#768CAF",
+          "accentPrimary": "#F6C453",
+          "focusRing": "#64D2FF",
+          "statusRunning": "#64D2FF",
+          "statusPartial": "#F6C453"
+        },
+        "surface": {
+          "cardOpacity": 0.8,
+          "cardBlurPx": 10,
+          "cardRadiusPx": 4
+        },
+        "background": {
+          "fallbackGradient": "linear-gradient(180deg, #101C33 0%, #1F3459 56%, #0B1221 100%)",
+          "overlayColor": "#0B1221",
+          "overlayOpacity": 0.1,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      },
+      "light": {
+        "label": "Golden Coast",
+        "labelZh": "暖阳海岸",
+        "colors": {
+          "pageBg": "#F5EDE1",
+          "cardBg": "#FFFFFF",
+          "cardBorder": "#D9C8B2",
+          "inputBg": "#EDE2D3",
+          "textPrimary": "#1E2A3D",
+          "textSecondary": "#4A5D78",
+          "textMuted": "#74869E",
+          "accentPrimary": "#C97518",
+          "focusRing": "#1E7BA6",
+          "statusRunning": "#1E7BA6",
+          "statusPartial": "#C97518"
+        },
+        "surface": {
+          "cardOpacity": 0.84,
+          "cardBlurPx": 10,
+          "cardRadiusPx": 4
+        },
+        "background": {
+          "fallbackGradient": "linear-gradient(180deg, #8EC5E8 0%, #F5D9B5 56%, #6B9EC4 100%)",
+          "overlayColor": "#F5EDE1",
+          "overlayOpacity": 0.08,
+          "iframeOpacity": 0.94,
+          "respectReducedMotion": true
+        }
+      }
+    }
+  },
+  {
+    "id": "pixel-sky-isles",
+    "name": "Pixel Sky Isles",
+    "nameZh": "浮空像素岛",
+    "tagline": "16-bit JRPG floating islands with cascading pixel waterfalls, glowing aether crystals, drifting cumulus clouds & distant sky birds.",
+    "defaultMode": "light",
+    "fonts": {
+      "header": "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, 'PingFang SC', monospace",
+      "body": "Inter, 'PingFang SC', 'Noto Sans SC', system-ui, -apple-system, sans-serif",
+      "code": "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+    },
+    "variants": {
+      "dark": {
+        "label": "Twilight Aether",
+        "labelZh": "暮光浮岛",
+        "colors": {
+          "pageBg": "#17132E",
+          "cardBg": "#27204D",
+          "cardBorder": "#4B3F87",
+          "inputBg": "#141029",
+          "textPrimary": "#F6F2FF",
+          "textSecondary": "#C4B9E8",
+          "textMuted": "#8B7EB8",
+          "accentPrimary": "#B87BFF",
+          "focusRing": "#5EEAD4",
+          "statusRunning": "#5EEAD4",
+          "statusPartial": "#FACC15"
+        },
+        "surface": {
+          "cardOpacity": 0.78,
+          "cardBlurPx": 10,
+          "cardRadiusPx": 6
+        },
+        "background": {
+          "fallbackGradient": "linear-gradient(180deg, #1B1538 0%, #3E336E 55%, #231C47 100%)",
+          "overlayColor": "#17132E",
+          "overlayOpacity": 0.12,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      },
+      "light": {
+        "label": "Azure Archipelago",
+        "labelZh": "碧空浮岛",
+        "colors": {
+          "pageBg": "#E6F4FC",
+          "cardBg": "#FFFFFF",
+          "cardBorder": "#B0D5ED",
+          "inputBg": "#D9ECF8",
+          "textPrimary": "#12263A",
+          "textSecondary": "#3E5D7A",
+          "textMuted": "#6785A1",
+          "accentPrimary": "#1A8CD8",
+          "focusRing": "#16A34A",
+          "statusRunning": "#1A8CD8",
+          "statusPartial": "#C27803"
+        },
+        "surface": {
+          "cardOpacity": 0.84,
+          "cardBlurPx": 10,
+          "cardRadiusPx": 6
+        },
+        "background": {
+          "fallbackGradient": "linear-gradient(180deg, #62B6F5 0%, #A8DEFF 58%, #E6F6FF 100%)",
+          "overlayColor": "#E6F4FC",
+          "overlayOpacity": 0.08,
+          "iframeOpacity": 0.94,
+          "respectReducedMotion": true
+        }
+      }
+    }
+  },
+  {
+    "id": "punk-biopunk-mycelium",
+    "name": "Biopunk Mycelium",
+    "nameZh": "生物朋克菌脉",
+    "tagline": "Pulsing bioluminescent mycelial networks, translucent cellular membranes, and fluorescent spores.",
+    "defaultMode": "dark",
+    "fonts": {
+      "header": "'Avenir Next', 'Helvetica Neue', system-ui, sans-serif",
+      "body": "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+      "code": "ui-monospace, SFMono-Regular, Menlo, monospace"
+    },
+    "variants": {
+      "dark": {
+        "label": "Dark",
+        "labelZh": "深色",
+        "colors": {
+          "pageBg": "#091118",
+          "cardBg": "#142633",
+          "cardBorder": "#284c61",
+          "inputBg": "#091118",
+          "textPrimary": "#eafaf7",
+          "textSecondary": "#afd6d1",
+          "textMuted": "#6c9996",
+          "accentPrimary": "#29f2b8",
+          "focusRing": "#d66bff",
+          "statusRunning": "#d66bff",
+          "statusPartial": "#fbbf24"
+        },
+        "surface": {
+          "cardOpacity": 0.76,
+          "cardBlurPx": 16,
+          "cardRadiusPx": 18
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #0f1c26, #091118 75%)",
+          "overlayColor": "#091118",
+          "overlayOpacity": 0.2,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      },
+      "light": {
+        "label": "Light",
+        "labelZh": "浅色",
+        "colors": {
+          "pageBg": "#eaf5f4",
+          "cardBg": "#f6fbfb",
+          "cardBorder": "#b2d1cf",
+          "inputBg": "#eaf5f4",
+          "textPrimary": "#12292b",
+          "textSecondary": "#3b5e61",
+          "textMuted": "#698c8f",
+          "accentPrimary": "#0d8a68",
+          "focusRing": "#8b36b8",
+          "statusRunning": "#8b36b8",
+          "statusPartial": "#b45309"
+        },
+        "surface": {
+          "cardOpacity": 0.82,
+          "cardBlurPx": 16,
+          "cardRadiusPx": 18
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #f6fbfb, #eaf5f4 75%)",
+          "overlayColor": "#eaf5f4",
+          "overlayOpacity": 0.15,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      }
+    }
+  },
+  {
+    "id": "punk-cassette-deck",
+    "name": "Cassette Futurism",
+    "nameZh": "磁带未来主义",
+    "tagline": "Chunky 1980s magnetic tape reels, pulsing amber-and-cyan LED VU meters, and warm CRT scanlines.",
+    "defaultMode": "dark",
+    "fonts": {
+      "header": "ui-monospace, SFMono-Regular, Menlo, monospace",
+      "body": "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+      "code": "ui-monospace, SFMono-Regular, Menlo, monospace"
+    },
+    "variants": {
+      "dark": {
+        "label": "Dark",
+        "labelZh": "深色",
+        "colors": {
+          "pageBg": "#151417",
+          "cardBg": "#28272e",
+          "cardBorder": "#4b4a57",
+          "inputBg": "#151417",
+          "textPrimary": "#f5f0e6",
+          "textSecondary": "#c9c4ba",
+          "textMuted": "#8c877f",
+          "accentPrimary": "#ff7a33",
+          "focusRing": "#3ad6e8",
+          "statusRunning": "#3ad6e8",
+          "statusPartial": "#fbbf24"
+        },
+        "surface": {
+          "cardOpacity": 0.76,
+          "cardBlurPx": 8,
+          "cardRadiusPx": 6
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #1f1e24, #151417 75%)",
+          "overlayColor": "#151417",
+          "overlayOpacity": 0.2,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      },
+      "light": {
+        "label": "Light",
+        "labelZh": "浅色",
+        "colors": {
+          "pageBg": "#ede8de",
+          "cardBg": "#f7f4ec",
+          "cardBorder": "#c4bdb0",
+          "inputBg": "#ede8de",
+          "textPrimary": "#1e1d24",
+          "textSecondary": "#4f4d57",
+          "textMuted": "#7d7a82",
+          "accentPrimary": "#cf5315",
+          "focusRing": "#128594",
+          "statusRunning": "#128594",
+          "statusPartial": "#b45309"
+        },
+        "surface": {
+          "cardOpacity": 0.82,
+          "cardBlurPx": 8,
+          "cardRadiusPx": 6
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #f7f4ec, #ede8de 75%)",
+          "overlayColor": "#ede8de",
+          "overlayOpacity": 0.15,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      }
+    }
+  },
+  {
+    "id": "punk-clockpunk-orrery",
+    "name": "Renaissance Orrery",
+    "nameZh": "发条朋克天球仪",
+    "tagline": "Da Vinci parchment blueprints, geared brass armillary orbits, and delicate spring escapements.",
+    "defaultMode": "light",
+    "fonts": {
+      "header": "Georgia, 'Times New Roman', serif",
+      "body": "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+      "code": "ui-monospace, SFMono-Regular, Menlo, monospace"
+    },
+    "variants": {
+      "dark": {
+        "label": "Dark",
+        "labelZh": "深色",
+        "colors": {
+          "pageBg": "#171410",
+          "cardBg": "#2b261d",
+          "cardBorder": "#544937",
+          "inputBg": "#171410",
+          "textPrimary": "#f6efe0",
+          "textSecondary": "#d4c8b2",
+          "textMuted": "#998d78",
+          "accentPrimary": "#d9a94c",
+          "focusRing": "#5ea8c4",
+          "statusRunning": "#5ea8c4",
+          "statusPartial": "#fbbf24"
+        },
+        "surface": {
+          "cardOpacity": 0.76,
+          "cardBlurPx": 12,
+          "cardRadiusPx": 10
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #221e17, #171410 75%)",
+          "overlayColor": "#171410",
+          "overlayOpacity": 0.2,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      },
+      "light": {
+        "label": "Light",
+        "labelZh": "浅色",
+        "colors": {
+          "pageBg": "#f4ede0",
+          "cardBg": "#fbf7ee",
+          "cardBorder": "#cfc1a6",
+          "inputBg": "#f4ede0",
+          "textPrimary": "#241e16",
+          "textSecondary": "#544838",
+          "textMuted": "#827563",
+          "accentPrimary": "#9c6e1b",
+          "focusRing": "#256d87",
+          "statusRunning": "#256d87",
+          "statusPartial": "#b45309"
+        },
+        "surface": {
+          "cardOpacity": 0.82,
+          "cardBlurPx": 12,
+          "cardRadiusPx": 10
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #fbf7ee, #f4ede0 75%)",
+          "overlayColor": "#f4ede0",
+          "overlayOpacity": 0.15,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      }
+    }
+  },
+  {
+    "id": "punk-decopunk-metropolis",
+    "name": "Decopunk Metropolis",
+    "nameZh": "装饰朋克大都会",
+    "tagline": "Metropolis obsidian-and-chrome ziggurats, elevated skybridges, and sweeping golden spotlights.",
+    "defaultMode": "dark",
+    "fonts": {
+      "header": "Poiret One, Futura, sans-serif",
+      "body": "Inter, system-ui, sans-serif",
+      "code": "JetBrains Mono, monospace"
+    },
+    "variants": {
+      "dark": {
+        "label": "Dark",
+        "labelZh": "深色",
+        "colors": {
+          "pageBg": "#0b0e14",
+          "cardBg": "#151c29",
+          "cardBorder": "#383d4d",
+          "inputBg": "#1b2333",
+          "textPrimary": "#f7f1df",
+          "textSecondary": "#cfc7b4",
+          "textMuted": "#878d9c",
+          "accentPrimary": "#f0c24b",
+          "focusRing": "#5ce0d8",
+          "statusRunning": "#5ce0d8",
+          "statusPartial": "#f0c24b"
+        },
+        "surface": {
+          "cardOpacity": 0.8,
+          "cardBlurPx": 10,
+          "cardRadiusPx": 6
+        },
+        "background": {
+          "fallbackGradient": "linear-gradient(180deg, #0b0e14 0%, #19202e 100%)",
+          "overlayColor": "#0b0e14",
+          "overlayOpacity": 0.25,
+          "iframeOpacity": 0.92,
+          "respectReducedMotion": true
+        }
+      },
+      "light": {
+        "label": "Light",
+        "labelZh": "浅色",
+        "colors": {
+          "pageBg": "#f4f1ea",
+          "cardBg": "#ffffff",
+          "cardBorder": "#d4ccb8",
+          "inputBg": "#e8e3d5",
+          "textPrimary": "#161a24",
+          "textSecondary": "#474c59",
+          "textMuted": "#7a7f8c",
+          "accentPrimary": "#b88614",
+          "focusRing": "#198f88",
+          "statusRunning": "#198f88",
+          "statusPartial": "#b88614"
+        },
+        "surface": {
+          "cardOpacity": 0.86,
+          "cardBlurPx": 10,
+          "cardRadiusPx": 6
+        },
+        "background": {
+          "fallbackGradient": "linear-gradient(180deg, #faf7ef 0%, #e3dfd3 100%)",
+          "overlayColor": "#f4f1ea",
+          "overlayOpacity": 0.2,
+          "iframeOpacity": 0.88,
+          "respectReducedMotion": true
+        }
+      }
+    }
+  },
+  {
+    "id": "punk-dieselpunk-zeppelin",
+    "name": "Diesel Skyport",
+    "nameZh": "柴油朋克飞艇",
+    "tagline": "Art Deco steel girders, gliding airship dirigibles, sweeping searchlights, and amber aviation haze.",
+    "defaultMode": "dark",
+    "fonts": {
+      "header": "'Futura', 'Avenir Next', system-ui, sans-serif",
+      "body": "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+      "code": "ui-monospace, SFMono-Regular, Menlo, monospace"
+    },
+    "variants": {
+      "dark": {
+        "label": "Dark",
+        "labelZh": "深色",
+        "colors": {
+          "pageBg": "#121316",
+          "cardBg": "#24272e",
+          "cardBorder": "#4a4d57",
+          "inputBg": "#121316",
+          "textPrimary": "#f2ece1",
+          "textSecondary": "#c7c0b2",
+          "textMuted": "#8a857c",
+          "accentPrimary": "#eb9e38",
+          "focusRing": "#6aa8c9",
+          "statusRunning": "#6aa8c9",
+          "statusPartial": "#fbbf24"
+        },
+        "surface": {
+          "cardOpacity": 0.76,
+          "cardBlurPx": 8,
+          "cardRadiusPx": 6
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #1c1e24, #121316 75%)",
+          "overlayColor": "#121316",
+          "overlayOpacity": 0.2,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      },
+      "light": {
+        "label": "Light",
+        "labelZh": "浅色",
+        "colors": {
+          "pageBg": "#efeae0",
+          "cardBg": "#f9f6ef",
+          "cardBorder": "#c7bfb0",
+          "inputBg": "#efeae0",
+          "textPrimary": "#1d1e24",
+          "textSecondary": "#4d4c52",
+          "textMuted": "#7a777d",
+          "accentPrimary": "#b06a12",
+          "focusRing": "#2e6d8f",
+          "statusRunning": "#2e6d8f",
+          "statusPartial": "#b45309"
+        },
+        "surface": {
+          "cardOpacity": 0.82,
+          "cardBlurPx": 8,
+          "cardRadiusPx": 6
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #f9f6ef, #efeae0 75%)",
+          "overlayColor": "#efeae0",
+          "overlayOpacity": 0.15,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      }
+    }
+  },
+  {
+    "id": "punk-frostpunk-generator",
+    "name": "Frostpunk Generator",
+    "nameZh": "冰汽朋克熔炉",
+    "tagline": "Concentric crater frost-city, coal-fired brass generator core, and blizzard snow.",
+    "defaultMode": "dark",
+    "fonts": {
+      "header": "Cinzel, Georgia, serif",
+      "body": "Inter, system-ui, sans-serif",
+      "code": "JetBrains Mono, monospace"
+    },
+    "variants": {
+      "dark": {
+        "label": "Dark",
+        "labelZh": "深色",
+        "colors": {
+          "pageBg": "#0b131d",
+          "cardBg": "#122030",
+          "cardBorder": "#27415c",
+          "inputBg": "#162638",
+          "textPrimary": "#ebf5fc",
+          "textSecondary": "#b4cde0",
+          "textMuted": "#6e88a1",
+          "accentPrimary": "#ff7b29",
+          "focusRing": "#6ec8f0",
+          "statusRunning": "#6ec8f0",
+          "statusPartial": "#ffb84d"
+        },
+        "surface": {
+          "cardOpacity": 0.78,
+          "cardBlurPx": 12,
+          "cardRadiusPx": 10
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 50% 54%, #2d1b12 0%, #0b131d 65%)",
+          "overlayColor": "#0b131d",
+          "overlayOpacity": 0.26,
+          "iframeOpacity": 0.92,
+          "respectReducedMotion": true
+        }
+      },
+      "light": {
+        "label": "Light",
+        "labelZh": "浅色",
+        "colors": {
+          "pageBg": "#eaf2f8",
+          "cardBg": "#ffffff",
+          "cardBorder": "#bfd2e3",
+          "inputBg": "#e3edf5",
+          "textPrimary": "#122233",
+          "textSecondary": "#344e66",
+          "textMuted": "#617d96",
+          "accentPrimary": "#d95b16",
+          "focusRing": "#1f82b8",
+          "statusRunning": "#1f82b8",
+          "statusPartial": "#c77d14"
+        },
+        "surface": {
+          "cardOpacity": 0.84,
+          "cardBlurPx": 12,
+          "cardRadiusPx": 10
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 50% 54%, #fff3e6 0%, #dceaf5 70%)",
+          "overlayColor": "#eef5fa",
+          "overlayOpacity": 0.22,
+          "iframeOpacity": 0.88,
+          "respectReducedMotion": true
+        }
+      }
+    }
+  },
+  {
+    "id": "punk-hopepunk-lantern",
+    "name": "Hopepunk Commons",
+    "nameZh": "希望朋克灯海",
+    "tagline": "Warm rooftop garden silhouettes, rising paper sky lanterns, string lights, and golden sunrise skies.",
+    "defaultMode": "dark",
+    "fonts": {
+      "header": "'Avenir Next', 'Helvetica Neue', system-ui, sans-serif",
+      "body": "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+      "code": "ui-monospace, SFMono-Regular, Menlo, monospace"
+    },
+    "variants": {
+      "dark": {
+        "label": "Dark",
+        "labelZh": "深色",
+        "colors": {
+          "pageBg": "#141324",
+          "cardBg": "#272445",
+          "cardBorder": "#4c4778",
+          "inputBg": "#141324",
+          "textPrimary": "#faf3e8",
+          "textSecondary": "#cfc8dc",
+          "textMuted": "#8e88a6",
+          "accentPrimary": "#ffad4d",
+          "focusRing": "#ff7a90",
+          "statusRunning": "#ff7a90",
+          "statusPartial": "#fbbf24"
+        },
+        "surface": {
+          "cardOpacity": 0.76,
+          "cardBlurPx": 16,
+          "cardRadiusPx": 18
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #1e1c36, #141324 75%)",
+          "overlayColor": "#141324",
+          "overlayOpacity": 0.2,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      },
+      "light": {
+        "label": "Light",
+        "labelZh": "浅色",
+        "colors": {
+          "pageBg": "#faf3eb",
+          "cardBg": "#fffaf5",
+          "cardBorder": "#dbc9b8",
+          "inputBg": "#faf3eb",
+          "textPrimary": "#241e33",
+          "textSecondary": "#544b69",
+          "textMuted": "#827996",
+          "accentPrimary": "#c96f14",
+          "focusRing": "#c7445d",
+          "statusRunning": "#c7445d",
+          "statusPartial": "#b45309"
+        },
+        "surface": {
+          "cardOpacity": 0.82,
+          "cardBlurPx": 16,
+          "cardRadiusPx": 18
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #fffaf5, #faf3eb 75%)",
+          "overlayColor": "#faf3eb",
+          "overlayOpacity": 0.15,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      }
+    }
+  },
+  {
+    "id": "punk-lunarpunk-sanctuary",
+    "name": "Lunarpunk Sanctuary",
+    "nameZh": "月光朋克圣所",
+    "tagline": "Moonlit silver-indigo glass conservatory, luminous crescent halo, and nocturnal moonflowers.",
+    "defaultMode": "dark",
+    "fonts": {
+      "header": "Cormorant Garamond, Georgia, serif",
+      "body": "Inter, system-ui, sans-serif",
+      "code": "JetBrains Mono, monospace"
+    },
+    "variants": {
+      "dark": {
+        "label": "Dark",
+        "labelZh": "深色",
+        "colors": {
+          "pageBg": "#0a0e1f",
+          "cardBg": "#131b38",
+          "cardBorder": "#2e3d6e",
+          "inputBg": "#182245",
+          "textPrimary": "#f0f4ff",
+          "textSecondary": "#bcc8eb",
+          "textMuted": "#7b88b3",
+          "accentPrimary": "#9eb8ff",
+          "focusRing": "#6ef0d6",
+          "statusRunning": "#9eb8ff",
+          "statusPartial": "#e8c56b"
+        },
+        "surface": {
+          "cardOpacity": 0.76,
+          "cardBlurPx": 14,
+          "cardRadiusPx": 16
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 50% 25%, #1d2754 0%, #0a0e1f 70%)",
+          "overlayColor": "#0a0e1f",
+          "overlayOpacity": 0.24,
+          "iframeOpacity": 0.94,
+          "respectReducedMotion": true
+        }
+      },
+      "light": {
+        "label": "Light",
+        "labelZh": "浅色",
+        "colors": {
+          "pageBg": "#eef2fc",
+          "cardBg": "#ffffff",
+          "cardBorder": "#c8d4f0",
+          "inputBg": "#e6ecf9",
+          "textPrimary": "#141b36",
+          "textSecondary": "#3b476e",
+          "textMuted": "#6b78a1",
+          "accentPrimary": "#4a66d9",
+          "focusRing": "#1c9e87",
+          "statusRunning": "#4a66d9",
+          "statusPartial": "#b5841d"
+        },
+        "surface": {
+          "cardOpacity": 0.84,
+          "cardBlurPx": 14,
+          "cardRadiusPx": 16
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 50% 25%, #ffffff 0%, #dfe7fa 75%)",
+          "overlayColor": "#f2f5fc",
+          "overlayOpacity": 0.2,
+          "iframeOpacity": 0.88,
+          "respectReducedMotion": true
+        }
+      }
+    }
+  },
+  {
+    "id": "punk-raypunk-rocket",
+    "name": "Raypunk Pulp Odyssey",
+    "nameZh": "射线朋克太空",
+    "tagline": "1930s chrome retro-rocket fins, ringed Saturn horizon, and concentric raygun energy rings.",
+    "defaultMode": "dark",
+    "fonts": {
+      "header": "Futura, Trebuchet MS, sans-serif",
+      "body": "Inter, system-ui, sans-serif",
+      "code": "JetBrains Mono, monospace"
+    },
+    "variants": {
+      "dark": {
+        "label": "Dark",
+        "labelZh": "深色",
+        "colors": {
+          "pageBg": "#140c1f",
+          "cardBg": "#221636",
+          "cardBorder": "#473069",
+          "inputBg": "#291b40",
+          "textPrimary": "#faf4e6",
+          "textSecondary": "#d2c6e3",
+          "textMuted": "#9281a8",
+          "accentPrimary": "#ff4d5a",
+          "focusRing": "#2ee6d6",
+          "statusRunning": "#2ee6d6",
+          "statusPartial": "#ffd24c"
+        },
+        "surface": {
+          "cardOpacity": 0.78,
+          "cardBlurPx": 12,
+          "cardRadiusPx": 12
+        },
+        "background": {
+          "fallbackGradient": "linear-gradient(155deg, #1b0e2e 0%, #0e1e2b 100%)",
+          "overlayColor": "#140c1f",
+          "overlayOpacity": 0.24,
+          "iframeOpacity": 0.92,
+          "respectReducedMotion": true
+        }
+      },
+      "light": {
+        "label": "Light",
+        "labelZh": "浅色",
+        "colors": {
+          "pageBg": "#faf3e6",
+          "cardBg": "#ffffff",
+          "cardBorder": "#e0d0b8",
+          "inputBg": "#efe4d2",
+          "textPrimary": "#1f132e",
+          "textSecondary": "#4a3a61",
+          "textMuted": "#7d6c94",
+          "accentPrimary": "#d93242",
+          "focusRing": "#129990",
+          "statusRunning": "#129990",
+          "statusPartial": "#c28710"
+        },
+        "surface": {
+          "cardOpacity": 0.86,
+          "cardBlurPx": 12,
+          "cardRadiusPx": 12
+        },
+        "background": {
+          "fallbackGradient": "linear-gradient(155deg, #fff5e6 0%, #e0f5f2 100%)",
+          "overlayColor": "#faf3e6",
+          "overlayOpacity": 0.2,
+          "iframeOpacity": 0.88,
+          "respectReducedMotion": true
+        }
+      }
+    }
+  },
+  {
+    "id": "punk-silkpunk-airship",
+    "name": "Silkpunk Bamboo Fleet",
+    "nameZh": "丝绸朋克竹舟",
+    "tagline": "Ribbed bamboo-and-silk sky-junks, lacquer and jade trim, and calligraphic wind currents.",
+    "defaultMode": "dark",
+    "fonts": {
+      "header": "Noto Serif SC, Songti SC, Georgia, serif",
+      "body": "Inter, system-ui, sans-serif",
+      "code": "JetBrains Mono, monospace"
+    },
+    "variants": {
+      "dark": {
+        "label": "Dark",
+        "labelZh": "深色",
+        "colors": {
+          "pageBg": "#11191a",
+          "cardBg": "#1b292a",
+          "cardBorder": "#324d4a",
+          "inputBg": "#203032",
+          "textPrimary": "#f5efe0",
+          "textSecondary": "#c9d6cc",
+          "textMuted": "#829992",
+          "accentPrimary": "#d94f3d",
+          "focusRing": "#4cc4a8",
+          "statusRunning": "#52b8d9",
+          "statusPartial": "#ebb952"
+        },
+        "surface": {
+          "cardOpacity": 0.78,
+          "cardBlurPx": 12,
+          "cardRadiusPx": 10
+        },
+        "background": {
+          "fallbackGradient": "linear-gradient(180deg, #0d1617 0%, #1a2b2b 100%)",
+          "overlayColor": "#11191a",
+          "overlayOpacity": 0.24,
+          "iframeOpacity": 0.92,
+          "respectReducedMotion": true
+        }
+      },
+      "light": {
+        "label": "Light",
+        "labelZh": "浅色",
+        "colors": {
+          "pageBg": "#f4efe4",
+          "cardBg": "#ffffff",
+          "cardBorder": "#d9ceb8",
+          "inputBg": "#ebe3d3",
+          "textPrimary": "#1e2421",
+          "textSecondary": "#49544e",
+          "textMuted": "#7b857e",
+          "accentPrimary": "#c23b2b",
+          "focusRing": "#238f78",
+          "statusRunning": "#23809e",
+          "statusPartial": "#bd881c"
+        },
+        "surface": {
+          "cardOpacity": 0.86,
+          "cardBlurPx": 12,
+          "cardRadiusPx": 10
+        },
+        "background": {
+          "fallbackGradient": "linear-gradient(180deg, #f7f1e3 0%, #dcebe5 100%)",
+          "overlayColor": "#f4efe4",
+          "overlayOpacity": 0.2,
+          "iframeOpacity": 0.88,
+          "respectReducedMotion": true
+        }
+      }
+    }
+  },
+  {
+    "id": "punk-solarpunk-arcology",
+    "name": "Solarpunk Arcology",
+    "nameZh": "太阳朋克生态塔",
+    "tagline": "Sunlit vertical garden bio-domes, gently turning wind turbines, stained solar glass, and drifting seeds.",
+    "defaultMode": "light",
+    "fonts": {
+      "header": "'Avenir Next', 'Helvetica Neue', system-ui, sans-serif",
+      "body": "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+      "code": "ui-monospace, SFMono-Regular, Menlo, monospace"
+    },
+    "variants": {
+      "dark": {
+        "label": "Dark",
+        "labelZh": "深色",
+        "colors": {
+          "pageBg": "#0c1c17",
+          "cardBg": "#18362b",
+          "cardBorder": "#316350",
+          "inputBg": "#0c1c17",
+          "textPrimary": "#effaf2",
+          "textSecondary": "#b8dbc4",
+          "textMuted": "#76a388",
+          "accentPrimary": "#3ce096",
+          "focusRing": "#f5c84c",
+          "statusRunning": "#f5c84c",
+          "statusPartial": "#fbbf24"
+        },
+        "surface": {
+          "cardOpacity": 0.76,
+          "cardBlurPx": 16,
+          "cardRadiusPx": 18
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #122921, #0c1c17 75%)",
+          "overlayColor": "#0c1c17",
+          "overlayOpacity": 0.2,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      },
+      "light": {
+        "label": "Light",
+        "labelZh": "浅色",
+        "colors": {
+          "pageBg": "#eef7f0",
+          "cardBg": "#f8fcf9",
+          "cardBorder": "#b3d6bd",
+          "inputBg": "#eef7f0",
+          "textPrimary": "#142e20",
+          "textSecondary": "#3b614b",
+          "textMuted": "#698f78",
+          "accentPrimary": "#158a55",
+          "focusRing": "#b88712",
+          "statusRunning": "#b88712",
+          "statusPartial": "#b45309"
+        },
+        "surface": {
+          "cardOpacity": 0.82,
+          "cardBlurPx": 16,
+          "cardRadiusPx": 18
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #f8fcf9, #eef7f0 75%)",
+          "overlayColor": "#eef7f0",
+          "overlayOpacity": 0.15,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      }
+    }
+  },
+  {
+    "id": "punk-steampunk-clockwork",
+    "name": "Brass Clockwork",
+    "nameZh": "蒸汽朋克齿轮",
+    "tagline": "Interlocking rotating brass & copper cogwheels, drifting steam plumes, and warm Edison filament glow.",
+    "defaultMode": "dark",
+    "fonts": {
+      "header": "Georgia, 'Times New Roman', serif",
+      "body": "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+      "code": "ui-monospace, SFMono-Regular, Menlo, monospace"
+    },
+    "variants": {
+      "dark": {
+        "label": "Dark",
+        "labelZh": "深色",
+        "colors": {
+          "pageBg": "#17110d",
+          "cardBg": "#2e2119",
+          "cardBorder": "#5c4230",
+          "inputBg": "#17110d",
+          "textPrimary": "#f7ebd9",
+          "textSecondary": "#d4be9f",
+          "textMuted": "#998066",
+          "accentPrimary": "#e0a143",
+          "focusRing": "#58b8a8",
+          "statusRunning": "#58b8a8",
+          "statusPartial": "#fbbf24"
+        },
+        "surface": {
+          "cardOpacity": 0.76,
+          "cardBlurPx": 12,
+          "cardRadiusPx": 10
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #241a14, #17110d 75%)",
+          "overlayColor": "#17110d",
+          "overlayOpacity": 0.2,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      },
+      "light": {
+        "label": "Light",
+        "labelZh": "浅色",
+        "colors": {
+          "pageBg": "#f4ece0",
+          "cardBg": "#fbf6ed",
+          "cardBorder": "#cfbda3",
+          "inputBg": "#f4ece0",
+          "textPrimary": "#261b14",
+          "textSecondary": "#574334",
+          "textMuted": "#856e5c",
+          "accentPrimary": "#a36816",
+          "focusRing": "#257d70",
+          "statusRunning": "#257d70",
+          "statusPartial": "#b45309"
+        },
+        "surface": {
+          "cardOpacity": 0.82,
+          "cardBlurPx": 12,
+          "cardRadiusPx": 10
+        },
+        "background": {
+          "fallbackGradient": "radial-gradient(circle at 30% 25%, #fbf6ed, #f4ece0 75%)",
+          "overlayColor": "#f4ece0",
+          "overlayOpacity": 0.15,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      }
+    }
+  },
+  {
+    "id": "punk-stonepunk-megalith",
+    "name": "Stonepunk Megalith",
+    "nameZh": "石器朋克巨石",
+    "tagline": "Carved basalt waterwheel, megalithic aqueducts, glowing amber rune channels, and canyon firelight.",
+    "defaultMode": "dark",
+    "fonts": {
+      "header": "Cinzel, Georgia, serif",
+      "body": "Inter, system-ui, sans-serif",
+      "code": "JetBrains Mono, monospace"
+    },
+    "variants": {
+      "dark": {
+        "label": "Dark",
+        "labelZh": "深色",
+        "colors": {
+          "pageBg": "#171310",
+          "cardBg": "#261f1a",
+          "cardBorder": "#4a3d33",
+          "inputBg": "#2e2620",
+          "textPrimary": "#f5ebdc",
+          "textSecondary": "#d4c3b0",
+          "textMuted": "#968576",
+          "accentPrimary": "#e88a38",
+          "focusRing": "#4eb89a",
+          "statusRunning": "#58b0c9",
+          "statusPartial": "#f2c14e"
+        },
+        "surface": {
+          "cardOpacity": 0.8,
+          "cardBlurPx": 10,
+          "cardRadiusPx": 8
+        },
+        "background": {
+          "fallbackGradient": "linear-gradient(180deg, #171310 0%, #2b2119 100%)",
+          "overlayColor": "#171310",
+          "overlayOpacity": 0.24,
+          "iframeOpacity": 0.92,
+          "respectReducedMotion": true
+        }
+      },
+      "light": {
+        "label": "Light",
+        "labelZh": "浅色",
+        "colors": {
+          "pageBg": "#f3ece0",
+          "cardBg": "#ffffff",
+          "cardBorder": "#d9ccb8",
+          "inputBg": "#e8decb",
+          "textPrimary": "#241c16",
+          "textSecondary": "#54453a",
+          "textMuted": "#857466",
+          "accentPrimary": "#c76818",
+          "focusRing": "#268f72",
+          "statusRunning": "#2c7fa1",
+          "statusPartial": "#ba8916"
+        },
+        "surface": {
+          "cardOpacity": 0.86,
+          "cardBlurPx": 10,
+          "cardRadiusPx": 8
+        },
+        "background": {
+          "fallbackGradient": "linear-gradient(180deg, #f7f0e3 0%, #e6d7be 100%)",
+          "overlayColor": "#f3ece0",
+          "overlayOpacity": 0.2,
+          "iframeOpacity": 0.88,
+          "respectReducedMotion": true
+        }
+      }
+    }
+  },
+  {
+    "id": "rain-2049",
+    "name": "Rain 2049",
+    "nameZh": "银翼雨夜",
+    "tagline": "Brutalist Tyrell ziggurat silhouettes veiled in volumetric amber dust & rainy sodium-teal fog with sweeping spinner searchlights.",
+    "defaultMode": "dark",
+    "fonts": {
+      "header": "'DIN Alternate', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', system-ui, sans-serif",
+      "body": "Inter, 'PingFang SC', 'Noto Sans SC', system-ui, -apple-system, sans-serif",
+      "code": "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+    },
+    "variants": {
+      "dark": {
+        "label": "LA 2049 Rain",
+        "labelZh": "洛杉矶雨幕",
+        "colors": {
+          "pageBg": "#101215",
+          "cardBg": "#1C2026",
+          "cardBorder": "#363E47",
+          "inputBg": "#0E1013",
+          "textPrimary": "#F2EDE4",
+          "textSecondary": "#B8B2A6",
+          "textMuted": "#7B828A",
+          "accentPrimary": "#E88A3E",
+          "focusRing": "#4FB3B8",
+          "statusRunning": "#4FB3B8",
+          "statusPartial": "#F0A94A"
+        },
+        "surface": {
+          "cardOpacity": 0.8,
+          "cardBlurPx": 10,
+          "cardRadiusPx": 2
+        },
+        "background": {
+          "fallbackGradient": "linear-gradient(180deg, #1A1410 0%, #11191E 58%, #0B0D10 100%)",
+          "overlayColor": "#0C0E11",
+          "overlayOpacity": 0.14,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      },
+      "light": {
+        "label": "Vegas Amber Haze",
+        "labelZh": "橙雾荒漠",
+        "colors": {
+          "pageBg": "#F3D7B3",
+          "cardBg": "#FDF4E7",
+          "cardBorder": "#D6A874",
+          "inputBg": "#ECD0AA",
+          "textPrimary": "#26160B",
+          "textSecondary": "#5E3B20",
+          "textMuted": "#855D3C",
+          "accentPrimary": "#B84D14",
+          "focusRing": "#21767A",
+          "statusRunning": "#21767A",
+          "statusPartial": "#B8650A"
+        },
+        "surface": {
+          "cardOpacity": 0.82,
+          "cardBlurPx": 10,
+          "cardRadiusPx": 2
+        },
+        "background": {
+          "fallbackGradient": "linear-gradient(180deg, #F5A336 0%, #E87A24 55%, #9E4110 100%)",
+          "overlayColor": "#F3D7B3",
+          "overlayOpacity": 0.12,
+          "iframeOpacity": 0.94,
+          "respectReducedMotion": true
+        }
+      }
+    }
+  },
+  {
+    "id": "vapor-plaza",
+    "name": "Vapor Plaza",
+    "nameZh": "蒸汽波广场",
+    "tagline": "Nostalgic 1990s mallsoft colonnade over a glossy checkerboard marble floor, sliced pastel sunset, floating neon prism & subtle VHS shimmer.",
+    "defaultMode": "dark",
+    "fonts": {
+      "header": "'DIN Alternate', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', system-ui, sans-serif",
+      "body": "Inter, 'PingFang SC', 'Noto Sans SC', system-ui, -apple-system, sans-serif",
+      "code": "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+    },
+    "variants": {
+      "dark": {
+        "label": "Midnight Plaza",
+        "labelZh": "午夜商场",
+        "colors": {
+          "pageBg": "#140B24",
+          "cardBg": "#21133B",
+          "cardBorder": "#4C2D7A",
+          "inputBg": "#160C28",
+          "textPrimary": "#FBF4FF",
+          "textSecondary": "#D7B9F0",
+          "textMuted": "#9B7BB8",
+          "accentPrimary": "#FF71CE",
+          "focusRing": "#01CDFE",
+          "statusRunning": "#01CDFE",
+          "statusPartial": "#FFCE73"
+        },
+        "surface": {
+          "cardOpacity": 0.78,
+          "cardBlurPx": 14,
+          "cardRadiusPx": 6
+        },
+        "background": {
+          "fallbackGradient": "linear-gradient(180deg, #140B24 0%, #2C154D 52%, #120920 100%)",
+          "overlayColor": "#120920",
+          "overlayOpacity": 0.14,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      },
+      "light": {
+        "label": "Pastel Atrium",
+        "labelZh": "粉彩中庭",
+        "colors": {
+          "pageBg": "#F7ECFA",
+          "cardBg": "#FFFFFF",
+          "cardBorder": "#DDBCE8",
+          "inputBg": "#F0E0F6",
+          "textPrimary": "#241236",
+          "textSecondary": "#5B3B78",
+          "textMuted": "#84639E",
+          "accentPrimary": "#D93898",
+          "focusRing": "#0095B6",
+          "statusRunning": "#0095B6",
+          "statusPartial": "#C97A16"
+        },
+        "surface": {
+          "cardOpacity": 0.84,
+          "cardBlurPx": 12,
+          "cardRadiusPx": 6
+        },
+        "background": {
+          "fallbackGradient": "linear-gradient(180deg, #D9F4FF 0%, #F3DCFA 52%, #FCE8F3 100%)",
+          "overlayColor": "#F7ECFA",
+          "overlayOpacity": 0.1,
+          "iframeOpacity": 0.92,
+          "respectReducedMotion": true
+        }
+      }
+    }
+  },
+  {
+    "id": "voxel-valley",
+    "name": "Voxel Valley",
+    "nameZh": "方块山谷",
+    "tagline": "Shader-lit blocky voxel valley with terraced grass hills, square oak trees, glowing timber cottages, drifting block clouds & square sun/moon.",
+    "defaultMode": "light",
+    "fonts": {
+      "header": "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, 'PingFang SC', monospace",
+      "body": "Inter, 'PingFang SC', 'Noto Sans SC', system-ui, -apple-system, sans-serif",
+      "code": "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+    },
+    "variants": {
+      "dark": {
+        "label": "Torchlit Night",
+        "labelZh": "火把之夜",
+        "colors": {
+          "pageBg": "#0F1422",
+          "cardBg": "#1B253B",
+          "cardBorder": "#334566",
+          "inputBg": "#0D121F",
+          "textPrimary": "#F5F5F0",
+          "textSecondary": "#B8C4D9",
+          "textMuted": "#7A8AA8",
+          "accentPrimary": "#59C959",
+          "focusRing": "#FFB84D",
+          "statusRunning": "#52C7E8",
+          "statusPartial": "#FFB84D"
+        },
+        "surface": {
+          "cardOpacity": 0.8,
+          "cardBlurPx": 10,
+          "cardRadiusPx": 4
+        },
+        "background": {
+          "fallbackGradient": "linear-gradient(180deg, #0D1324 0%, #1C2942 54%, #101A14 100%)",
+          "overlayColor": "#0D1324",
+          "overlayOpacity": 0.12,
+          "iframeOpacity": 1,
+          "respectReducedMotion": true
+        }
+      },
+      "light": {
+        "label": "Golden Shaders",
+        "labelZh": "光影日落",
+        "colors": {
+          "pageBg": "#F5F1E6",
+          "cardBg": "#FFFFFF",
+          "cardBorder": "#D4CCBA",
+          "inputBg": "#EAE4D5",
+          "textPrimary": "#1F261C",
+          "textSecondary": "#4D5947",
+          "textMuted": "#768270",
+          "accentPrimary": "#3A8F3A",
+          "focusRing": "#D97A1E",
+          "statusRunning": "#1E84A8",
+          "statusPartial": "#C97A16"
+        },
+        "surface": {
+          "cardOpacity": 0.84,
+          "cardBlurPx": 10,
+          "cardRadiusPx": 4
+        },
+        "background": {
+          "fallbackGradient": "linear-gradient(180deg, #749AD6 0%, #F7B779 52%, #598542 100%)",
+          "overlayColor": "#F5F1E6",
+          "overlayOpacity": 0.08,
+          "iframeOpacity": 0.94,
+          "respectReducedMotion": true
+        }
+      }
+    }
+  }
+]
