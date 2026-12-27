@@ -363,22 +363,27 @@
       // Symmetrical double-beveled whiplash botanical arch framing
       const aw = Math.min(w * 0.72, 820), ah = Math.min(h * 0.82, 680);
       const ax = cx - aw * 0.5, ay = h * 0.52 - ah * 0.5;
+      const outerR = Math.max(1, aw * 0.5);
+      const innerInset = Math.min(14, Math.max(0, outerR - 1));
+      const innerR = Math.max(1, outerR - innerInset);
       ctx.strokeStyle = rgba(pal.accent, light ? 0.62 : 0.52);
       ctx.lineWidth = 3;
       ctx.beginPath();
       ctx.moveTo(ax, ay + ah);
       ctx.lineTo(ax, ay + aw * 0.28);
-      ctx.arc(cx, ay + aw * 0.28, aw * 0.5, Math.PI, 0, false);
+      ctx.arc(cx, ay + aw * 0.28, outerR, Math.PI, 0, false);
       ctx.lineTo(ax + aw, ay + ah);
       ctx.stroke();
-      ctx.lineWidth = 1.2;
-      ctx.strokeStyle = rgba(pal.accent2, 0.45);
-      ctx.beginPath();
-      ctx.moveTo(ax + 14, ay + ah);
-      ctx.lineTo(ax + 14, ay + aw * 0.28);
-      ctx.arc(cx, ay + aw * 0.28, aw * 0.5 - 14, Math.PI, 0, false);
-      ctx.lineTo(ax + aw - 14, ay + ah);
-      ctx.stroke();
+      if (aw > 36) {
+        ctx.lineWidth = 1.2;
+        ctx.strokeStyle = rgba(pal.accent2, 0.45);
+        ctx.beginPath();
+        ctx.moveTo(ax + innerInset, ay + ah);
+        ctx.lineTo(ax + innerInset, ay + aw * 0.28);
+        ctx.arc(cx, ay + aw * 0.28, innerR, Math.PI, 0, false);
+        ctx.lineTo(ax + aw - innerInset, ay + ah);
+        ctx.stroke();
+      }
 
       // Flowing asymmetrical Art Nouveau whiplash botanical stems & blossoms
       for (let side of [-1, 1]) {
